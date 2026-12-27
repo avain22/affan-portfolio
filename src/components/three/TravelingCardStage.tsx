@@ -6,18 +6,19 @@ import {
   useRef,
   useState,
   type MouseEvent,
-  type RefObject,
 } from "react";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { profile } from "@/content/profile";
 import {
   resolveCardFace,
   type CardSide,
-  type DynamicCardFace,
 } from "@/content/cardDeck";
 import type { Locale } from "@/i18n/config";
-import { withBasePath } from "@/lib/utils";
+import {
+  dispatchNavMergePulse,
+  NAV_DOCK_EVENT,
+  type NavDockPayload,
+} from "@/lib/navTransition";
+import { CardFaceVisual } from "./CardFaceVisual";
 
 interface SlotNode {
   sectionId: string;
@@ -50,6 +51,15 @@ interface TargetPose {
   isFrontVisible: boolean;
 }
 
+interface PendingEmerge {
+  dockX: number;
+  dockY: number;
+  sx: number;
+  sy: number;
+  fromPathname: string;
+  safetyTimer: number;
+}
+
 const CARD_W = 328;
 const CARD_H = 464;
 
@@ -60,6 +70,24 @@ function smoothstep(t: number): number {
 
 function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
+}
+
+function scanPageSlots(): SlotNode[] {
+  const anchors = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-card-anchor]"),
+  );
+  return anchors
+    .map((anchor) => {
+      const sectionId = anchor.dataset.cardAnchor || "";
+      const side: CardSide =
+        anchor.dataset.cardSide === "left" ? "left" : "right";
+      const lane =
+        anchor.closest<HTMLElement>("[data-card-lane]") ||
+        anchor.parentElement ||
+        anchor;
+      return { sectionId, side, anchor, lane };
+    })
+    .filter((item) => item.sectionId.length > 0);
 }
 
 function computeTargetPose(slots: SlotNode[], clickFlipped: boolean): TargetPose | null {
@@ -86,8 +114,6 @@ function computeTargetPose(slots: SlotNode[], clickFlipped: boolean): TargetPose
     };
   });
 
-  // Compute crossing windows between consecutive sections (starts BEFORE leaving section i,
-  // finishes cleanly AFTER arriving in section i+1, leaving a comfortable stay zone in every section).
   const transitions: Array<{ start: number; end: number }> = [];
   for (let i = 0; i < metrics.length - 1; i++) {
     const cur = metrics[i];
@@ -98,11 +124,9 @@ function computeTargetPose(slots: SlotNode[], clickFlipped: boolean): TargetPose
     let start = cur.docBottom - Math.min(240, cur.height * 0.34);
     let end = nxt.docTop + Math.min(220, nxt.height * 0.3);
 
-    // Guarantee a clean middle stay zone in both sections
     start = Math.max(curMid + 16, start);
     end = Math.min(nxtMid - 16, end);
 
-    // Ensure at least a smooth 140px transition runway even on compact sections
     if (end - start < 140) {
       const midBoundary = (cur.docBottom + nxt.docTop) * 0.5;
       start = midBoundary - 70;
@@ -132,7 +156,7 @@ function computeTargetPose(slots: SlotNode[], clickFlipped: boolean): TargetPose
       flipDeg: baseFlip,
       depthScale: 1,
       depthOpacity: 1,
-      restYaw: m.slot.side === "right" ? -5 : 5,
+      restYaw: m.slot.side === "right" ? -4.5 : 4.5,
       isCrossing: false,
       nearChrome,
       frontId,
@@ -160,11 +184,10 @@ function computeTargetPose(slots: SlotNode[], clickFlipped: boolean): TargetPose
       const y = lerp(from.cy, to.cy, easedT);
       const flipDeg = i * 180 + easedT * 180;
       const depthWave = Math.sin(Math.PI * easedT);
-      const depthScale = 1 - 0.16 * depthWave;
-      const depthOpacity = 1 - 0.28 * depthWave;
+      const depthScale = 1 - 0.14 * depthWave;
+      const depthOpacity = 1 - 0.24 * depthWave;
       const isCrossing = rawT > 0.015 && rawT < 0.985;
 
-      // Keep the real double-sided card mapping consistent for both scrolling down and back up!
       const evenFrom = i % 2 === 0;
       const frontId = evenFrom ? from.slot.sectionId : to.slot.sectionId;
       const backId = evenFrom ? to.slot.sectionId : from.slot.sectionId;
@@ -177,8 +200,8 @@ function computeTargetPose(slots: SlotNode[], clickFlipped: boolean): TargetPose
         depthScale,
         depthOpacity,
         restYaw: lerp(
-          from.slot.side === "right" ? -5 : 5,
-          to.slot.side === "right" ? -5 : 5,
+          from.slot.side === "right" ? -4.5 : 4.5,
+          to.slot.side === "right" ? -4.5 : 4.5,
           easedT,
         ),
         isCrossing,
@@ -201,197 +224,12 @@ function computeTargetPose(slots: SlotNode[], clickFlipped: boolean): TargetPose
   return buildParked(metrics.length - 1);
 }
 
-interface CardFaceVisualProps {
-  face: DynamicCardFace;
-  showCrest: boolean;
-  hovered: boolean;
-  glareRef: RefObject<HTMLDivElement | null>;
-  isBackFace?: boolean;
-}
-
-function CardFaceVisual({
-  face,
-  showCrest,
-  hovered,
-  glareRef,
-  isBackFace = false,
-}: CardFaceVisualProps) {
-  const faceTransform = isBackFace
-    ? "rotateY(180deg) translateZ(2px)"
-    : "translateZ(2px)";
-
-  if (showCrest) {
-    return (
-      <div
-        style={{
-          backfaceVisibility: "hidden",
-          WebkitBackfaceVisibility: "hidden",
-          transform: faceTransform,
-          boxShadow: hovered
-            ? "0 34px 72px -20px rgba(3, 7, 18, 0.96), 0 0 46px -10px rgba(56, 189, 248, 0.45)"
-            : "0 24px 52px -24px rgba(3, 7, 18, 0.9)",
-        }}
-        className="absolute inset-0 flex flex-col items-center justify-between overflow-hidden rounded-[28px] border border-[#38BDF8]/38 bg-gradient-to-br from-[#0F182D] via-[#090F1D] to-[#0C1A30] p-6 text-center"
-      >
-        <div
-          ref={glareRef}
-          aria-hidden="true"
-          style={{ opacity: 0, transition: "opacity 280ms ease" }}
-          className="pointer-events-none absolute inset-0 z-20"
-        />
-
-        <p className="font-mono-tech relative z-10 text-[10px] tracking-[0.2em] text-[#94A3B8] uppercase">
-          {face.step} · {face.eyebrow}
-        </p>
-
-        <div className="relative z-10 flex flex-col items-center">
-          <div className="flex h-24 w-24 items-center justify-center rounded-2xl border border-[#38BDF8]/40 bg-[#090D16]/85 shadow-[0_0_32px_-8px_rgba(56,189,248,0.52)]">
-            <span className="font-display text-4xl font-bold text-[#F3F6FC]">
-              A<span className="text-[#38BDF8]">.</span>
-            </span>
-          </div>
-          <p className="font-display mt-6 text-xl font-bold text-[#F3F6FC]">
-            {face.headline}
-          </p>
-          <p className="mt-2 text-xs text-[#94A3B8]">
-            Beyond Code, Building Impact.
-          </p>
-        </div>
-
-        <span className="font-mono-tech relative z-10 rounded-full border border-[#38BDF8]/30 bg-[#3B82F6]/12 px-3 py-1 text-[10px] tracking-[0.16em] text-[#93C5FD] uppercase">
-          AFFAN // 2026
-        </span>
-      </div>
-    );
-  }
-
-  return (
-    <div
-      style={{
-        backfaceVisibility: "hidden",
-        WebkitBackfaceVisibility: "hidden",
-        transform: faceTransform,
-        boxShadow: hovered
-          ? "0 34px 72px -20px rgba(3, 7, 18, 0.96), 0 0 46px -10px rgba(56, 189, 248, 0.5)"
-          : "0 24px 52px -24px rgba(3, 7, 18, 0.9)",
-        borderColor: hovered
-          ? "rgba(56, 189, 248, 0.68)"
-          : "rgba(148, 163, 184, 0.28)",
-        transition: "box-shadow 360ms ease, border-color 360ms ease",
-      }}
-      className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[28px] border bg-gradient-to-br from-[#131E35] via-[#0C1322] to-[#0B192E] p-6"
-    >
-      {/* Ambient top-right spotlight */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background: `radial-gradient(circle at 86% 14%, ${face.accentHex}36 0%, ${face.glowHex}10 38%, rgba(9,13,22,0) 68%)`,
-        }}
-      />
-
-      {/* Dynamic cursor-tracking specular glass glare */}
-      <div
-        ref={glareRef}
-        aria-hidden="true"
-        style={{ opacity: 0, transition: "opacity 280ms ease" }}
-        className="pointer-events-none absolute inset-0 z-20"
-      />
-
-      {/* Top accent bar + step badge */}
-      <div className="relative z-10">
-        <div className="flex items-center justify-between gap-2">
-          <span
-            className="h-1 w-16 rounded-full"
-            style={{
-              background: `linear-gradient(90deg, ${face.accentHex}, ${face.glowHex})`,
-            }}
-          />
-          <span className="font-mono-tech rounded-full border border-[#38BDF8]/35 bg-[#3B82F6]/15 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.14em] text-[#F3F6FC]">
-            {face.step}
-          </span>
-        </div>
-
-        <p
-          className="font-mono-tech mt-3 text-[10px] font-semibold tracking-[0.18em] uppercase"
-          style={{ color: face.glowHex }}
-        >
-          {face.eyebrow}
-        </p>
-      </div>
-
-      {/* Portrait mode vs Section summary mode */}
-      {face.showPhoto ? (
-        <div className="relative z-10 my-3.5 flex flex-1 flex-col justify-between">
-          <div className="relative aspect-[4/4.25] w-full overflow-hidden rounded-2xl border border-[#38BDF8]/30 bg-[#090D16]">
-            <Image
-              src={withBasePath(profile.profileImage)}
-              alt={`${profile.fullName} portrait`}
-              fill
-              priority
-              sizes="328px"
-              className="scale-[1.12] object-cover object-[50%_44%]"
-            />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#090D16]/85 to-transparent" />
-          </div>
-
-          <div className="mt-3.5">
-            <p className="font-display text-[1.75rem] leading-tight font-bold tracking-tight text-[#F3F6FC]">
-              {face.headline}
-            </p>
-            <p className="mt-1 text-[13px] leading-relaxed text-[#94A3B8]">
-              {face.subline}
-            </p>
-          </div>
-        </div>
-      ) : (
-        <div className="relative z-10 my-4 flex flex-1 flex-col justify-between">
-          <div>
-            <h3 className="font-display text-[1.75rem] leading-tight font-bold tracking-tight text-[#F3F6FC]">
-              {face.headline}
-            </h3>
-            <p className="mt-2.5 text-[13px] leading-relaxed text-[#94A3B8]">
-              {face.subline}
-            </p>
-          </div>
-
-          <div className="mt-4 space-y-2.5 border-t border-[#94A3B8]/16 pt-4">
-            {face.highlights.slice(0, 3).map((item) => (
-              <div
-                key={item}
-                className="flex items-center gap-3 rounded-xl border border-[#3B82F6]/22 bg-[#090D16]/75 px-3.5 py-2.5"
-              >
-                <span
-                  className="h-2 w-2 shrink-0 rounded-full"
-                  style={{ backgroundColor: face.glowHex }}
-                />
-                <span className="truncate text-[13px] font-medium text-[#F3F6FC]/92">
-                  {item}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Footer strip */}
-      <div className="relative z-10 flex items-center justify-between border-t border-[#94A3B8]/16 pt-3 font-mono-tech text-[11px] font-semibold tracking-[0.14em] uppercase">
-        <span style={{ color: face.glowHex }}>{face.footerLeft}</span>
-        <span className="text-[#F3F6FC]">{face.footerRight}</span>
-      </div>
-    </div>
-  );
-}
-
 /**
- * Single continuous 3D traveling card anchored to each section's dedicated empty 300px slot:
- * - Literally ONE card traveling across the entire page (Right -> Left -> Right -> Left).
- * - Stays rock-steady in the center of each section's empty column (zero collisions).
- * - Immediately drops BEHIND page content (`z-index: 5 < main z-10`) BEFORE crossing any boundary,
- *   glides smoothly & slowly across while performing EXACTLY ONE 180° flip, and returns in front
- *   (`z-index: 25`) ONLY after arriving inside the destination empty slot.
- * - Full tactile interactions: alive idle 3D sway, zoom-out -> zoom-in hover pop + breathing,
- *   magnetic cursor 3D tilt, dual-sided specular glare, and click-to-flip.
+ * Single continuous 3D traveling card with:
+ * 1. Pure-GPU Navbar-Merge page transitions (card lifts into clicked navbar menu pill,
+ *    merges with cyan liquid pulse, then unfolds smoothly into the new page's bespoke layout).
+ * 2. 6 distinct architectural card layouts across pages and scroll sections.
+ * 3. Smooth zero-jank compositor-only animations (`transform` + `opacity` ONLY).
  */
 export function TravelingCardStage() {
   const pathname = usePathname() || "/en";
@@ -402,13 +240,29 @@ export function TravelingCardStage() {
   const depthRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
   const flipRef = useRef<HTMLDivElement>(null);
+  const energyVeilRef = useRef<HTMLDivElement>(null);
   const frontGlareRef = useRef<HTMLDivElement>(null);
   const backGlareRef = useRef<HTMLDivElement>(null);
 
   const [hovered, setHovered] = useState(false);
   const [clickFlipped, setClickFlipped] = useState(false);
+  const [inNavTransit, setInNavTransit] = useState(false);
+
   const clickFlippedRef = useRef(false);
   const hoveredRef = useRef(false);
+  const dockActiveRef = useRef(false);
+  const pendingEmergeRef = useRef<PendingEmerge | null>(null);
+  const currentPoseRef = useRef({
+    x: 0,
+    y: 0,
+    flipDeg: 0,
+    depthScale: 1,
+    depthOpacity: 1,
+    restYaw: -4.5,
+    vx: 0,
+    vy: 0,
+    initialized: false,
+  });
 
   const [pair, setPair] = useState<CardPairState>(() => ({
     frontId: "home-hero",
@@ -427,7 +281,6 @@ export function TravelingCardStage() {
     [pair.backId, pathname, locale],
   );
 
-  // Sync ref mirrors for the zero-rerender rAF loop
   useEffect(() => {
     clickFlippedRef.current = clickFlipped;
   }, [clickFlipped]);
@@ -436,6 +289,145 @@ export function TravelingCardStage() {
     hoveredRef.current = hovered;
   }, [hovered]);
 
+  // Listen for Navbar menu clicks -> run Phase 1 (Lift & Merge into Navbar Pill)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const handleNavDock = (event: Event) => {
+      const payload = (event as CustomEvent<NavDockPayload>).detail;
+      if (!payload) return;
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      // Fallback cleanly on mobile, reduced motion, or uninitialized card
+      if (
+        window.innerWidth < 1024 ||
+        reducedMotion ||
+        !currentPoseRef.current.initialized ||
+        !posRef.current ||
+        !stageRef.current
+      ) {
+        payload.navigate();
+        return;
+      }
+
+      // If a previous transition is still settling, navigate directly
+      if (dockActiveRef.current) {
+        payload.navigate();
+        return;
+      }
+
+      dockActiveRef.current = true;
+      setInNavTransit(true);
+      hoveredRef.current = false;
+      setHovered(false);
+      clickFlippedRef.current = false;
+      setClickFlipped(false);
+
+      if (tiltRef.current) {
+        tiltRef.current.style.transition = "none";
+        tiltRef.current.style.transform =
+          "translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg)";
+      }
+      if (frontGlareRef.current) frontGlareRef.current.style.opacity = "0";
+      if (backGlareRef.current) backGlareRef.current.style.opacity = "0";
+
+      const stage = stageRef.current;
+      const pos = posRef.current;
+      const depth = depthRef.current;
+      const veil = energyVeilRef.current;
+
+      stage.style.zIndex = "55";
+      stage.style.opacity = "1";
+      pos.style.pointerEvents = "none";
+
+      if (depth) {
+        depth.style.opacity = "1";
+        depth.style.transform = "scale(1) rotateX(0deg) rotateZ(0deg)";
+      }
+
+      const startX = currentPoseRef.current.x - CARD_W * 0.5;
+      const startY = currentPoseRef.current.y - CARD_H * 0.5;
+      const dockX = payload.dockX - CARD_W * 0.5;
+      const dockY = payload.dockY - CARD_H * 0.5;
+      const sx = Math.max(0.24, Math.min(0.45, (payload.dockWidth * 1.05) / CARD_W));
+      const sy = 0.088;
+
+      const liftAnim = pos.animate(
+        [
+          {
+            transform: `translate3d(${startX.toFixed(1)}px, ${startY.toFixed(1)}px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg)`,
+            opacity: 1,
+          },
+          {
+            transform: `translate3d(${dockX.toFixed(1)}px, ${dockY.toFixed(1)}px, 0px) scale3d(${sx.toFixed(3)}, ${sy}, 1) rotateX(18deg) rotateY(86deg)`,
+            opacity: 0.06,
+          },
+        ],
+        {
+          duration: 300,
+          easing: "cubic-bezier(0.42, 0, 0.2, 1)",
+          fill: "forwards",
+        },
+      );
+
+      const veilAnim = veil?.animate(
+        [{ opacity: 0 }, { opacity: 0.82 }],
+        {
+          duration: 270,
+          easing: "ease-in",
+          fill: "forwards",
+        },
+      );
+
+      liftAnim.finished
+        .then(() => {
+          // Phase 2: Merge pulse inside Navbar pill + trigger route change!
+          dispatchNavMergePulse({ spotX: payload.spotX });
+
+          // Hold invisible inside navbar until new route's anchor slot mounts
+          pos.style.transform = `translate3d(${dockX.toFixed(1)}px, ${dockY.toFixed(1)}px, 0px) scale3d(${sx.toFixed(3)}, ${sy}, 1)`;
+          pos.style.opacity = "0";
+          liftAnim.cancel();
+          veilAnim?.cancel();
+          if (veil) veil.style.opacity = "0.8";
+
+          const safetyTimer = window.setTimeout(() => {
+            if (pendingEmergeRef.current) {
+              pendingEmergeRef.current = null;
+              dockActiveRef.current = false;
+              setInNavTransit(false);
+              if (posRef.current) posRef.current.style.opacity = "1";
+              if (energyVeilRef.current) energyVeilRef.current.style.opacity = "0";
+              window.dispatchEvent(new Event("affan-card-refresh"));
+            }
+          }, 1600);
+
+          pendingEmergeRef.current = {
+            dockX,
+            dockY,
+            sx,
+            sy,
+            fromPathname: window.location.pathname,
+            safetyTimer,
+          };
+
+          payload.navigate();
+        })
+        .catch(() => {
+          dockActiveRef.current = false;
+          setInNavTransit(false);
+          payload.navigate();
+        });
+    };
+
+    window.addEventListener(NAV_DOCK_EVENT, handleNavDock);
+    return () => window.removeEventListener(NAV_DOCK_EVENT, handleNavDock);
+  }, []);
+
+  // Main scroll-tracking loop + Phase 3 (Emerge smoothly from Navbar on new route!)
   useEffect(() => {
     if (typeof window === "undefined") return;
 
@@ -446,42 +438,17 @@ export function TravelingCardStage() {
     let slots: SlotNode[] = [];
     let rafId: number | null = null;
     let lastTime = 0;
-    let initialized = false;
     let lastFrontId = "";
     let lastBackId = "";
     let lastActiveIdx = -1;
     let lastBehindState: boolean | null = null;
+    let emergeTimer: number | null = null;
 
-    const current = {
-      x: 0,
-      y: 0,
-      flipDeg: 0,
-      depthScale: 1,
-      depthOpacity: 1,
-      restYaw: -5,
-      vx: 0,
-      vy: 0,
-    };
-
-    const scanSlots = () => {
-      const anchors = Array.from(
-        document.querySelectorAll<HTMLElement>("[data-card-anchor]"),
-      );
-      slots = anchors
-        .map((anchor) => {
-          const sectionId = anchor.dataset.cardAnchor || "";
-          const side: CardSide =
-            anchor.dataset.cardSide === "left" ? "left" : "right";
-          const lane =
-            anchor.closest<HTMLElement>("[data-card-lane]") ||
-            anchor.parentElement ||
-            anchor;
-          return { sectionId, side, anchor, lane };
-        })
-        .filter((item) => item.sectionId.length > 0);
-    };
+    const current = currentPoseRef.current;
 
     const applyDOM = (behind: boolean, visible: boolean) => {
+      if (dockActiveRef.current) return;
+
       const stage = stageRef.current;
       const pos = posRef.current;
       const depth = depthRef.current;
@@ -496,15 +463,16 @@ export function TravelingCardStage() {
       }
 
       if (pos) {
+        pos.style.opacity = "1";
         pos.style.pointerEvents = behind || !visible ? "none" : "auto";
         pos.style.transform = `translate3d(${(current.x - CARD_W * 0.5).toFixed(2)}px, ${(current.y - CARD_H * 0.5).toFixed(2)}px, 0px)`;
       }
 
       if (depth) {
-        const bankZ = Math.max(-5.5, Math.min(5.5, current.vx * 0.008));
-        const bankX = Math.max(-4.5, Math.min(4.5, -current.vy * 0.007));
+        const bankZ = Math.max(-5, Math.min(5, current.vx * 0.0075));
+        const bankX = Math.max(-4, Math.min(4, -current.vy * 0.0065));
         depth.style.opacity = current.depthOpacity.toFixed(3);
-        depth.style.transform = `scale(${current.depthScale.toFixed(4)}) rotateX(${bankX.toFixed(2)}deg) rotateZ(${bankZ.toFixed(2)}deg)`;
+        depth.style.transform = `scale3d(${current.depthScale.toFixed(4)}, ${current.depthScale.toFixed(4)}, 1) rotateX(${bankX.toFixed(2)}deg) rotateZ(${bankZ.toFixed(2)}deg)`;
       }
 
       if (flip) {
@@ -516,13 +484,15 @@ export function TravelingCardStage() {
     const tick = (now: number) => {
       rafId = null;
 
+      if (dockActiveRef.current) return;
+
       if (window.innerWidth < 1024) {
         applyDOM(true, false);
         return;
       }
 
       if (slots.length === 0) {
-        scanSlots();
+        slots = scanPageSlots();
       }
 
       const target = computeTargetPose(slots, clickFlippedRef.current);
@@ -531,13 +501,11 @@ export function TravelingCardStage() {
         return;
       }
 
-      // Auto-reset manual click flip as soon as the card begins crossing sections
       if (target.isCrossing && clickFlippedRef.current) {
         clickFlippedRef.current = false;
         setClickFlipped(false);
       }
 
-      // Sync React card faces ONLY when section pair changes (0 renders during smooth scroll!)
       if (
         target.frontId !== lastFrontId ||
         target.backId !== lastBackId ||
@@ -555,7 +523,7 @@ export function TravelingCardStage() {
         });
       }
 
-      if (!initialized || reducedMotion) {
+      if (!current.initialized || reducedMotion) {
         current.x = target.x;
         current.y = target.y;
         current.flipDeg = target.flipDeg;
@@ -564,7 +532,7 @@ export function TravelingCardStage() {
         current.restYaw = target.restYaw;
         current.vx = 0;
         current.vy = 0;
-        initialized = true;
+        current.initialized = true;
         lastTime = now;
         applyDOM(target.isCrossing || target.nearChrome, true);
         return;
@@ -573,9 +541,8 @@ export function TravelingCardStage() {
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
 
-      // Framerate-independent liquid inertial smoothing
-      const alphaPos = 1 - Math.exp(-8.5 * dt);
-      const alphaFlip = 1 - Math.exp(-7.2 * dt);
+      const alphaPos = 1 - Math.exp(-9.2 * dt);
+      const alphaFlip = 1 - Math.exp(-7.8 * dt);
 
       const prevX = current.x;
       const prevY = current.y;
@@ -594,7 +561,6 @@ export function TravelingCardStage() {
       current.vx = (current.x - prevX) / dt;
       current.vy = (current.y - prevY) / dt;
 
-      // Guarantee card stays BEHIND <main z-10> whenever crossing, mid-flight, or near Navbar/Footer!
       const distX = Math.abs(current.x - target.x);
       const distY = Math.abs(current.y - target.y);
       const modFlip = ((current.flipDeg % 180) + 180) % 180;
@@ -637,6 +603,7 @@ export function TravelingCardStage() {
     };
 
     const schedule = () => {
+      if (dockActiveRef.current) return;
       if (rafId === null) {
         lastTime = performance.now();
         rafId = window.requestAnimationFrame(tick);
@@ -644,15 +611,129 @@ export function TravelingCardStage() {
     };
 
     const rescanAndSchedule = () => {
-      scanSlots();
+      if (dockActiveRef.current) return;
+      slots = scanPageSlots();
       schedule();
     };
 
-    // Initial scan + follow-up scan after route/PageTransition settles
-    scanSlots();
-    schedule();
-    const t1 = window.setTimeout(rescanAndSchedule, 120);
-    const t2 = window.setTimeout(rescanAndSchedule, 420);
+    // === PHASE 3: Check if we arrived from a Navbar-Merge transition ===
+    const pending = pendingEmergeRef.current;
+    if (pending) {
+      window.clearTimeout(pending.safetyTimer);
+      pendingEmergeRef.current = null;
+
+      // Ensure new page starts cleanly at top before measuring destination slot
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      // Wait ~110ms for the new route DOM & sticky anchor slot to paint cleanly
+      emergeTimer = window.setTimeout(() => {
+        slots = scanPageSlots();
+        const target = computeTargetPose(slots, false);
+        const pos = posRef.current;
+        const flip = flipRef.current;
+        const veil = energyVeilRef.current;
+        const stage = stageRef.current;
+
+        if (!target || !pos || !stage) {
+          dockActiveRef.current = false;
+          setInNavTransit(false);
+          if (veil) veil.style.opacity = "0";
+          rescanAndSchedule();
+          return;
+        }
+
+        // Sync new page's bespoke card face while still docked inside navbar
+        lastFrontId = target.frontId;
+        lastBackId = target.backId;
+        lastActiveIdx = target.activeIndex;
+        setPair({
+          frontId: target.frontId,
+          backId: target.backId,
+          activeSide: target.activeSide,
+          activeIndex: target.activeIndex,
+          isFrontVisible: target.isFrontVisible,
+        });
+
+        // Wait 2 animation frames so React commits the new bespoke card layout BEFORE unfolding out of navbar
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            if (flip) {
+              flip.style.transform = `rotateY(${target.restYaw.toFixed(2)}deg)`;
+            }
+
+            const destX = target.x - CARD_W * 0.5;
+            const destY = target.y - CARD_H * 0.5;
+
+            stage.style.opacity = "1";
+            stage.style.zIndex = "55";
+
+            const emergeAnim = pos.animate(
+              [
+                {
+                  transform: `translate3d(${pending.dockX.toFixed(1)}px, ${pending.dockY.toFixed(1)}px, 0px) scale3d(${pending.sx.toFixed(3)}, ${pending.sy}, 1) rotateX(-16deg) rotateY(-86deg)`,
+                  opacity: 0.14,
+                },
+                {
+                  transform: `translate3d(${destX.toFixed(1)}px, ${destY.toFixed(1)}px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg)`,
+                  opacity: 1,
+                },
+              ],
+              {
+                duration: 430,
+                easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+                fill: "forwards",
+              },
+            );
+
+            const veilOut = veil?.animate(
+              [{ opacity: 0.78 }, { opacity: 0 }],
+              {
+                duration: 280,
+                easing: "ease-out",
+                fill: "forwards",
+              },
+            );
+
+            emergeAnim.finished
+              .then(() => {
+                emergeAnim.cancel();
+                veilOut?.cancel();
+                if (veil) veil.style.opacity = "0";
+
+                // Hand off seamlessly to scroll loop at exact landed coordinates (zero jump!)
+                current.x = target.x;
+                current.y = target.y;
+                current.flipDeg = target.flipDeg;
+                current.depthScale = 1;
+                current.depthOpacity = 1;
+                current.restYaw = target.restYaw;
+                current.vx = 0;
+                current.vy = 0;
+                current.initialized = true;
+
+                dockActiveRef.current = false;
+                setInNavTransit(false);
+                lastBehindState = null;
+                applyDOM(target.isCrossing || target.nearChrome, true);
+              })
+              .catch(() => {
+                dockActiveRef.current = false;
+                setInNavTransit(false);
+                if (veil) veil.style.opacity = "0";
+                rescanAndSchedule();
+              });
+          });
+        });
+      }, 115);
+    } else {
+      // Normal mount or browser back/forward navigation
+      current.initialized = false;
+      slots = scanPageSlots();
+      schedule();
+    }
+
+    const t1 = window.setTimeout(rescanAndSchedule, 140);
+    const t2 = window.setTimeout(rescanAndSchedule, 460);
 
     const resizeObserver =
       typeof ResizeObserver !== "undefined"
@@ -667,6 +748,7 @@ export function TravelingCardStage() {
 
     return () => {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
+      if (emergeTimer !== null) window.clearTimeout(emergeTimer);
       window.clearTimeout(t1);
       window.clearTimeout(t2);
       resizeObserver?.disconnect();
@@ -677,11 +759,13 @@ export function TravelingCardStage() {
   }, [pathname]);
 
   const handleMouseEnter = () => {
+    if (dockActiveRef.current) return;
     setHovered(true);
     window.dispatchEvent(new Event("affan-card-refresh"));
   };
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
+    if (dockActiveRef.current) return;
     const target = tiltRef.current;
     if (!target) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -690,11 +774,11 @@ export function TravelingCardStage() {
     const nx = (event.clientX - rect.left) / rect.width - 0.5;
     const ny = (event.clientY - rect.top) / rect.height - 0.5;
 
-    const tiltY = nx * 30; // ±15deg
-    const tiltX = -ny * 24; // ±12deg
-    const tiltZ = nx * 4; // ±2deg bank
-    const pullX = nx * 14; // magnetic cursor follow
-    const pullY = ny * 10;
+    const tiltY = nx * 28;
+    const tiltX = -ny * 22;
+    const tiltZ = nx * 3.5;
+    const pullX = nx * 12;
+    const pullY = ny * 9;
 
     target.style.transition = "transform 110ms ease-out";
     target.style.transform = `translate3d(${pullX.toFixed(1)}px, ${pullY.toFixed(1)}px, 12px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) rotateZ(${tiltZ.toFixed(2)}deg)`;
@@ -705,11 +789,11 @@ export function TravelingCardStage() {
 
     if (frontGlareRef.current) {
       frontGlareRef.current.style.opacity = "1";
-      frontGlareRef.current.style.background = `radial-gradient(circle at ${gxFront.toFixed(1)}% ${gy.toFixed(1)}%, rgba(186, 230, 253, 0.28) 0%, rgba(56, 189, 248, 0.1) 36%, rgba(9, 13, 22, 0) 68%)`;
+      frontGlareRef.current.style.background = `radial-gradient(circle at ${gxFront.toFixed(1)}% ${gy.toFixed(1)}%, rgba(186, 230, 253, 0.26) 0%, rgba(56, 189, 248, 0.09) 36%, rgba(9, 13, 22, 0) 68%)`;
     }
     if (backGlareRef.current) {
       backGlareRef.current.style.opacity = "1";
-      backGlareRef.current.style.background = `radial-gradient(circle at ${gxBack.toFixed(1)}% ${gy.toFixed(1)}%, rgba(186, 230, 253, 0.28) 0%, rgba(56, 189, 248, 0.1) 36%, rgba(9, 13, 22, 0) 68%)`;
+      backGlareRef.current.style.background = `radial-gradient(circle at ${gxBack.toFixed(1)}% ${gy.toFixed(1)}%, rgba(186, 230, 253, 0.26) 0%, rgba(56, 189, 248, 0.09) 36%, rgba(9, 13, 22, 0) 68%)`;
     }
   };
 
@@ -717,7 +801,7 @@ export function TravelingCardStage() {
     setHovered(false);
     if (tiltRef.current) {
       tiltRef.current.style.transition =
-        "transform 620ms cubic-bezier(0.22, 1, 0.36, 1)";
+        "transform 560ms cubic-bezier(0.22, 1, 0.36, 1)";
       tiltRef.current.style.transform =
         "translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg)";
     }
@@ -727,6 +811,7 @@ export function TravelingCardStage() {
   };
 
   const handleToggleFlip = () => {
+    if (dockActiveRef.current) return;
     setClickFlipped((prev) => {
       const next = !prev;
       clickFlippedRef.current = next;
@@ -735,7 +820,6 @@ export function TravelingCardStage() {
     });
   };
 
-  // When user clicks a parked card, show the executive "A." crest on the revealed opposite side
   const showCrestOnFront = clickFlipped && !pair.isFrontVisible;
   const showCrestOnBack = clickFlipped && pair.isFrontVisible;
   const activeFace = pair.isFrontVisible ? frontFace : backFace;
@@ -744,9 +828,8 @@ export function TravelingCardStage() {
     <div
       ref={stageRef}
       style={{ opacity: 0, zIndex: 25 }}
-      className="pointer-events-none fixed inset-0 hidden overflow-hidden transition-opacity duration-300 lg:block"
+      className="pointer-events-none fixed inset-0 hidden overflow-hidden transition-opacity duration-200 lg:block"
     >
-      {/* Single card positioned smoothly onto active section's empty anchor slot */}
       <div
         ref={posRef}
         role="button"
@@ -768,11 +851,11 @@ export function TravelingCardStage() {
           width: `${CARD_W}px`,
           height: `${CARD_H}px`,
           perspective: "1350px",
-          willChange: "transform",
+          willChange: "transform, opacity",
+          contain: "layout style",
         }}
         className="absolute top-0 left-0 cursor-pointer rounded-[28px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38BDF8]"
       >
-        {/* Depth + aerodynamic banking layer (recedes behind content while crossing) */}
         <div
           ref={depthRef}
           style={{
@@ -781,21 +864,18 @@ export function TravelingCardStage() {
           }}
           className="h-full w-full"
         >
-          {/* Tactile hover zoom-out -> zoom-in pop + alive hover breathing */}
           <div
-            data-hovered={hovered}
+            data-hovered={hovered && !inNavTransit}
             className="card-hover-stage h-full w-full"
             style={{ transformStyle: "preserve-3d" }}
           >
-            {/* Alive continuous 3D idle sway (pauses cleanly on hover) */}
             <div
               className="animate-card-sway h-full w-full"
               style={{
                 transformStyle: "preserve-3d",
-                animationPlayState: hovered ? "paused" : "running",
+                animationPlayState: hovered || inNavTransit ? "paused" : "running",
               }}
             >
-              {/* Real-time magnetic cursor 3D tilt */}
               <div
                 ref={tiltRef}
                 style={{
@@ -804,7 +884,6 @@ export function TravelingCardStage() {
                 }}
                 className="h-full w-full"
               >
-                {/* Single 180°-per-section double-sided 3D flip body */}
                 <div
                   ref={flipRef}
                   style={{
@@ -836,6 +915,18 @@ export function TravelingCardStage() {
                     isBackFace
                   />
                 </div>
+
+                {/* Pure GPU opacity-only cobalt-cyan merge veil (sits cleanly over front OR back face) */}
+                <div
+                  ref={energyVeilRef}
+                  aria-hidden="true"
+                  style={{
+                    opacity: 0,
+                    transform: "translateZ(6px)",
+                    willChange: "opacity",
+                  }}
+                  className="pointer-events-none absolute inset-0 rounded-[28px] bg-gradient-to-br from-[#3B82F6] to-[#38BDF8]"
+                />
               </div>
             </div>
           </div>

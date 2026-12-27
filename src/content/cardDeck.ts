@@ -3,9 +3,45 @@ import { getProjectBySlug } from "./projects";
 
 export type CardSide = "left" | "right";
 
+export type CardLayoutVariant =
+  | "portrait"
+  | "bento"
+  | "terminal"
+  | "matrix"
+  | "timeline"
+  | "pass";
+
+export interface CardBentoTile {
+  label: string;
+  value: string;
+}
+
+export interface CardTerminalRow {
+  label: string;
+  badge: string;
+  tone?: "emerald" | "sky" | "slate";
+}
+
+export interface CardMatrixMeter {
+  label: string;
+  level: 1 | 2 | 3 | 4;
+}
+
+export interface CardTimelineNode {
+  period: string;
+  title: string;
+  subtitle: string;
+}
+
+export interface CardChannelRow {
+  label: string;
+  value: string;
+}
+
 export interface DynamicCardFace {
   id: string;
   step: string;
+  variant: CardLayoutVariant;
   eyebrow: string;
   headline: string;
   subline: string;
@@ -15,22 +51,40 @@ export interface DynamicCardFace {
   accentHex: string;
   glowHex: string;
   showPhoto?: boolean;
+  statusBadge?: string;
+  bentoTiles?: CardBentoTile[];
+  quoteText?: string;
+  terminalTitle?: string;
+  terminalLines?: string[];
+  terminalRows?: CardTerminalRow[];
+  matrixChips?: string[];
+  matrixMeters?: CardMatrixMeter[];
+  timelineNodes?: CardTimelineNode[];
+  channelRows?: CardChannelRow[];
 }
+
+type LocalizedFaceCopy = Omit<
+  DynamicCardFace,
+  "id" | "step" | "variant" | "accentHex" | "glowHex" | "showPhoto"
+>;
 
 type LocalizedCardDef = {
   id: string;
   step: string;
+  variant: CardLayoutVariant;
   accentHex: string;
   glowHex: string;
   showPhoto?: boolean;
-  en: Omit<DynamicCardFace, "id" | "step" | "accentHex" | "glowHex" | "showPhoto">;
-  idLocale: Omit<DynamicCardFace, "id" | "step" | "accentHex" | "glowHex" | "showPhoto">;
+  en: LocalizedFaceCopy;
+  idLocale: LocalizedFaceCopy;
 };
 
 const staticCardDefs: Record<string, LocalizedCardDef> = {
+  // === HOME PAGE (5 DISTINCT LAYOUTS AS YOU SCROLL!) ===
   "home-hero": {
     id: "home-hero",
     step: "01 / 05",
+    variant: "portrait",
     accentHex: "#3B82F6",
     glowHex: "#38BDF8",
     showPhoto: true,
@@ -38,6 +92,7 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
       eyebrow: "IDENTITY // PORTRAIT",
       headline: "AFFAN.",
       subline: "Affan Mangi L · Telkom University '25",
+      statusBadge: "OPEN TO INTERN",
       highlights: ["Building Ideas Into Digital Solutions", "Beyond Code, Building Impact."],
       footerLeft: "STATUS: OPEN",
       footerRight: "BANDUNG, ID",
@@ -46,6 +101,7 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
       eyebrow: "IDENTITAS // POTRET",
       headline: "AFFAN.",
       subline: "Affan Mangi L · Telkom University '25",
+      statusBadge: "TERBUKA MAGANG",
       highlights: ["Mengubah Ide Menjadi Solusi Digital", "Melampaui Kode, Membangun Dampak."],
       footerLeft: "STATUS: TERBUKA",
       footerRight: "BANDUNG, ID",
@@ -54,12 +110,20 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
   "home-pillars": {
     id: "home-pillars",
     step: "02 / 05",
+    variant: "bento",
     accentHex: "#38BDF8",
     glowHex: "#93C5FD",
     en: {
       eyebrow: "CORE FOCUS // PILLARS",
       headline: "HOW I BUILD",
       subline: "Structured engineering meets clear analysis.",
+      bentoTiles: [
+        { label: "01 · CODE", value: "Software Dev" },
+        { label: "02 · DATA", value: "Analytics" },
+        { label: "03 · TEAM", value: "Git & PRs" },
+        { label: "04 · HABIT", value: "Growth" },
+      ],
+      quoteText: "Learn continuously. Think critically. Build something meaningful.",
       highlights: ["01 · Software Engineering", "02 · Analytical Thinking", "03 · Continuous Growth"],
       footerLeft: "MINDSET",
       footerRight: "CLARITY FIRST",
@@ -68,6 +132,13 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
       eyebrow: "FOKUS UTAMA // PILAR",
       headline: "CARA SAYA",
       subline: "Rekayasa terstruktur & analisis yang jernih.",
+      bentoTiles: [
+        { label: "01 · KODE", value: "Software Dev" },
+        { label: "02 · DATA", value: "Analisis Data" },
+        { label: "03 · TIM", value: "Alur Git/PR" },
+        { label: "04 · FOKUS", value: "Tumbuh" },
+      ],
+      quoteText: "Belajar terus-menerus. Berpikir kritis. Bangun sesuatu yang bermakna.",
       highlights: ["01 · Rekayasa Software", "02 · Pemikiran Analitis", "03 · Tumbuh Berkelanjutan"],
       footerLeft: "POLA PIKIR",
       footerRight: "TERUKUR",
@@ -76,20 +147,43 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
   "home-projects": {
     id: "home-projects",
     step: "03 / 05",
+    variant: "terminal",
     accentHex: "#3B82F6",
     glowHex: "#38BDF8",
     en: {
-      eyebrow: "SELECTED WORK // PRJ",
+      eyebrow: "SELECTED WORK // CODE",
       headline: "PROJECTS",
       subline: "Shipped builds & honest concept stages.",
+      terminalTitle: "latihan.alg → main.go",
+      terminalLines: [
+        "program TelUPseudo",
+        "kamus  n : integer",
+        "algoritma  output(n)",
+      ],
+      terminalRows: [
+        { label: "Tel-U Pseudocode Ext", badge: "v1.0", tone: "emerald" },
+        { label: "Photo Sorter Tele Bot", badge: "v3", tone: "emerald" },
+        { label: "Data · WiFi · Algo", badge: "NEXT", tone: "sky" },
+      ],
       highlights: ["Tel-U Pseudocode Ext", "Photo Sorter Tele Bot", "Data, WiFi & Algo"],
       footerLeft: "5 INITIATIVES",
       footerRight: "VERIFIED",
     },
     idLocale: {
-      eyebrow: "INISIATIF PILIHAN // PRJ",
+      eyebrow: "INISIATIF PILIHAN // KODE",
       headline: "PROYEK",
       subline: "Karya nyata & konsep yang transparan.",
+      terminalTitle: "latihan.alg → main.go",
+      terminalLines: [
+        "program TelUPseudo",
+        "kamus  n : integer",
+        "algoritma  output(n)",
+      ],
+      terminalRows: [
+        { label: "Ekstensi Tel-U Pseudo", badge: "v1.0", tone: "emerald" },
+        { label: "Bot Tele Sortir Foto", badge: "v3", tone: "emerald" },
+        { label: "Data · WiFi · Algo", badge: "KONSEP", tone: "sky" },
+      ],
       highlights: ["Ekstensi Tel-U Pseudo", "Bot Tele Sortir Foto", "Data, WiFi & Algo"],
       footerLeft: "5 INISIATIF",
       footerRight: "TERVERIFIKASI",
@@ -98,20 +192,33 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
   "home-explore": {
     id: "home-explore",
     step: "04 / 05",
+    variant: "matrix",
     accentHex: "#38BDF8",
     glowHex: "#93C5FD",
     en: {
-      eyebrow: "PORTFOLIO MAP // INDEX",
+      eyebrow: "PORTFOLIO MAP // STACK",
       headline: "EXPLORE",
-      subline: "Navigate the complete personal profile.",
+      subline: "Navigate skills, leadership & timeline.",
+      matrixChips: ["TypeScript", "Node.js", "Golang", "Python", "C++", "SQL"],
+      matrixMeters: [
+        { label: "Software Builds", level: 3 },
+        { label: "Org Leadership", level: 3 },
+        { label: "Data & SQL", level: 2 },
+      ],
       highlights: ["About & Philosophy", "Skills & Tech Stack", "Experience & Journey"],
       footerLeft: "BILINGUAL",
       footerRight: "EN · ID",
     },
     idLocale: {
-      eyebrow: "PETA PORTOFOLIO // INDEKS",
+      eyebrow: "PETA PORTOFOLIO // STACK",
       headline: "JELAJAHI",
-      subline: "Telusuri profil lengkap secara terstruktur.",
+      subline: "Telusuri keahlian, pengalaman & linimasa.",
+      matrixChips: ["TypeScript", "Node.js", "Golang", "Python", "C++", "SQL"],
+      matrixMeters: [
+        { label: "Karya Software", level: 3 },
+        { label: "Kepemimpinan", level: 3 },
+        { label: "Data & SQL", level: 2 },
+      ],
       highlights: ["Tentang & Filosofi", "Keahlian & Teknologi", "Pengalaman & Perjalanan"],
       footerLeft: "DWIBAHASA",
       footerRight: "EN · ID",
@@ -120,67 +227,105 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
   "home-contact": {
     id: "home-contact",
     step: "05 / 05",
+    variant: "pass",
     accentHex: "#3B82F6",
     glowHex: "#38BDF8",
     en: {
-      eyebrow: "CONNECT // COLLABORATE",
+      eyebrow: "CONNECT // DIGITAL PASS",
       headline: "LET'S TALK",
-      subline: "Open for internships & meaningful projects.",
+      subline: "Open for internships & collaborations.",
+      channelRows: [
+        { label: "EMAIL", value: "affanmangi22@…" },
+        { label: "GITHUB", value: "/avain22" },
+        { label: "LINKEDIN", value: "Affan Mangi L" },
+      ],
       highlights: ["Internship Roles", "Tech Collaboration", "Direct Message & Email"],
       footerLeft: "BANDUNG, ID",
       footerRight: "READY TO BUILD",
     },
     idLocale: {
-      eyebrow: "TERHUBUNG // KOLABORASI",
+      eyebrow: "TERHUBUNG // KARTU KONTAK",
       headline: "DISKUSI",
       subline: "Terbuka untuk magang & kolaborasi proyek.",
+      channelRows: [
+        { label: "EMAIL", value: "affanmangi22@…" },
+        { label: "GITHUB", value: "/avain22" },
+        { label: "LINKEDIN", value: "Affan Mangi L" },
+      ],
       highlights: ["Peluang Magang", "Kolaborasi Teknologi", "Pesan & Email Langsung"],
       footerLeft: "BANDUNG, ID",
       footerRight: "SIAP BERKARYA",
     },
   },
 
-  // ABOUT PAGE SECTIONS
+  // === ABOUT PAGE (BENTO -> PHILOSOPHY -> TIMELINE) ===
   "about-intro": {
     id: "about-intro",
     step: "01 / 03",
+    variant: "bento",
     accentHex: "#3B82F6",
     glowHex: "#38BDF8",
-    showPhoto: true,
     en: {
-      eyebrow: "ABOUT // PORTRAIT",
-      headline: "AFFAN.",
-      subline: "Affan Mangi L · Telkom University '25",
+      eyebrow: "ABOUT // BENTO PROFILE",
+      headline: "AFFAN MANGI L",
+      subline: "Informatics Student · Telkom University '25",
+      bentoTiles: [
+        { label: "CAMPUS", value: "Telkom Univ" },
+        { label: "BATCH", value: "IF '25" },
+        { label: "CITY", value: "Bandung, ID" },
+        { label: "STATUS", value: "Open Intern" },
+      ],
+      quoteText: "Learn continuously. Think critically. Build something meaningful.",
       highlights: ["Informatics · Batch 2025", "Location: Bandung, ID"],
-      footerLeft: "PERSONAL BRAND",
+      footerLeft: "BENTO CARD",
       footerRight: "ABOUT ME",
     },
     idLocale: {
-      eyebrow: "TENTANG // POTRET",
-      headline: "AFFAN.",
-      subline: "Affan Mangi L · Telkom University '25",
+      eyebrow: "TENTANG // PROFIL BENTO",
+      headline: "AFFAN MANGI L",
+      subline: "Mahasiswa Informatika · Telkom University '25",
+      bentoTiles: [
+        { label: "KAMPUS", value: "Telkom Univ" },
+        { label: "ANGKATAN", value: "IF '25" },
+        { label: "KOTA", value: "Bandung, ID" },
+        { label: "STATUS", value: "Siap Magang" },
+      ],
+      quoteText: "Belajar terus-menerus. Berpikir kritis. Bangun sesuatu yang bermakna.",
       highlights: ["Informatika · Angkatan 25", "Lokasi: Bandung, ID"],
-      footerLeft: "PERSONAL BRAND",
+      footerLeft: "KARTU BENTO",
       footerRight: "TENTANG SAYA",
     },
   },
   "about-focus": {
     id: "about-focus",
     step: "02 / 03",
+    variant: "matrix",
     accentHex: "#38BDF8",
     glowHex: "#93C5FD",
     en: {
-      eyebrow: "ABOUT // PHILOSOPHY",
+      eyebrow: "ABOUT // FOCUS AREAS",
       headline: "DIRECTION",
-      subline: "Learn continuously. Think critically.",
+      subline: "Engineering foundations & practical habits.",
+      matrixChips: ["Backend", "Dev Tools", "Cloud Bots", "SQL", "Git/PR"],
+      matrixMeters: [
+        { label: "Software Systems", level: 3 },
+        { label: "Data & Analytics", level: 2 },
+        { label: "Team Workflows", level: 3 },
+      ],
       highlights: ["Backend & Software Dev", "Data Analytics & SQL", "Clean Code & Testing"],
       footerLeft: "CURRENT FOCUS",
       footerRight: "BUILD IMPACT",
     },
     idLocale: {
-      eyebrow: "TENTANG // FILOSOFI",
+      eyebrow: "TENTANG // ARAH FOKUS",
       headline: "ARAH FOKUS",
-      subline: "Belajar terus-menerus. Berpikir kritis.",
+      subline: "Fondasi rekayasa & kebiasaan kerja rapi.",
+      matrixChips: ["Backend", "Dev Tools", "Cloud Bots", "SQL", "Git/PR"],
+      matrixMeters: [
+        { label: "Sistem Software", level: 3 },
+        { label: "Data & Analisis", level: 2 },
+        { label: "Alur Kerja Tim", level: 3 },
+      ],
       highlights: ["Backend & Software Dev", "Analisis Data & SQL", "Kode Bersih & Pengujian"],
       footerLeft: "FOKUS SAAT INI",
       footerRight: "BANGUN DAMPAK",
@@ -189,12 +334,18 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
   "about-journey": {
     id: "about-journey",
     step: "03 / 03",
+    variant: "timeline",
     accentHex: "#3B82F6",
     glowHex: "#38BDF8",
     en: {
       eyebrow: "ABOUT // TIMELINE",
       headline: "2025 → 2026+",
       subline: "Step-by-step growth in technology.",
+      timelineNodes: [
+        { period: "2025", title: "Telkom University '25", subtitle: "Informatics · HIMAMIRA · HIPMI" },
+        { period: "2026", title: "Shipped Real Tools", subtitle: "VS Code Ext & Telegram Bot" },
+        { period: "2026+", title: "Industry Readiness", subtitle: "Software, Data & Impact" },
+      ],
       highlights: ["2025 · Foundations", "2026 · Software & Data", "2026+ · Real Impact"],
       footerLeft: "MILESTONES",
       footerRight: "CONTINUOUS",
@@ -203,30 +354,58 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
       eyebrow: "TENTANG // LINIMASA",
       headline: "2025 → 2026+",
       subline: "Langkah nyata bertumbuh di teknologi.",
+      timelineNodes: [
+        { period: "2025", title: "Telkom University '25", subtitle: "Informatika · HIMAMIRA · HIPMI" },
+        { period: "2026", title: "Karya Nyata Dirilis", subtitle: "Ekstensi VS Code & Bot Tele" },
+        { period: "2026+", title: "Siap Industri", subtitle: "Software, Data & Dampak" },
+      ],
       highlights: ["2025 · Fondasi Dasar", "2026 · Software & Data", "2026+ · Dampak Nyata"],
       footerLeft: "TONGGAK",
       footerRight: "BERKELANJUTAN",
     },
   },
 
-  // PROJECTS PAGE SECTIONS
+  // === PROJECTS PAGE (CODE TERMINAL & SHIPPED ARCHITECTURE) ===
   "projects-header": {
     id: "projects-header",
     step: "01 / 02",
+    variant: "terminal",
     accentHex: "#3B82F6",
     glowHex: "#38BDF8",
     en: {
-      eyebrow: "PROJECTS // DIRECTORY",
+      eyebrow: "PROJECTS // CODE BLUEPRINT",
       headline: "SHOWCASE",
       subline: "Completed builds & transparent concepts.",
+      terminalTitle: "telu-pseudocode.alg",
+      terminalLines: [
+        "program TelUPseudo",
+        "kamus  mode : Practice | Exam",
+        "algoritma  convertToGo()",
+      ],
+      terminalRows: [
+        { label: "VS Code Extension", badge: "DONE", tone: "emerald" },
+        { label: "Photo Sorter Bot", badge: "DONE", tone: "emerald" },
+        { label: "3 Upcoming Plans", badge: "PLAN", tone: "sky" },
+      ],
       highlights: ["VS Code Ext (Completed)", "Telegram Bot (Completed)", "Data, WiFi & Algo Plans"],
       footerLeft: "5 PROJECTS",
       footerRight: "VERIFIED STAGES",
     },
     idLocale: {
-      eyebrow: "PROYEK // DIREKTORI",
+      eyebrow: "PROYEK // BLUEPRINT KODE",
       headline: "KATALOG",
       subline: "Karya selesai & konsep secara transparan.",
+      terminalTitle: "telu-pseudocode.alg",
+      terminalLines: [
+        "program TelUPseudo",
+        "kamus  mode : Practice | Exam",
+        "algoritma  convertToGo()",
+      ],
+      terminalRows: [
+        { label: "Ekstensi VS Code", badge: "SELESAI", tone: "emerald" },
+        { label: "Bot Sortir Foto", badge: "SELESAI", tone: "emerald" },
+        { label: "3 Rencana Konsep", badge: "KONSEP", tone: "sky" },
+      ],
       highlights: ["Ekstensi VS Code (Selesai)", "Bot Telegram (Selesai)", "Konsep Data, WiFi & Algo"],
       footerLeft: "5 PROYEK",
       footerRight: "TAHAP JUJUR",
@@ -235,44 +414,72 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
   "projects-grid": {
     id: "projects-grid",
     step: "02 / 02",
+    variant: "bento",
     accentHex: "#38BDF8",
     glowHex: "#93C5FD",
     en: {
       eyebrow: "PROJECTS // CASE STUDIES",
       headline: "DEEP DIVES",
-      subline: "Click any card for full 11-part breakdown.",
+      subline: "Every card opens an 11-part technical breakdown.",
+      bentoTiles: [
+        { label: "SHIPPED", value: "2 Working" },
+        { label: "CONCEPTS", value: "3 Planned" },
+        { label: "WORKFLOW", value: "3-Dev PRs" },
+        { label: "BOT DISK", value: "0 MB Local" },
+      ],
+      quoteText: "Honest engineering documentation — zero inflated metrics.",
       highlights: ["Problem & Objectives", "Technical Approach", "Stack & Lessons Learned"],
       footerLeft: "CLICK TO OPEN",
-      footerRight: "FULL DETAILS",
+      footerRight: "CASE STUDIES",
     },
     idLocale: {
       eyebrow: "PROYEK // STUDI KASUS",
       headline: "DETAIL",
-      subline: "Klik kartu proyek untuk detail lengkap.",
+      subline: "Klik kartu proyek untuk uraian teknis lengkap.",
+      bentoTiles: [
+        { label: "RILIS", value: "2 Karya" },
+        { label: "KONSEP", value: "3 Rencana" },
+        { label: "TIM", value: "3-Dev PR" },
+        { label: "DISK BOT", value: "0 MB Lokal" },
+      ],
+      quoteText: "Dokumentasi rekayasa yang jujur — tanpa metrik buatan.",
       highlights: ["Masalah & Tujuan", "Pendekatan Teknis", "Stack & Pembelajaran"],
       footerLeft: "KLIK UNTUK BUKA",
       footerRight: "STUDI KASUS",
     },
   },
 
-  // SKILLS PAGE SECTIONS (3 balanced alternating sections)
+  // === SKILLS PAGE (STACK MATRIX -> ANALYTICS -> LEARNING) ===
   "skills-core": {
     id: "skills-core",
     step: "01 / 03",
+    variant: "matrix",
     accentHex: "#3B82F6",
     glowHex: "#38BDF8",
     en: {
-      eyebrow: "SKILLS // CORE TECH",
+      eyebrow: "SKILLS // STACK MATRIX",
       headline: "CODE & DATA",
-      subline: "Programming languages & relational databases.",
+      subline: "Languages & relational database foundations.",
+      matrixChips: ["TypeScript", "Node.js", "Golang", "C++", "Python", "MySQL", "SQL"],
+      matrixMeters: [
+        { label: "TS / Node.js", level: 3 },
+        { label: "Golang & SQL", level: 2 },
+        { label: "Python & C++", level: 2 },
+      ],
       highlights: ["TypeScript · Node · Go", "C++ · Python · SQL", "Linked to Real Builds"],
       footerLeft: "FOUNDATIONS",
       footerRight: "PROJECT-LINKED",
     },
     idLocale: {
-      eyebrow: "KEAHLIAN // INTI",
+      eyebrow: "KEAHLIAN // MATRIKS STACK",
       headline: "KODE & DATA",
       subline: "Bahasa pemrograman & basis data relasional.",
+      matrixChips: ["TypeScript", "Node.js", "Golang", "C++", "Python", "MySQL", "SQL"],
+      matrixMeters: [
+        { label: "TS / Node.js", level: 3 },
+        { label: "Golang & SQL", level: 2 },
+        { label: "Python & C++", level: 2 },
+      ],
       highlights: ["TypeScript · Node · Go", "C++ · Python · SQL", "Tertaut Karya Nyata"],
       footerLeft: "FONDASI",
       footerRight: "TERTAUT PROYEK",
@@ -281,12 +488,20 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
   "skills-data-web": {
     id: "skills-data-web",
     step: "02 / 03",
+    variant: "bento",
     accentHex: "#38BDF8",
     glowHex: "#93C5FD",
     en: {
       eyebrow: "SKILLS // ANALYTICS & WEB",
       headline: "WEB & LOGIC",
-      subline: "Data analysis, UI/UX, and analytical habits.",
+      subline: "Quantitative reasoning & clean UI structure.",
+      bentoTiles: [
+        { label: "DATA", value: "R · Excel" },
+        { label: "STATS", value: "Analysis" },
+        { label: "UI / UX", value: "Clean Flow" },
+        { label: "SOFT", value: "Leadership" },
+      ],
+      quoteText: "Honest capability stages backed by real projects and roles.",
       highlights: ["R · Excel · Statistics", "Frontend · UI/UX Design", "Analytical Problem Solving"],
       footerLeft: "5 DOMAINS",
       footerRight: "PRACTICAL",
@@ -294,7 +509,14 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
     idLocale: {
       eyebrow: "KEAHLIAN // ANALISIS & WEB",
       headline: "WEB & LOGIKA",
-      subline: "Analisis data, UI/UX, dan kebiasaan analitis.",
+      subline: "Penalaran kuantitatif & struktur UI bersih.",
+      bentoTiles: [
+        { label: "DATA", value: "R · Excel" },
+        { label: "STATS", value: "Analisis" },
+        { label: "UI / UX", value: "Alur Rapi" },
+        { label: "SOFT", value: "Leadership" },
+      ],
+      quoteText: "Tahap penguasaan jujur yang didukung proyek dan peran nyata.",
       highlights: ["R · Excel · Statistika", "Frontend · Desain UI/UX", "Pemikiran Analitis"],
       footerLeft: "5 BIDANG",
       footerRight: "PRAKTIS",
@@ -303,12 +525,23 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
   "skills-learning": {
     id: "skills-learning",
     step: "03 / 03",
+    variant: "terminal",
     accentHex: "#3B82F6",
     glowHex: "#38BDF8",
     en: {
       eyebrow: "SKILLS // ACTIVE GROWTH",
       headline: "LEARNING",
       subline: "Disciplines actively studied right now.",
+      terminalTitle: "roadmap-2026.log",
+      terminalLines: [
+        "> mastering CTEs & query tuning",
+        "> building clean Go/Node APIs",
+        "> applied AI & testing discipline",
+      ],
+      terminalRows: [
+        { label: "Advanced SQL & Backend", badge: "ACTIVE", tone: "sky" },
+        { label: "Software Eng & AI", badge: "STUDY", tone: "sky" },
+      ],
       highlights: ["Advanced SQL & Backend", "Data Analytics & SE", "Artificial Intelligence"],
       footerLeft: "ALWAYS GROWING",
       footerRight: "2026 FOCUS",
@@ -317,22 +550,38 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
       eyebrow: "KEAHLIAN // PERTUMBUHAN",
       headline: "BELAJAR",
       subline: "Bidang yang sedang aktif didalami saat ini.",
+      terminalTitle: "roadmap-2026.log",
+      terminalLines: [
+        "> mendalami CTE & optimasi SQL",
+        "> merancang API Go/Node bersih",
+        "> AI terapan & disiplin testing",
+      ],
+      terminalRows: [
+        { label: "SQL Lanjutan & Backend", badge: "AKTIF", tone: "sky" },
+        { label: "RPL & Kecerdasan Buatan", badge: "BELAJAR", tone: "sky" },
+      ],
       highlights: ["SQL Lanjutan & Backend", "Analisis Data & RPL", "Kecerdasan Buatan (AI)"],
       footerLeft: "TERUS BERTUMBUH",
       footerRight: "FOKUS 2026",
     },
   },
 
-  // EXPERIENCE PAGE SECTIONS
+  // === EXPERIENCE PAGE (VERTICAL TIMELINE RAIL) ===
   "experience-top": {
     id: "experience-top",
     step: "01 / 02",
+    variant: "timeline",
     accentHex: "#3B82F6",
     glowHex: "#38BDF8",
     en: {
       eyebrow: "EXPERIENCE // LEADERSHIP",
       headline: "HIMAMIRA",
       subline: "Sponsorship leadership & public relations.",
+      timelineNodes: [
+        { period: "2026 – PRESENT", title: "Head of Sponsorship", subtitle: "HIMAMIRA · Telkom Univ" },
+        { period: "OCT 2025 – NOW", title: "Public Relations (Humas)", subtitle: "HIMAMIRA · Telkom Univ" },
+        { period: "2026", title: "3-Dev Extension Team", subtitle: "Tel-U Pseudocode v1.0" },
+      ],
       highlights: ["Head of Sponsorship (2026)", "Public Relations (Oct 2025)", "Telkom University"],
       footerLeft: "CAMPUS ORG",
       footerRight: "LEADERSHIP",
@@ -341,6 +590,11 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
       eyebrow: "PENGALAMAN // ORGANISASI",
       headline: "HIMAMIRA",
       subline: "Kepemimpinan sponsorship & humas kampus.",
+      timelineNodes: [
+        { period: "2026 – SEKARANG", title: "Ketua Divisi Sponsorship", subtitle: "HIMAMIRA · Telkom Univ" },
+        { period: "OKT 2025 – KINI", title: "Anggota Divisi Humas", subtitle: "HIMAMIRA · Telkom Univ" },
+        { period: "2026", title: "Tim 3 Orang Ekstensi", subtitle: "Tel-U Pseudocode v1.0" },
+      ],
       highlights: ["Ketua Divisi Sponsor (2026)", "Anggota Humas (Okt 2025)", "Telkom University"],
       footerLeft: "ORGANISASI",
       footerRight: "KEPEMIMPINAN",
@@ -349,36 +603,57 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
   "experience-collab": {
     id: "experience-collab",
     step: "02 / 02",
+    variant: "bento",
     accentHex: "#38BDF8",
     glowHex: "#93C5FD",
     en: {
-      eyebrow: "EXPERIENCE // GROWTH",
-      headline: "TEAM & HIPMI",
+      eyebrow: "EXPERIENCE // TEAM & HIPMI",
+      headline: "GROWTH",
       subline: "Collaborative engineering & leadership study.",
+      bentoTiles: [
+        { label: "TEAMWORK", value: "4 Merged PRs" },
+        { label: "HIPMI", value: "Leadership" },
+        { label: "MINDSET", value: "Problem Fit" },
+        { label: "NETWORK", value: "Cross-Field" },
+      ],
+      quoteText: "Combining software discipline with leadership and communication.",
       highlights: ["Tel-U Pseudocode 3-Dev Team", "HIPMI Leadership Member", "Communication & Mindset"],
       footerLeft: "4 ENTRIES",
       footerRight: "VERIFIED",
     },
     idLocale: {
-      eyebrow: "PENGALAMAN // KOLABORASI",
-      headline: "TIM & HIPMI",
+      eyebrow: "PENGALAMAN // TIM & HIPMI",
+      headline: "KOLABORASI",
       subline: "Kolaborasi software & pembelajaran leadership.",
+      bentoTiles: [
+        { label: "KERJA TIM", value: "4 PR Merged" },
+        { label: "HIPMI", value: "Leadership" },
+        { label: "POLA PIKIR", value: "Solusi Nyata" },
+        { label: "JEJARING", value: "Lintas Bidang" },
+      ],
+      quoteText: "Memadukan disiplin rekayasa dengan kepemimpinan dan komunikasi.",
       highlights: ["Tim 3 Orang Tel-U Pseudo", "Anggota HIPMI · Leadership", "Komunikasi & Pola Pikir"],
       footerLeft: "4 ENTRI",
       footerRight: "TERVERIFIKASI",
     },
   },
 
-  // JOURNEY PAGE SECTIONS
+  // === JOURNEY PAGE (TIMELINE -> TERMINAL -> PASS) ===
   "journey-2025": {
     id: "journey-2025",
     step: "01 / 03",
+    variant: "timeline",
     accentHex: "#3B82F6",
     glowHex: "#38BDF8",
     en: {
       eyebrow: "JOURNEY // 2025",
       headline: "FOUNDATION",
       subline: "Beginning Informatics & core logic.",
+      timelineNodes: [
+        { period: "2025 · P01", title: "Telkom University '25", subtitle: "Informatics Degree · Bandung" },
+        { period: "OCT 2025", title: "HIMAMIRA & HIPMI", subtitle: "Public Relations & Leadership" },
+        { period: "2025 · P02", title: "Core Algorithms", subtitle: "C++, Logic & Data Structures" },
+      ],
       highlights: ["Informatics Journey", "Programming Fundamentals", "Algorithms & Logic"],
       footerLeft: "PHASE 01–02",
       footerRight: "2025",
@@ -387,6 +662,11 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
       eyebrow: "PERJALANAN // 2025",
       headline: "FONDASI",
       subline: "Memulai Informatika & logika pemrograman.",
+      timelineNodes: [
+        { period: "2025 · F01", title: "Telkom University '25", subtitle: "Studi Informatika · Bandung" },
+        { period: "OKT 2025", title: "HIMAMIRA & HIPMI", subtitle: "Divisi Humas & Leadership" },
+        { period: "2025 · F02", title: "Logika Algoritma", subtitle: "C++, Logika & Struktur Data" },
+      ],
       highlights: ["Awal Informatika", "Dasar Pemrograman", "Algoritma & Logika"],
       footerLeft: "FASE 01–02",
       footerRight: "2025",
@@ -395,12 +675,23 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
   "journey-2026": {
     id: "journey-2026",
     step: "02 / 03",
+    variant: "terminal",
     accentHex: "#38BDF8",
     glowHex: "#93C5FD",
     en: {
       eyebrow: "JOURNEY // 2026",
       headline: "EXPANSION",
-      subline: "Moving into software systems & data.",
+      subline: "Shipping real software systems & data skills.",
+      terminalTitle: "milestones-2026.sh",
+      terminalLines: [
+        "$ ship telu-pseudocode v1.0.0",
+        "$ deploy photo-sorter-bot v3",
+        "$ lead HIMAMIRA sponsorship",
+      ],
+      terminalRows: [
+        { label: "Real Software Builds", badge: "2 LIVE", tone: "emerald" },
+        { label: "Data & SQL Depth", badge: "2026", tone: "sky" },
+      ],
       highlights: ["Software Development", "Data Analytics & SQL", "Golang · Python · R"],
       footerLeft: "PHASE 03–04",
       footerRight: "2026",
@@ -408,7 +699,17 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
     idLocale: {
       eyebrow: "PERJALANAN // 2026",
       headline: "EKSPANSI",
-      subline: "Mendalami sistem perangkat lunak & data.",
+      subline: "Merilis karya software nyata & mendalami data.",
+      terminalTitle: "milestones-2026.sh",
+      terminalLines: [
+        "$ rilis telu-pseudocode v1.0.0",
+        "$ deploy photo-sorter-bot v3",
+        "$ pimpin sponsorship HIMAMIRA",
+      ],
+      terminalRows: [
+        { label: "Karya Software Nyata", badge: "2 RILIS", tone: "emerald" },
+        { label: "Analisis Data & SQL", badge: "2026", tone: "sky" },
+      ],
       highlights: ["Pengembangan Software", "Analisis Data & SQL", "Golang · Python · R"],
       footerLeft: "FASE 03–04",
       footerRight: "2026",
@@ -417,12 +718,18 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
   "journey-onward": {
     id: "journey-onward",
     step: "03 / 03",
+    variant: "pass",
     accentHex: "#3B82F6",
     glowHex: "#38BDF8",
     en: {
       eyebrow: "JOURNEY // 2026 ONWARD",
       headline: "IMPACT",
       subline: "Turning ideas into real engineering work.",
+      channelRows: [
+        { label: "GOAL", value: "Industry Intern" },
+        { label: "FOCUS", value: "Software & Data" },
+        { label: "BASE", value: "Bandung, ID" },
+      ],
       highlights: ["Documented Projects", "Professional Readiness", "Open Collaboration"],
       footerLeft: "PHASE 05",
       footerRight: "ONWARD",
@@ -431,30 +738,46 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
       eyebrow: "PERJALANAN // 2026+",
       headline: "DAMPAK",
       subline: "Mewujudkan ide menjadi karya nyata.",
+      channelRows: [
+        { label: "TARGET", value: "Magang Industri" },
+        { label: "FOKUS", value: "Software & Data" },
+        { label: "LOKASI", value: "Bandung, ID" },
+      ],
       highlights: ["Proyek Terdokumentasi", "Kesiapan Profesional", "Kolaborasi Terbuka"],
       footerLeft: "FASE 05",
       footerRight: "BERLANJUT",
     },
   },
 
-  // CONTACT PAGE
+  // === CONTACT PAGE (EXECUTIVE DIGITAL BUSINESS PASS) ===
   "contact-main": {
     id: "contact-main",
     step: "01 / 01",
+    variant: "pass",
     accentHex: "#3B82F6",
     glowHex: "#38BDF8",
     en: {
-      eyebrow: "CONTACT // DIRECT",
+      eyebrow: "CONTACT // DIGITAL PASS",
       headline: "CONNECT",
       subline: "Have an idea, role, or project in mind?",
+      channelRows: [
+        { label: "EMAIL", value: "affanmangi22@…" },
+        { label: "GITHUB", value: "/avain22" },
+        { label: "LINKEDIN", value: "Affan Mangi L" },
+      ],
       highlights: ["Validated Contact API", "GitHub · LinkedIn · Email", "Bandung, Indonesia"],
       footerLeft: "RESPONSE READY",
       footerRight: "LET'S BUILD",
     },
     idLocale: {
-      eyebrow: "KONTAK // LANGSUNG",
+      eyebrow: "KONTAK // KARTU DIGITAL",
       headline: "HUBUNGI",
       subline: "Punya ide, peluang, atau proyek bersama?",
+      channelRows: [
+        { label: "EMAIL", value: "affanmangi22@…" },
+        { label: "GITHUB", value: "/avain22" },
+        { label: "LINKEDIN", value: "Affan Mangi L" },
+      ],
       highlights: ["Form Kontak Tervalidasi", "GitHub · LinkedIn · Email", "Bandung, Indonesia"],
       footerLeft: "SIAP BERDISKUSI",
       footerRight: "MARI BERKARYA",
@@ -467,6 +790,7 @@ function toFace(def: LocalizedCardDef, locale: Locale): DynamicCardFace {
   return {
     id: def.id,
     step: def.step,
+    variant: def.variant,
     accentHex: def.accentHex,
     glowHex: def.glowHex,
     showPhoto: def.showPhoto,
@@ -488,12 +812,24 @@ export function resolveCardFace(
         return {
           id: sectionId,
           step: "02 / 02",
+          variant: "matrix",
           eyebrow:
             locale === "id"
               ? `PRJ ${project.number} // ARSITEKTUR`
               : `PRJ ${project.number} // BLUEPRINT`,
           headline: locale === "id" ? "PENDEKATAN" : "APPROACH",
           subline: title,
+          matrixChips: project.technologies.slice(0, 6),
+          matrixMeters: [
+            {
+              label: locale === "id" ? "Status" : "Stage",
+              level: project.status === "completed" ? 4 : 2,
+            },
+            {
+              label: locale === "id" ? "Dokumentasi" : "Documentation",
+              level: 4,
+            },
+          ],
           highlights: project.technologies.slice(0, 3),
           footerLeft: locale === "id" ? "TAHAP & PELAJARAN" : "STACK & LESSONS",
           footerRight: project.status.toUpperCase(),
@@ -505,9 +841,21 @@ export function resolveCardFace(
       return {
         id: sectionId,
         step: "01 / 02",
+        variant: "terminal",
         eyebrow: `PRJ ${project.number} // ${project.category.replace("-", " ").toUpperCase()}`,
-        headline: title.length > 16 ? `${title.slice(0, 15)}…` : title.toUpperCase(),
+        headline: title.length > 18 ? `${title.slice(0, 17)}…` : title.toUpperCase(),
         subline: project.shortDescription[locale],
+        terminalTitle: `${project.slug.slice(0, 22)}`,
+        terminalLines: [
+          `stage: ${project.status}`,
+          `stack: ${project.technologies.slice(0, 3).join(", ")}`,
+          `scope: ${project.category}`,
+        ],
+        terminalRows: project.technologies.slice(0, 2).map((tech) => ({
+          label: tech,
+          badge: project.status === "completed" ? "LIVE" : "SPEC",
+          tone: project.status === "completed" ? "emerald" : "sky",
+        })),
         highlights: project.technologies.slice(0, 3),
         footerLeft: locale === "id" ? "STUDI KASUS" : "CASE STUDY",
         footerRight: project.status.toUpperCase(),
@@ -521,7 +869,7 @@ export function resolveCardFace(
     return toFace(staticCardDefs[sectionId], locale);
   }
 
-  const clean = pathname.replace(/^\/(en|id)/, "") || "/";
+  const clean = pathname.replace(/^\/(en|id)/, "").replace(/\/+$/, "") || "/";
   if (clean.startsWith("/projects/")) {
     const slug = clean.replace("/projects/", "").split("/")[0];
     return resolveCardFace(`project-detail:${slug}:overview`, pathname, locale);
