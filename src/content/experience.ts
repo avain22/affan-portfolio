@@ -158,6 +158,58 @@ export const experiences: ExperienceEntry[] = [
     images: [],
   },
   {
+    id: "tubes-std-capstone",
+    organization: "Data Structures Capstone (Group dikici) · Telkom University",
+    position: {
+      en: "Application Features, Validation & Integration Developer (3-Person Team)",
+      id: "Pengembang Fitur Aplikasi, Validasi & Integrasi (Tim 3 Orang)",
+    },
+    period: {
+      en: "2026",
+      id: "2026",
+    },
+    isPlaceholder: false,
+    summary: {
+      en: "Collaborated in a 3-student Informatics team (Class IF-49-REG10) building a pure C++17 Social Volunteer Management System that integrates Multi Linked List (MLL-01) and Recursive Binary Search Tree (BST) with zero STL containers and zero break statements.",
+      id: "Berkolaborasi dalam tim 3 mahasiswa Informatika (Kelas IF-49-REG10) membangun Sistem Manajemen Kegiatan Relawan Sosial berbasis C++17 murni yang mengintegrasikan Multi Linked List (MLL-01) dan Binary Search Tree (BST) Rekursif tanpa STL dan tanpa pernyataan break.",
+    },
+    responsibilities: {
+      en: [
+        "Owned the Topic 6 application feature layer: volunteer registration with quota & schedule-conflict checks, skill-matched volunteer recommendations, top-hours leaderboard, and BST date-range integration.",
+        "Built 3 advisory features: appreciation certificate printing, synchronized MLL-to-BST cancellation alerts (preventing dangling pointers), and STL-free location summaries using look-back pointers.",
+        "Designed the modular main menu and entity submenus (main.cpp) controlled strictly via boolean flags with zero break/continue statements and full dynamic memory cleanup.",
+      ],
+      id: [
+        "Bertanggung jawab atas lapisan fitur khusus Topik 6: pendaftaran relawan dengan validasi kuota & bentrok jadwal, rekomendasi relawan berkeahlian, peringkat total jam kontribusi, serta integrasi pencarian rentang tanggal BST.",
+        "Membangun 3 fitur saran opsional: cetak sertifikat apresiasi relawan, notifikasi pembatalan tersinkron MLL–BST (anti dangling pointer), dan rekap kegiatan per lokasi tanpa STL dengan teknik look-back pointer.",
+        "Merancang antarmuka menu utama dan submenu per entitas (main.cpp) berbasis flag boolean tanpa pernyataan break/continue serta pembersihan memori dinamis menyeluruh.",
+      ],
+    },
+    contributions: {
+      en: [
+        "Implemented crash-proof getline input validation (calendar date & leap-year checks, numeric bounds, non-empty trimming, and duplicate ID/code re-prompting).",
+        "Built fixed-width ASCII volunteer tables (tampilTabelRelawan & cetakKolom) without <iomanip>, displaying live activity counts and auto-refreshing after new entries.",
+        "Integrated cleanly atop teammates' MLL-01 and Recursive BST ADTs without altering their core data-structure modules (verified on GitHub commit 0bc9388).",
+      ],
+      id: [
+        "Mengimplementasikan validasi input berbasis getline murni (cek kalender & tahun kabisat, batas angka 1–999, trim teks kosong, dan pengulangan otomatis ID/kode ganda).",
+        "Membangun tabel ASCII relawan sejajar rapi (tampilTabelRelawan & cetakKolom) tanpa <iomanip>, menampilkan jumlah kegiatan diikuti serta tampil otomatis seusai tambah relawan.",
+        "Menjaga integrasi bersih di atas modul ADT MLL-01 dan BST Rekursif milik 2 rekan tim tanpa mengganggu kode inti mereka (terverifikasi pada commit GitHub 0bc9388).",
+      ],
+    },
+    achievements: {
+      en: [
+        "Compiled cleanly under strict g++ -Wall -Wextra -Wpedantic -std=c++17 with zero warnings and zero forbidden constructs.",
+        "Passed 19/19 automated end-to-end integration test scenarios covering leap-year validation, quota/conflict guards, duplicate BST dates, and 2-child root deletion.",
+      ],
+      id: [
+        "Lulus kompilasi ketat g++ -Wall -Wextra -Wpedantic -std=c++17 dengan 0 warning serta nihil penggunaan break, continue, maupun container STL.",
+        "Lulus 19/19 skenario pengujian integrasi otomatis meliputi validasi tahun kabisat, pencegahan kuota/bentrok, tanggal kembar BST, dan penghapusan root 2 anak.",
+      ],
+    },
+    images: [],
+  },
+  {
     id: "hipmi",
     organization: "HIPMI",
     position: {
