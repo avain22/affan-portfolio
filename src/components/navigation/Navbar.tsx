@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { ArrowLeft, Menu, X } from "lucide-react";
 import { profile } from "@/content/profile";
 import type { Dictionary, Locale } from "@/i18n/config";
 import { cn } from "@/lib/utils";
@@ -20,6 +20,22 @@ interface NavbarProps {
   dict: Dictionary;
 }
 
+const HISTORY_STORAGE_KEY = "affan_nav_history_v1";
+
+function getFallbackParentPath(normalizedPath: string, locale: Locale): string | null {
+  const homePath = `/${locale}`;
+  if (normalizedPath === homePath || normalizedPath === "/") {
+    return null;
+  }
+  if (normalizedPath.startsWith(`${homePath}/projects/`)) {
+    return `${homePath}/projects`;
+  }
+  if (normalizedPath === `${homePath}/journey`) {
+    return `${homePath}/about`;
+  }
+  return homePath;
+}
+
 export function Navbar({ locale, dict }: NavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
@@ -31,11 +47,14 @@ export function Navbar({ locale, dict }: NavbarProps) {
     href: string;
   } | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [previousPath, setPreviousPath] = useState<string | null>(null);
 
   const navPillRef = useRef<HTMLElement>(null);
   const mergeRimRef = useRef<HTMLDivElement>(null);
   const energySweepRef = useRef<HTMLDivElement>(null);
   const dockSpotRef = useRef<HTMLDivElement>(null);
+  const historyStackRef = useRef<string[]>([]);
+  const isGoingBackRef = useRef(false);
 
   const mobileOpen = openMenuPath === pathname;
   const normalizedPathname = pathname.replace(/\/+$/, "") || "/";
@@ -43,6 +62,10 @@ export function Navbar({ locale, dict }: NavbarProps) {
     pendingRoute && pendingRoute.fromPath === normalizedPathname
       ? pendingRoute.href
       : null;
+
+  const fallbackParent = getFallbackParentPath(normalizedPathname, locale);
+  const backDestination = previousPath ?? fallbackParent;
+  const canGoBack = Boolean(backDestination && backDestination !== normalizedPathname);
 
   const navItems = [
     { key: "home", label: dict.nav.home, href: `/${locale}` },
@@ -52,6 +75,48 @@ export function Navbar({ locale, dict }: NavbarProps) {
     { key: "experience", label: dict.nav.experience, href: `/${locale}/experience` },
     { key: "contact", label: dict.nav.contact, href: `/${locale}/contact` },
   ];
+
+  // Track clean in-app navigation history across all pages & platforms
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    let stack = historyStackRef.current;
+    if (stack.length === 0) {
+      try {
+        const raw = window.sessionStorage.getItem(HISTORY_STORAGE_KEY);
+        if (raw) {
+          const parsed: unknown = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            stack = parsed.filter((item): item is string => typeof item === "string");
+          }
+        }
+      } catch {
+        stack = [];
+      }
+    }
+
+    if (isGoingBackRef.current) {
+      isGoingBackRef.current = false;
+      if (stack[stack.length - 1] !== normalizedPathname) {
+        stack = [...stack, normalizedPathname];
+      }
+    } else if (stack[stack.length - 1] !== normalizedPathname) {
+      stack = [...stack, normalizedPathname].slice(-25);
+    }
+
+    historyStackRef.current = stack;
+    try {
+      window.sessionStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(stack));
+    } catch {
+      // Ignore storage quota / private-mode restrictions
+    }
+
+    const prev = stack.length > 1 ? stack[stack.length - 2] : null;
+    const rafId = window.requestAnimationFrame(() => {
+      setPreviousPath(prev && prev !== normalizedPathname ? prev : null);
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [normalizedPathname]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 18);
@@ -139,40 +204,25 @@ export function Navbar({ locale, dict }: NavbarProps) {
     return normalizedPathname === normalizedHref || normalizedPathname.startsWith(`${normalizedHref}/`);
   };
 
-  const handleDesktopNavClick = (
-    event: MouseEvent<HTMLAnchorElement>,
+  const triggerNavDockTransition = (
+    triggerEl: HTMLElement,
     href: string,
+    normalizedTarget: string,
   ) => {
-    // Allow new-tab / modifier clicks normally
-    if (
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      event.button !== 0
-    ) {
-      return;
-    }
-
-    const normalizedTarget = href.replace(/\/+$/, "") || "/";
-    if (normalizedTarget === normalizedPathname) {
-      return;
-    }
-
-    // Reduced motion: standard instant Next.js link navigation
     if (typeof window === "undefined" || prefersReducedMotion) {
+      router.push(href);
       return;
     }
 
     const navEl = navPillRef.current;
-    if (!navEl) return;
+    if (!navEl) {
+      router.push(href);
+      return;
+    }
 
-    event.preventDefault();
-
-    const btnRect = event.currentTarget.getBoundingClientRect();
+    const btnRect = triggerEl.getBoundingClientRect();
     const navRect = navEl.getBoundingClientRect();
 
-    // Immediately warm the destination route & glide active pill into clicked button
     router.prefetch(href);
     setPendingRoute({ fromPath: normalizedPathname, href: normalizedTarget });
 
@@ -188,6 +238,56 @@ export function Navbar({ locale, dict }: NavbarProps) {
         router.push(href);
       },
     });
+  };
+
+  const handleDesktopNavClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    ) {
+      return;
+    }
+
+    const normalizedTarget = href.replace(/\/+$/, "") || "/";
+    if (normalizedTarget === normalizedPathname) {
+      return;
+    }
+
+    if (typeof window === "undefined" || prefersReducedMotion) {
+      return;
+    }
+
+    event.preventDefault();
+    triggerNavDockTransition(event.currentTarget, href, normalizedTarget);
+  };
+
+  const handleBackClick = (event: MouseEvent<HTMLButtonElement>) => {
+    if (!backDestination || backDestination === normalizedPathname) return;
+
+    setOpenMenuPath(null);
+
+    const stack = historyStackRef.current;
+    if (stack.length > 1 && stack[stack.length - 2] === backDestination) {
+      const nextStack = stack.slice(0, -1);
+      historyStackRef.current = nextStack;
+      isGoingBackRef.current = true;
+      try {
+        window.sessionStorage.setItem(
+          HISTORY_STORAGE_KEY,
+          JSON.stringify(nextStack),
+        );
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    triggerNavDockTransition(event.currentTarget, backDestination, backDestination);
   };
 
   const switchLocale = (targetLocale: Locale) => {
@@ -214,7 +314,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
         aria-label="Primary navigation"
         style={{ willChange: "transform" }}
         className={cn(
-          "relative mx-auto flex h-16 max-w-6xl items-center justify-between overflow-hidden rounded-full border px-5 transition-colors duration-200 lg:px-7",
+          "relative mx-auto flex h-16 max-w-6xl items-center justify-between overflow-hidden rounded-full border px-3.5 transition-colors duration-200 sm:px-5 lg:px-7",
           scrolled
             ? "border-[#94A3B8]/26 bg-[#0B111F]/96 shadow-[0_12px_30px_-16px_rgba(3,7,18,0.9)]"
             : "border-[#94A3B8]/22 bg-[#0E1525]/92",
@@ -254,17 +354,36 @@ export function Navbar({ locale, dict }: NavbarProps) {
           className="pointer-events-none absolute"
         />
 
-        {/* Brand mark */}
-        <Link
-          href={`/${locale}`}
-          onClick={(e) => handleDesktopNavClick(e, `/${locale}`)}
-          className="font-display relative z-10 inline-flex items-center gap-0.5 text-lg font-bold tracking-[0.14em] text-[#F3F6FC] transition-colors hover:text-[#93C5FD]"
-        >
-          <span>{profile.displayName}</span>
-          <span className="text-[#38BDF8]">.</span>
-        </Link>
+        {/* Left: Universal Back button (all pages & all platforms) + Brand mark */}
+        <div className="relative z-10 flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={handleBackClick}
+            disabled={!canGoBack}
+            aria-label={dict.nav.backAria}
+            title={dict.nav.backAria}
+            className={cn(
+              "font-mono-tech inline-flex h-9 items-center justify-center gap-1.5 rounded-full border px-2.5 text-[11px] font-medium tracking-[0.1em] uppercase transition-colors sm:px-3",
+              canGoBack
+                ? "cursor-pointer border-[#38BDF8]/32 bg-[#090D16]/85 text-[#93C5FD] hover:border-[#3B82F6] hover:bg-[#3B82F6]/16 hover:text-[#F3F6FC]"
+                : "cursor-not-allowed border-[#94A3B8]/14 bg-[#090D16]/45 text-[#94A3B8]/40",
+            )}
+          >
+            <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="hidden sm:inline">{dict.nav.back}</span>
+          </button>
 
-        {/* Desktop Links: AFFAN. | HOME | ABOUT | PROJECTS | SKILLS | EXPERIENCE | CONTACT */}
+          <Link
+            href={`/${locale}`}
+            onClick={(e) => handleDesktopNavClick(e, `/${locale}`)}
+            className="font-display inline-flex items-center gap-0.5 text-base font-bold tracking-[0.14em] text-[#F3F6FC] transition-colors hover:text-[#93C5FD] sm:text-lg"
+          >
+            <span>{profile.displayName}</span>
+            <span className="text-[#38BDF8]">.</span>
+          </Link>
+        </div>
+
+        {/* Desktop Links: HOME | ABOUT | PROJECTS | SKILLS | EXPERIENCE | CONTACT */}
         <div className="relative z-10 hidden items-center gap-1 lg:flex">
           {navItems.map((item) => {
             const active = isActive(item.href);
@@ -274,7 +393,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
                 href={item.href}
                 onClick={(e) => handleDesktopNavClick(e, item.href)}
                 className={cn(
-                  "font-mono-tech relative rounded-full px-3.5 py-2 text-xs tracking-[0.13em] uppercase transition-colors",
+                  "font-mono-tech relative rounded-full px-3 py-2 text-xs tracking-[0.12em] uppercase transition-colors xl:px-3.5",
                   active
                     ? "text-[#F3F6FC]"
                     : "text-[#94A3B8] hover:text-[#F3F6FC]",
@@ -294,7 +413,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
         </div>
 
         {/* Language switcher + Mobile trigger */}
-        <div className="relative z-10 flex items-center gap-2.5">
+        <div className="relative z-10 flex items-center gap-2">
           <div
             role="group"
             aria-label={dict.nav.switchLanguage}
@@ -327,9 +446,9 @@ export function Navbar({ locale, dict }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? dict.nav.closeMenu : dict.nav.openMenu}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#94A3B8]/25 bg-[#090D16]/85 text-[#F3F6FC] transition-colors hover:border-[#38BDF8] lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#94A3B8]/25 bg-[#090D16]/85 text-[#F3F6FC] transition-colors hover:border-[#38BDF8] lg:hidden"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </nav>

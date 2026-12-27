@@ -45,7 +45,9 @@
     "openMenu": "Buka menu navigasi",
     "closeMenu": "Tutup menu navigasi",
     "switchLanguage": "Ganti bahasa",
-    "skipToContent": "Langsung ke konten utama"
+    "skipToContent": "Langsung ke konten utama",
+    "back": "Kembali",
+    "backAria": "Kembali ke halaman sebelumnya"
   },
   "hero": {
     "availabilityFallback": "Terbuka untuk magang & kolaborasi",

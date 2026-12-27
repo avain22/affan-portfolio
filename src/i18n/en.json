@@ -45,7 +45,9 @@
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
     "switchLanguage": "Switch language",
-    "skipToContent": "Skip to main content"
+    "skipToContent": "Skip to main content",
+    "back": "Back",
+    "backAria": "Go back to previous page"
   },
   "hero": {
     "availabilityFallback": "Open for internships & collaborations",
