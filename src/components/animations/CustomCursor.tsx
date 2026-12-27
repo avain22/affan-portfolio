@@ -2,9 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { useThemeMode } from "@/lib/theme";
 
 export function CustomCursor() {
   const prefersReducedMotion = useReducedMotion();
+  const theme = useThemeMode();
+  const isLight = theme === "light";
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
   const [interactive, setInteractive] = useState(false);
@@ -70,7 +73,11 @@ export function CustomCursor() {
     >
       {/* Pure GPU scale ring (zero layout width/height reflows on hover!) */}
       <motion.div
-        className="fixed top-0 left-0 h-7 w-7 rounded-full border border-[#3B82F6]/55 bg-[#38BDF8]/8"
+        className={
+          isLight
+            ? "fixed top-0 left-0 h-7 w-7 rounded-full border border-[#2563EB]/70 bg-[#3B82F6]/12"
+            : "fixed top-0 left-0 h-7 w-7 rounded-full border border-[#3B82F6]/55 bg-[#38BDF8]/8"
+        }
         style={{
           x: ringX,
           y: ringY,
@@ -79,16 +86,24 @@ export function CustomCursor() {
         }}
         animate={{
           scale: interactive ? 1.55 : 1,
-          opacity: visible ? (interactive ? 0.9 : 0.55) : 0,
+          opacity: visible ? (interactive ? 0.92 : 0.62) : 0,
           borderColor: interactive
-            ? "rgba(56, 189, 248, 0.85)"
-            : "rgba(59, 130, 246, 0.5)",
+            ? isLight
+              ? "rgba(37, 99, 235, 0.92)"
+              : "rgba(56, 189, 248, 0.85)"
+            : isLight
+              ? "rgba(37, 99, 235, 0.65)"
+              : "rgba(59, 130, 246, 0.5)",
         }}
         transition={{ duration: 0.16, ease: "easeOut" }}
       />
-      {/* Precision ice-cyan core dot */}
+      {/* Precision blue-cyan core dot */}
       <motion.div
-        className="fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#93C5FD]"
+        className={
+          isLight
+            ? "fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#2563EB]"
+            : "fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#93C5FD]"
+        }
         style={{
           x: mouseX,
           y: mouseY,

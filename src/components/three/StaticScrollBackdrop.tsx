@@ -33,7 +33,7 @@ export function StaticScrollBackdrop() {
       const secondaryY = 78 - p * 30;
 
       if (isLight) {
-        el.style.background = `radial-gradient(62% 52% at ${spotX.toFixed(1)}% ${spotY.toFixed(1)}%, rgba(59, 130, 246, 0.14) 0%, rgba(56, 189, 248, 0.06) 38%, rgba(244, 247, 252, 0) 74%), radial-gradient(48% 44% at ${secondaryX.toFixed(1)}% ${secondaryY.toFixed(1)}%, rgba(147, 197, 253, 0.18) 0%, rgba(244, 247, 252, 0) 68%), linear-gradient(180deg, #F4F7FC 0%, #EFF4FC 50%, #F6F9FE 100%)`;
+        el.style.background = `radial-gradient(64% 54% at ${spotX.toFixed(1)}% ${spotY.toFixed(1)}%, rgba(37, 99, 235, 0.22) 0%, rgba(56, 189, 248, 0.12) 38%, rgba(244, 247, 252, 0) 74%), radial-gradient(50% 46% at ${secondaryX.toFixed(1)}% ${secondaryY.toFixed(1)}%, rgba(59, 130, 246, 0.16) 0%, rgba(56, 189, 248, 0.08) 38%, rgba(244, 247, 252, 0) 70%), linear-gradient(180deg, #F4F7FC 0%, #EEF4FD 50%, #F6F9FE 100%)`;
       } else {
         el.style.background = `radial-gradient(62% 52% at ${spotX.toFixed(1)}% ${spotY.toFixed(1)}%, rgba(59, 130, 246, 0.16) 0%, rgba(56, 189, 248, 0.05) 38%, rgba(9, 13, 22, 0) 74%), radial-gradient(48% 44% at ${secondaryX.toFixed(1)}% ${secondaryY.toFixed(1)}%, rgba(56, 189, 248, 0.09) 0%, rgba(9, 13, 22, 0) 68%), linear-gradient(180deg, #090D16 0%, #0B1120 50%, #080C14 100%)`;
       }

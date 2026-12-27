@@ -866,8 +866,20 @@ export function TravelingCardStage() {
             transformStyle: "preserve-3d",
             willChange: "transform, opacity",
           }}
-          className="h-full w-full"
+          className="relative h-full w-full"
         >
+          {/* Blue-cyan studio halo that physically follows the card in BOTH Dark & Light modes */}
+          <div
+            aria-hidden="true"
+            style={{
+              transform: hovered
+                ? "translateZ(-28px) scale(1.12)"
+                : "translateZ(-28px) scale(1)",
+              opacity: hovered ? 1 : 0.85,
+            }}
+            className="signature-card-halo pointer-events-none absolute -inset-16 rounded-full"
+          />
+
           <div
             data-hovered={hovered && !inNavTransit}
             className="card-hover-stage h-full w-full"

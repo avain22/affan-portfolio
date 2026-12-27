@@ -276,8 +276,13 @@ export function MobilePageCard({
     <div
       data-mobile-card-slot={sectionId}
       style={{ opacity: hiddenDuringTransit ? 0 : 1 }}
-      className={`mx-auto w-full max-w-[440px] lg:hidden ${className}`}
+      className={`relative mx-auto w-full max-w-[440px] lg:hidden ${className}`}
     >
+      {/* Blue-cyan ambient glow following the compact mobile card in BOTH Dark & Light modes */}
+      <div
+        aria-hidden="true"
+        className="signature-card-halo pointer-events-none absolute -inset-7 rounded-full opacity-90"
+      />
       <MobileCompactCardSurface face={face} />
     </div>
   );
