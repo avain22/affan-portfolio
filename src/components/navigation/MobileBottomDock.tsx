@@ -12,6 +12,7 @@ import {
   NAV_MERGE_PULSE_EVENT,
   type NavMergePulsePayload,
 } from "@/lib/navTransition";
+import { useThemeMode } from "@/lib/theme";
 
 interface MobileBottomDockProps {
   locale: Locale;
@@ -27,6 +28,8 @@ export function MobileBottomDock({ locale, dict }: MobileBottomDockProps) {
     fromPath: string;
     href: string;
   } | null>(null);
+  const theme = useThemeMode();
+  const isLight = theme === "light";
 
   const dockRef = useRef<HTMLElement>(null);
   const mergeRimRef = useRef<HTMLDivElement>(null);
@@ -213,7 +216,12 @@ export function MobileBottomDock({ locale, dict }: MobileBottomDockProps) {
         ref={dockRef}
         aria-label="Mobile quick navigation"
         style={{ willChange: "transform" }}
-        className="pointer-events-auto relative mx-auto grid h-[50px] max-w-[332px] grid-cols-6 items-center overflow-hidden rounded-full border border-[#94A3B8]/26 bg-gradient-to-b from-[#10182A]/97 to-[#090E1A]/98 px-1 shadow-[0_14px_30px_-12px_rgba(0,0,0,0.92)]"
+        className={cn(
+          "pointer-events-auto relative mx-auto grid h-[50px] max-w-[332px] grid-cols-6 items-center overflow-hidden rounded-full border px-1 transition-colors duration-200",
+          isLight
+            ? "border-[#CBD5E1] bg-gradient-to-b from-white/98 to-[#F1F5FD]/98 shadow-[0_14px_30px_-12px_rgba(15,23,42,0.22)]"
+            : "border-[#94A3B8]/26 bg-gradient-to-b from-[#10182A]/97 to-[#090E1A]/98 shadow-[0_14px_30px_-12px_rgba(0,0,0,0.92)]",
+        )}
       >
         {/* Pure GPU opacity/transform merge layers */}
         <div
@@ -260,18 +268,36 @@ export function MobileBottomDock({ locale, dict }: MobileBottomDockProps) {
               onClick={(e) => handleDockTap(e, href)}
               className={cn(
                 "relative z-10 flex h-10 flex-col items-center justify-center gap-0.5 rounded-full transition-colors",
-                active ? "text-[#F3F6FC]" : "text-[#94A3B8] hover:text-[#F3F6FC]",
+                active
+                  ? isLight
+                    ? "text-[#1D4ED8] font-semibold"
+                    : "text-[#F3F6FC]"
+                  : isLight
+                    ? "text-[#475569] hover:text-[#0B1221]"
+                    : "text-[#94A3B8] hover:text-[#F3F6FC]",
               )}
             >
               {active && (
                 <motion.span
                   layoutId={prefersReducedMotion ? undefined : "mobile-dock-active-pill"}
                   transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                  className="absolute inset-x-0.5 inset-y-0.5 -z-10 rounded-full border border-[#38BDF8]/48 bg-[#3B82F6]/22"
+                  className={cn(
+                    "absolute inset-x-0.5 inset-y-0.5 -z-10 rounded-full border",
+                    isLight
+                      ? "border-[#2563EB]/32 bg-[#DBEAFE]/85"
+                      : "border-[#38BDF8]/48 bg-[#3B82F6]/22",
+                  )}
                 />
               )}
               <Icon
-                className={cn("h-3.5 w-3.5", active ? "text-[#38BDF8]" : "text-current")}
+                className={cn(
+                  "h-3.5 w-3.5",
+                  active
+                    ? isLight
+                      ? "text-[#2563EB]"
+                      : "text-[#38BDF8]"
+                    : "text-current",
+                )}
                 aria-hidden="true"
               />
               <span className="font-mono-tech text-[8px] leading-none font-medium tracking-[0.05em] uppercase">

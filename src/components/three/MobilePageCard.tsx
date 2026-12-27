@@ -20,28 +20,28 @@ export function MobileCompactCardSurface({ face }: { face: DynamicCardFace }) {
     switch (face.variant) {
       case "portrait":
         return (
-          <div className="my-2.5 grid grid-cols-[100px_minmax(0,1fr)] items-center gap-3.5">
-            <div className="relative h-[122px] w-[100px] overflow-hidden rounded-2xl border border-[#38BDF8]/36 bg-[#090D16]">
+          <div className="my-2.5 grid grid-cols-[96px_minmax(0,1fr)] items-center gap-3">
+            <div className="relative h-[116px] w-[96px] overflow-hidden rounded-[6px] border border-[#0F172A]/20 bg-[#090D16]">
               <Image
                 src={withBasePath(profile.profileImage)}
                 alt={`${profile.fullName} portrait`}
                 fill
                 priority
-                sizes="100px"
+                sizes="96px"
                 className="scale-[1.12] object-cover object-[50%_44%]"
               />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#090D16]/80 to-transparent" />
             </div>
 
             <div className="min-w-0">
-              <p className="font-display text-2xl leading-tight font-bold tracking-tight text-[#F3F6FC]">
+              <p className="signature-ink font-display text-2xl leading-tight font-bold tracking-tight">
                 {face.headline}
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
+              <p className="signature-muted mt-1 text-xs leading-relaxed">
                 {face.subline}
               </p>
               {face.statusBadge && (
-                <span className="font-mono-tech mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/38 bg-[#3B82F6]/16 px-2.5 py-1 text-[9.5px] font-semibold tracking-[0.12em] text-[#93C5FD]">
+                <span className="signature-badge font-mono-tech mt-2 inline-flex items-center gap-1.5 rounded-[4px] px-2 py-0.5 text-[9px] font-bold tracking-[0.12em]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
                   {face.statusBadge}
                 </span>
@@ -58,12 +58,12 @@ export function MobileCompactCardSurface({ face }: { face: DynamicCardFace }) {
                 {face.bentoTiles.slice(0, 4).map((tile) => (
                   <div
                     key={tile.label}
-                    className="rounded-xl border border-[#3B82F6]/26 bg-[#090D16]/82 px-2 py-2 text-center"
+                    className="signature-tile rounded-[5px] px-1.5 py-1.5 text-center"
                   >
-                    <p className="font-mono-tech truncate text-[8px] tracking-[0.1em] text-[#38BDF8] uppercase">
+                    <p className="signature-accent font-mono-tech truncate text-[7.5px] font-bold tracking-[0.08em] uppercase">
                       {tile.label}
                     </p>
-                    <p className="mt-1 truncate text-[11px] font-bold text-[#F3F6FC]">
+                    <p className="signature-ink mt-0.5 truncate text-[10.5px] font-bold">
                       {tile.value}
                     </p>
                   </div>
@@ -71,7 +71,7 @@ export function MobileCompactCardSurface({ face }: { face: DynamicCardFace }) {
               </div>
             )}
             {face.quoteText && (
-              <div className="rounded-xl border-l-2 border-[#38BDF8] bg-[#101C34]/85 px-3 py-2 text-[11px] leading-relaxed text-[#E2E8F0] italic">
+              <div className="rounded-[5px] border-l-[3px] border-[#2563EB] bg-[#0B1324] px-2.5 py-2 text-[10.5px] leading-relaxed text-[#E2E8F0] italic">
                 &ldquo;{face.quoteText}&rdquo;
               </div>
             )}
@@ -80,9 +80,9 @@ export function MobileCompactCardSurface({ face }: { face: DynamicCardFace }) {
 
       case "terminal":
         return (
-          <div className="my-2.5 grid grid-cols-[1.15fr_0.85fr] gap-2.5">
-            <div className="overflow-hidden rounded-xl border border-[#38BDF8]/28 bg-[#070B13] px-2.5 py-2 font-mono-tech text-[10px] leading-relaxed text-[#CBD5E1]">
-              <p className="mb-1 truncate text-[9px] text-[#38BDF8]">
+          <div className="my-2.5 grid grid-cols-[1.15fr_0.85fr] gap-2">
+            <div className="overflow-hidden rounded-[6px] border border-[#0F172A]/22 bg-[#09101E] px-2.5 py-2 font-mono-tech text-[9.5px] leading-relaxed text-[#E2E8F0]">
+              <p className="mb-1 truncate text-[8.5px] text-[#38BDF8]">
                 {face.terminalTitle ?? "code.alg"}
               </p>
               {(face.terminalLines ?? face.highlights).slice(0, 3).map((line) => (
@@ -97,16 +97,16 @@ export function MobileCompactCardSurface({ face }: { face: DynamicCardFace }) {
               {(face.terminalRows ?? []).slice(0, 2).map((row) => (
                 <div
                   key={row.label}
-                  className="rounded-xl border border-[#38BDF8]/22 bg-[#090D16]/85 px-2.5 py-1.5"
+                  className="signature-tile rounded-[6px] px-2 py-1.5"
                 >
-                  <p className="truncate text-[11px] font-semibold text-[#F3F6FC]">
+                  <p className="signature-ink truncate text-[10.5px] font-bold">
                     {row.label}
                   </p>
                   <p
                     className={
                       row.tone === "emerald"
-                        ? "font-mono-tech text-[9px] font-semibold text-emerald-300"
-                        : "font-mono-tech text-[9px] font-semibold text-[#93C5FD]"
+                        ? "font-mono-tech text-[8.5px] font-bold text-emerald-600 dark:text-emerald-400"
+                        : "signature-accent font-mono-tech text-[8.5px] font-bold"
                     }
                   >
                     {row.badge}
@@ -119,13 +119,13 @@ export function MobileCompactCardSurface({ face }: { face: DynamicCardFace }) {
 
       case "matrix":
         return (
-          <div className="my-2.5 space-y-2.5">
+          <div className="my-2.5 space-y-2">
             {face.matrixChips && face.matrixChips.length > 0 && (
               <div className="flex flex-wrap gap-1.5">
                 {face.matrixChips.slice(0, 6).map((chip) => (
                   <span
                     key={chip}
-                    className="font-mono-tech rounded-lg border border-[#38BDF8]/28 bg-[#3B82F6]/16 px-2 py-0.5 text-[10px] font-medium text-[#F3F6FC]"
+                    className="signature-badge font-mono-tech rounded-[4px] px-2 py-0.5 text-[9.5px] font-semibold"
                   >
                     {chip}
                   </span>
@@ -134,21 +134,21 @@ export function MobileCompactCardSurface({ face }: { face: DynamicCardFace }) {
             )}
 
             {face.matrixMeters && face.matrixMeters.length > 0 && (
-              <div className="space-y-1.5 rounded-xl border border-[#38BDF8]/18 bg-[#090D16]/78 px-3 py-2">
+              <div className="signature-tile space-y-1.5 rounded-[6px] px-2.5 py-2">
                 {face.matrixMeters.slice(0, 2).map((meter) => (
                   <div
                     key={meter.label}
-                    className="flex items-center justify-between gap-2 text-[11px] text-[#CBD5E1]"
+                    className="signature-ink flex items-center justify-between gap-2 text-[10.5px] font-semibold"
                   >
-                    <span className="truncate font-medium">{meter.label}</span>
+                    <span className="truncate">{meter.label}</span>
                     <span className="flex items-center gap-1" aria-hidden="true">
                       {[1, 2, 3, 4].map((seg) => (
                         <span
                           key={seg}
                           className={
                             seg <= meter.level
-                              ? "h-1.5 w-3.5 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#38BDF8]"
-                              : "h-1.5 w-3.5 rounded-full bg-[#94A3B8]/20"
+                              ? "h-1.5 w-3 rounded-[2px] bg-gradient-to-r from-[#1D4ED8] to-[#38BDF8]"
+                              : "h-1.5 w-3 rounded-[2px] bg-[#64748B]/25"
                           }
                         />
                       ))}
@@ -162,17 +162,17 @@ export function MobileCompactCardSurface({ face }: { face: DynamicCardFace }) {
 
       case "timeline":
         return (
-          <div className="relative my-2 ml-1.5 space-y-2 border-l-2 border-[#38BDF8]/45 pl-3.5">
+          <div className="relative my-2 ml-1.5 space-y-2 border-l-2 border-[#2563EB] pl-3">
             {(face.timelineNodes ?? []).slice(0, 3).map((node) => (
               <div key={`${node.period}-${node.title}`} className="relative">
                 <span
                   aria-hidden="true"
-                  className="absolute top-1 -left-[1.18rem] h-2 w-2 rounded-full border-2 border-[#090D16] bg-[#38BDF8]"
+                  className="absolute top-1 -left-[1.08rem] h-2 w-2 rotate-45 rounded-[2px] border border-white bg-[#2563EB]"
                 />
-                <p className="font-mono-tech text-[9px] tracking-[0.14em] text-[#38BDF8] uppercase">
+                <p className="signature-accent font-mono-tech text-[8.5px] font-bold tracking-[0.14em] uppercase">
                   {node.period}
                 </p>
-                <p className="truncate text-[12px] font-semibold text-[#F3F6FC]">
+                <p className="signature-ink truncate text-[11.5px] font-bold">
                   {node.title}
                 </p>
               </div>
@@ -182,9 +182,9 @@ export function MobileCompactCardSurface({ face }: { face: DynamicCardFace }) {
 
       case "pass":
         return (
-          <div className="my-2.5 grid grid-cols-[64px_minmax(0,1fr)] items-center gap-3">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#38BDF8]/50 bg-gradient-to-br from-[#3B82F6]/30 via-[#0C1426] to-[#090D16]">
-              <span className="font-display text-3xl font-bold text-[#F3F6FC]">
+          <div className="my-2.5 grid grid-cols-[56px_minmax(0,1fr)] items-center gap-2.5">
+            <div className="flex h-14 w-14 items-center justify-center rounded-[7px] border border-[#2563EB] bg-[#09101E]">
+              <span className="font-display text-2xl font-bold text-white">
                 A<span className="text-[#38BDF8]">.</span>
               </span>
             </div>
@@ -192,10 +192,10 @@ export function MobileCompactCardSurface({ face }: { face: DynamicCardFace }) {
               {(face.channelRows ?? []).slice(0, 3).map((ch) => (
                 <div
                   key={ch.label}
-                  className="font-mono-tech flex items-center justify-between gap-2 rounded-lg border border-[#38BDF8]/22 bg-[#090D16]/82 px-2.5 py-1 text-[10px]"
+                  className="font-mono-tech flex items-center justify-between gap-2 rounded-[5px] bg-[#0B1324] px-2.5 py-1 text-[9.5px] text-[#F1F5F9]"
                 >
                   <span className="font-semibold text-[#38BDF8]">{ch.label}</span>
-                  <span className="truncate text-[#E2E8F0]">{ch.value}</span>
+                  <span className="truncate">{ch.value}</span>
                 </div>
               ))}
             </div>
@@ -205,32 +205,44 @@ export function MobileCompactCardSurface({ face }: { face: DynamicCardFace }) {
   };
 
   return (
-    <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-[22px] border border-[#38BDF8]/36 bg-gradient-to-br from-[#131E35] via-[#0C1322] to-[#0B192E] p-4 shadow-[0_18px_40px_-18px_rgba(3,7,18,0.92)]">
+    <div
+      data-signature-card="true"
+      className="signature-card-surface relative flex w-full flex-col justify-between overflow-hidden rounded-[10px] py-3.5 pr-4 pl-8"
+    >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background: `radial-gradient(circle at 86% 14%, ${face.accentHex}30 0%, ${face.glowHex}0c 40%, rgba(9,13,22,0) 70%)`,
-        }}
+        className="signature-card-foil pointer-events-none absolute inset-0"
       />
 
+      <div
+        aria-hidden="true"
+        className="signature-card-spine absolute top-0 bottom-0 left-0 z-10 flex w-5 items-center justify-center"
+      >
+        <span className="font-mono-tech rotate-180 whitespace-nowrap text-[7px] font-bold tracking-[0.22em] uppercase [writing-mode:vertical-rl]">
+          AFFAN // TEL-U &apos;25
+        </span>
+      </div>
+
       <div className="relative z-10 flex items-center justify-between gap-2">
-        <p
-          className="font-mono-tech truncate text-[9.5px] font-semibold tracking-[0.16em] uppercase"
-          style={{ color: face.glowHex }}
-        >
+        <p className="signature-accent font-mono-tech truncate text-[9px] font-bold tracking-[0.15em] uppercase">
           {face.eyebrow}
         </p>
-        <span className="font-mono-tech shrink-0 rounded-full border border-[#38BDF8]/35 bg-[#3B82F6]/16 px-2 py-0.5 text-[9.5px] font-semibold tracking-[0.12em] text-[#F3F6FC]">
+        <span className="signature-badge font-mono-tech shrink-0 rounded-[4px] px-2 py-0.5 text-[9px] font-bold tracking-[0.12em]">
           {face.step}
         </span>
       </div>
 
       <div className="relative z-10">{renderBody()}</div>
 
-      <div className="relative z-10 flex items-center justify-between border-t border-[#94A3B8]/16 pt-2.5 font-mono-tech text-[9.5px] font-semibold tracking-[0.13em] uppercase">
-        <span style={{ color: face.glowHex }}>{face.footerLeft}</span>
-        <span className="text-[#F3F6FC]">{face.footerRight}</span>
+      <div className="signature-divider relative z-10 flex items-center justify-between border-t pt-2 font-mono-tech text-[9px] font-bold tracking-[0.12em] uppercase">
+        <span className="signature-accent">{face.footerLeft}</span>
+        <div className="flex items-center gap-2">
+          <span
+            aria-hidden="true"
+            className="signature-card-barcode h-2.5 w-10 opacity-85"
+          />
+          <span className="signature-ink">{face.footerRight}</span>
+        </div>
       </div>
     </div>
   );
@@ -238,9 +250,6 @@ export function MobileCompactCardSurface({ face }: { face: DynamicCardFace }) {
 
 /**
  * In-flow compact bespoke card rendered on mobile (`< 1024px`).
- * Zero JS scroll listeners (100% native mobile scroll smoothness), while exposing
- * its DOM rect via `data-mobile-card-slot` so `MobileCardTransitionOverlay` can
- * morph it straight into the Floating Bottom Dock when switching pages.
  */
 export function MobilePageCard({
   sectionId,

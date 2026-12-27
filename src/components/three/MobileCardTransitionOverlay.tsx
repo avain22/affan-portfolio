@@ -289,13 +289,13 @@ export function MobileCardTransitionOverlay() {
           transformStyle: "preserve-3d",
           contain: "layout style",
         }}
-        className="absolute top-0 left-0 rounded-[22px]"
+        className="absolute top-0 left-0 rounded-[10px]"
       >
         <MobileCompactCardSurface face={flyingFace} />
         <div
           ref={veilRef}
           style={{ opacity: 0, willChange: "opacity" }}
-          className="pointer-events-none absolute inset-0 rounded-[22px] bg-gradient-to-br from-[#3B82F6] to-[#38BDF8]"
+          className="pointer-events-none absolute inset-0 rounded-[10px] bg-gradient-to-br from-[#3B82F6] to-[#38BDF8]"
         />
       </div>
     </div>

@@ -47,7 +47,9 @@
     "switchLanguage": "Switch language",
     "skipToContent": "Skip to main content",
     "back": "Back",
-    "backAria": "Go back to previous page"
+    "backAria": "Go back to previous page",
+    "switchToLight": "Switch to Light Mode",
+    "switchToDark": "Switch to Dark Mode"
   },
   "hero": {
     "availabilityFallback": "Open for internships & collaborations",

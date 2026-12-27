@@ -19,6 +19,7 @@ export function ProjectMiniDemo({
 
   return (
     <div
+      data-project-demo="true"
       aria-hidden="true"
       className={cn(
         "relative h-full w-full overflow-hidden bg-[#080D18] select-none",

@@ -47,7 +47,9 @@
     "switchLanguage": "Ganti bahasa",
     "skipToContent": "Langsung ke konten utama",
     "back": "Kembali",
-    "backAria": "Kembali ke halaman sebelumnya"
+    "backAria": "Kembali ke halaman sebelumnya",
+    "switchToLight": "Ganti ke Mode Terang",
+    "switchToDark": "Ganti ke Mode Gelap"
   },
   "hero": {
     "availabilityFallback": "Terbuka untuk magang & kolaborasi",

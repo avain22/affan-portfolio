@@ -95,6 +95,8 @@ export function MagneticButton(props: MagneticButtonProps) {
 
   let element: ReactNode;
 
+  const keepLightText = variant === "primary" ? "true" : undefined;
+
   if (props.href) {
     if (props.external || props.download) {
       element = (
@@ -106,6 +108,7 @@ export function MagneticButton(props: MagneticButtonProps) {
           aria-label={ariaLabel}
           onClick={props.onClick}
           data-cursor="interactive"
+          data-keep-light-text={keepLightText}
           className={sharedClasses}
         >
           {children}
@@ -118,6 +121,7 @@ export function MagneticButton(props: MagneticButtonProps) {
           aria-label={ariaLabel}
           onClick={props.onClick}
           data-cursor="interactive"
+          data-keep-light-text={keepLightText}
           className={sharedClasses}
         >
           {children}
@@ -132,6 +136,7 @@ export function MagneticButton(props: MagneticButtonProps) {
         disabled={props.disabled}
         aria-label={ariaLabel}
         data-cursor="interactive"
+        data-keep-light-text={keepLightText}
         className={sharedClasses}
       >
         {children}

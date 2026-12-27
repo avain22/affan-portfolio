@@ -28,26 +28,47 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "Affan — Personal Portfolio",
+    default: "Affan Mangi L — Personal Portfolio",
     template: "%s",
   },
   description:
-    "Personal brand and portfolio of Affan — Informatics student combining software development, analytical thinking, and continuous learning to build practical digital solutions.",
+    "Personal brand and portfolio of Affan Mangi L — Informatics student at Telkom University ('25) combining software development, analytical thinking, and continuous learning.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#090D16",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#090D16" },
+    { media: "(prefers-color-scheme: light)", color: "#F4F7FC" },
+  ],
+  colorScheme: "dark light",
 };
+
+const themeInitScript = `
+(function() {
+  try {
+    var saved = window.localStorage.getItem("affan_theme_v1");
+    var mode = saved === "light" ? "light" : "dark";
+    var root = document.documentElement;
+    root.dataset.theme = mode;
+    root.classList.toggle("dark", mode === "dark");
+    root.classList.toggle("light", mode === "light");
+    root.style.colorScheme = mode;
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
+      data-theme="dark"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} dark`}
       suppressHydrationWarning
     >
-      <body className="bg-[#090D16] text-[#F3F6FC] antialiased selection:bg-[#3B82F6]/30 selection:text-[#F3F6FC]">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="antialiased selection:bg-[#3B82F6]/30">
         {children}
       </body>
     </html>

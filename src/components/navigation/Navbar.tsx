@@ -4,11 +4,16 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, Menu, X } from "lucide-react";
+import { ArrowLeft, Menu, Moon, Sun, X } from "lucide-react";
 import { profile } from "@/content/profile";
 import type { Dictionary, Locale } from "@/i18n/config";
 import { cn } from "@/lib/utils";
 import { persistLocalePreference } from "@/lib/localeStorage";
+import {
+  applyThemeMode,
+  useThemeMode,
+  type ThemeMode,
+} from "@/lib/theme";
 import {
   dispatchNavDock,
   NAV_MERGE_PULSE_EVENT,
@@ -48,6 +53,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
   } | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [previousPath, setPreviousPath] = useState<string | null>(null);
+  const theme = useThemeMode();
 
   const navPillRef = useRef<HTMLElement>(null);
   const mergeRimRef = useRef<HTMLDivElement>(null);
@@ -290,6 +296,13 @@ export function Navbar({ locale, dict }: NavbarProps) {
     triggerNavDockTransition(event.currentTarget, backDestination, backDestination);
   };
 
+  const handleToggleTheme = () => {
+    const next: ThemeMode = theme === "dark" ? "light" : "dark";
+    applyThemeMode(next);
+  };
+
+  const isLight = theme === "light";
+
   const switchLocale = (targetLocale: Locale) => {
     if (targetLocale === locale) return;
     persistLocalePreference(targetLocale);
@@ -315,9 +328,13 @@ export function Navbar({ locale, dict }: NavbarProps) {
         style={{ willChange: "transform" }}
         className={cn(
           "relative mx-auto flex h-16 max-w-6xl items-center justify-between overflow-hidden rounded-full border px-3.5 transition-colors duration-200 sm:px-5 lg:px-7",
-          scrolled
-            ? "border-[#94A3B8]/26 bg-[#0B111F]/96 shadow-[0_12px_30px_-16px_rgba(3,7,18,0.9)]"
-            : "border-[#94A3B8]/22 bg-[#0E1525]/92",
+          isLight
+            ? scrolled
+              ? "border-[#CBD5E1] bg-white/96 shadow-[0_12px_30px_-16px_rgba(15,23,42,0.18)]"
+              : "border-[#CBD5E1]/90 bg-white/92 shadow-[0_8px_24px_-16px_rgba(15,23,42,0.12)]"
+            : scrolled
+              ? "border-[#94A3B8]/26 bg-[#0B111F]/96 shadow-[0_12px_30px_-16px_rgba(3,7,18,0.9)]"
+              : "border-[#94A3B8]/22 bg-[#0E1525]/92",
         )}
       >
         {/* Pre-painted cyan rim + liquid sweep + dock radial spot (pure GPU transform/opacity) */}
@@ -365,8 +382,12 @@ export function Navbar({ locale, dict }: NavbarProps) {
             className={cn(
               "font-mono-tech inline-flex h-9 items-center justify-center gap-1.5 rounded-full border px-2.5 text-[11px] font-medium tracking-[0.1em] uppercase transition-colors sm:px-3",
               canGoBack
-                ? "cursor-pointer border-[#38BDF8]/32 bg-[#090D16]/85 text-[#93C5FD] hover:border-[#3B82F6] hover:bg-[#3B82F6]/16 hover:text-[#F3F6FC]"
-                : "cursor-not-allowed border-[#94A3B8]/14 bg-[#090D16]/45 text-[#94A3B8]/40",
+                ? isLight
+                  ? "cursor-pointer border-[#CBD5E1] bg-[#F1F5FD] text-[#1D4ED8] hover:border-[#2563EB] hover:bg-[#DBEAFE] hover:text-[#0B1221]"
+                  : "cursor-pointer border-[#38BDF8]/32 bg-[#090D16]/85 text-[#93C5FD] hover:border-[#3B82F6] hover:bg-[#3B82F6]/16 hover:text-[#F3F6FC]"
+                : isLight
+                  ? "cursor-not-allowed border-[#E2E8F0] bg-[#F8FAFC] text-[#94A3B8]/60"
+                  : "cursor-not-allowed border-[#94A3B8]/14 bg-[#090D16]/45 text-[#94A3B8]/40",
             )}
           >
             <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -376,10 +397,15 @@ export function Navbar({ locale, dict }: NavbarProps) {
           <Link
             href={`/${locale}`}
             onClick={(e) => handleDesktopNavClick(e, `/${locale}`)}
-            className="font-display inline-flex items-center gap-0.5 text-base font-bold tracking-[0.14em] text-[#F3F6FC] transition-colors hover:text-[#93C5FD] sm:text-lg"
+            className={cn(
+              "font-display inline-flex items-center gap-0.5 text-base font-bold tracking-[0.14em] transition-colors sm:text-lg",
+              isLight
+                ? "text-[#0B1221] hover:text-[#2563EB]"
+                : "text-[#F3F6FC] hover:text-[#93C5FD]",
+            )}
           >
             <span>{profile.displayName}</span>
-            <span className="text-[#38BDF8]">.</span>
+            <span className={isLight ? "text-[#2563EB]" : "text-[#38BDF8]"}>.</span>
           </Link>
         </div>
 
@@ -395,15 +421,24 @@ export function Navbar({ locale, dict }: NavbarProps) {
                 className={cn(
                   "font-mono-tech relative rounded-full px-3 py-2 text-xs tracking-[0.12em] uppercase transition-colors xl:px-3.5",
                   active
-                    ? "text-[#F3F6FC]"
-                    : "text-[#94A3B8] hover:text-[#F3F6FC]",
+                    ? isLight
+                      ? "text-[#1D4ED8] font-semibold"
+                      : "text-[#F3F6FC]"
+                    : isLight
+                      ? "text-[#475569] hover:text-[#0B1221]"
+                      : "text-[#94A3B8] hover:text-[#F3F6FC]",
                 )}
               >
                 {active && (
                   <motion.span
                     layoutId={prefersReducedMotion ? undefined : "nav-active-pill"}
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 -z-10 rounded-full border border-[#38BDF8]/48 bg-[#3B82F6]/20"
+                    className={cn(
+                      "absolute inset-0 -z-10 rounded-full border",
+                      isLight
+                        ? "border-[#2563EB]/30 bg-[#DBEAFE]/80"
+                        : "border-[#38BDF8]/48 bg-[#3B82F6]/20",
+                    )}
                   />
                 )}
                 {item.label}
@@ -412,12 +447,36 @@ export function Navbar({ locale, dict }: NavbarProps) {
           })}
         </div>
 
-        {/* Language switcher + Mobile trigger */}
-        <div className="relative z-10 flex items-center gap-2">
+        {/* Dark/Light toggle + Language switcher + Mobile trigger */}
+        <div className="relative z-10 flex items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            onClick={handleToggleTheme}
+            aria-label={isLight ? dict.nav.switchToDark : dict.nav.switchToLight}
+            title={isLight ? dict.nav.switchToDark : dict.nav.switchToLight}
+            className={cn(
+              "inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border transition-colors",
+              isLight
+                ? "border-[#CBD5E1] bg-[#F1F5FD] text-[#1D4ED8] hover:border-[#2563EB] hover:bg-[#DBEAFE]"
+                : "border-[#38BDF8]/30 bg-[#090D16]/85 text-[#93C5FD] hover:border-[#38BDF8] hover:text-[#F3F6FC]",
+            )}
+          >
+            {isLight ? (
+              <Moon className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Sun className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+
           <div
             role="group"
             aria-label={dict.nav.switchLanguage}
-            className="font-mono-tech inline-flex items-center rounded-full border border-[#94A3B8]/22 bg-[#090D16]/90 p-1 text-[11px]"
+            className={cn(
+              "font-mono-tech inline-flex items-center rounded-full border p-1 text-[11px]",
+              isLight
+                ? "border-[#CBD5E1] bg-[#F1F5FD]"
+                : "border-[#94A3B8]/22 bg-[#090D16]/90",
+            )}
           >
             {(["en", "id"] as const).map((lang) => {
               const selected = lang === locale;
@@ -428,10 +487,12 @@ export function Navbar({ locale, dict }: NavbarProps) {
                   onClick={() => switchLocale(lang)}
                   aria-pressed={selected}
                   className={cn(
-                    "relative cursor-pointer rounded-full px-2.5 py-1 font-medium tracking-wider uppercase transition-colors",
+                    "relative cursor-pointer rounded-full px-2 py-1 font-medium tracking-wider uppercase transition-colors sm:px-2.5",
                     selected
-                      ? "bg-[#3B82F6] text-[#F3F6FC]"
-                      : "text-[#94A3B8] hover:text-[#F3F6FC]",
+                      ? "bg-[#2563EB] text-white"
+                      : isLight
+                        ? "text-[#475569] hover:text-[#0B1221]"
+                        : "text-[#94A3B8] hover:text-[#F3F6FC]",
                   )}
                 >
                   {lang.toUpperCase()}
@@ -446,7 +507,12 @@ export function Navbar({ locale, dict }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? dict.nav.closeMenu : dict.nav.openMenu}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#94A3B8]/25 bg-[#090D16]/85 text-[#F3F6FC] transition-colors hover:border-[#38BDF8] lg:hidden"
+            className={cn(
+              "inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors lg:hidden",
+              isLight
+                ? "border-[#CBD5E1] bg-[#F1F5FD] text-[#0B1221] hover:border-[#2563EB]"
+                : "border-[#94A3B8]/25 bg-[#090D16]/85 text-[#F3F6FC] hover:border-[#38BDF8]",
+            )}
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -462,7 +528,12 @@ export function Navbar({ locale, dict }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="mx-auto mt-3 max-w-6xl rounded-3xl border border-[#94A3B8]/22 bg-[#0E1524]/98 p-4 shadow-2xl lg:hidden"
+            className={cn(
+              "mx-auto mt-3 max-w-6xl rounded-3xl border p-4 shadow-2xl lg:hidden",
+              isLight
+                ? "border-[#CBD5E1] bg-white/98"
+                : "border-[#94A3B8]/22 bg-[#0E1524]/98",
+            )}
           >
             <div className="flex flex-col gap-1.5">
               {[
@@ -477,13 +548,22 @@ export function Navbar({ locale, dict }: NavbarProps) {
                     className={cn(
                       "font-mono-tech flex min-h-12 items-center justify-between rounded-2xl px-4 text-xs tracking-[0.16em] uppercase transition-colors",
                       active
-                        ? "border border-[#38BDF8]/40 bg-[#3B82F6]/16 text-[#F3F6FC]"
-                        : "text-[#94A3B8] hover:bg-[#131B2E] hover:text-[#F3F6FC]",
+                        ? isLight
+                          ? "border border-[#2563EB]/30 bg-[#DBEAFE]/75 text-[#1D4ED8] font-semibold"
+                          : "border border-[#38BDF8]/40 bg-[#3B82F6]/16 text-[#F3F6FC]"
+                        : isLight
+                          ? "text-[#475569] hover:bg-[#F1F5FD] hover:text-[#0B1221]"
+                          : "text-[#94A3B8] hover:bg-[#131B2E] hover:text-[#F3F6FC]",
                     )}
                   >
                     <span>{item.label}</span>
                     {active && (
-                      <span className="h-2 w-2 rounded-full bg-[#38BDF8]" />
+                      <span
+                        className={cn(
+                          "h-2 w-2 rounded-full",
+                          isLight ? "bg-[#2563EB]" : "bg-[#38BDF8]",
+                        )}
+                      />
                     )}
                   </Link>
                 );

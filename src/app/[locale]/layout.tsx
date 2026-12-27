@@ -31,7 +31,7 @@ export default async function LocaleLayout({
   const personJsonLd = buildPersonJsonLd(locale);
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#090D16] text-[#F3F6FC]">
+    <div className="theme-page-shell relative flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-main)] transition-colors duration-200">
       <LocaleLangSync locale={locale} />
       <GlobalScroll3D />
       <CustomCursor />

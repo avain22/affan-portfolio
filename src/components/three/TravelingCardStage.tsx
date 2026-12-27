@@ -793,11 +793,11 @@ export function TravelingCardStage() {
 
     if (frontGlareRef.current) {
       frontGlareRef.current.style.opacity = "1";
-      frontGlareRef.current.style.background = `radial-gradient(circle at ${gxFront.toFixed(1)}% ${gy.toFixed(1)}%, rgba(186, 230, 253, 0.26) 0%, rgba(56, 189, 248, 0.09) 36%, rgba(9, 13, 22, 0) 68%)`;
+      frontGlareRef.current.style.background = `radial-gradient(circle at ${gxFront.toFixed(1)}% ${gy.toFixed(1)}%, rgba(255, 255, 255, 0.58) 0%, rgba(125, 211, 252, 0.28) 26%, rgba(196, 181, 253, 0.16) 46%, rgba(9, 13, 22, 0) 70%)`;
     }
     if (backGlareRef.current) {
       backGlareRef.current.style.opacity = "1";
-      backGlareRef.current.style.background = `radial-gradient(circle at ${gxBack.toFixed(1)}% ${gy.toFixed(1)}%, rgba(186, 230, 253, 0.26) 0%, rgba(56, 189, 248, 0.09) 36%, rgba(9, 13, 22, 0) 68%)`;
+      backGlareRef.current.style.background = `radial-gradient(circle at ${gxBack.toFixed(1)}% ${gy.toFixed(1)}%, rgba(255, 255, 255, 0.58) 0%, rgba(125, 211, 252, 0.28) 26%, rgba(196, 181, 253, 0.16) 46%, rgba(9, 13, 22, 0) 70%)`;
     }
   };
 
@@ -858,7 +858,7 @@ export function TravelingCardStage() {
           willChange: "transform, opacity",
           contain: "layout style",
         }}
-        className="absolute top-0 left-0 cursor-pointer rounded-[28px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38BDF8]"
+        className="absolute top-0 left-0 cursor-pointer rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38BDF8]"
       >
         <div
           ref={depthRef}
@@ -899,7 +899,7 @@ export function TravelingCardStage() {
                   {/* Thin metallic core layer for realistic edge thickness mid-flip */}
                   <div
                     style={{ transform: "translateZ(0px)" }}
-                    className="absolute inset-0 rounded-[28px] border border-[#38BDF8]/40 bg-[#122645]"
+                    className="absolute inset-0 rounded-[10px] border border-[#38BDF8]/45 bg-[#CBD5E1]"
                   />
 
                   {/* Front Face (0deg, 360deg, 720deg...) */}
@@ -929,7 +929,7 @@ export function TravelingCardStage() {
                     transform: "translateZ(6px)",
                     willChange: "opacity",
                   }}
-                  className="pointer-events-none absolute inset-0 rounded-[28px] bg-gradient-to-br from-[#3B82F6] to-[#38BDF8]"
+                  className="pointer-events-none absolute inset-0 rounded-[10px] bg-gradient-to-br from-[#3B82F6] to-[#38BDF8]"
                 />
               </div>
             </div>
