@@ -30,6 +30,7 @@ export const skillCategories: SkillCategory[] = [
           id: "Diterapkan langsung dalam membangun platform SaaS WiFi Next.js/NestJS, bot otomatisasi Telegram Node.js, dan ekstensi VS Code.",
         },
         relatedProjectSlugs: [
+          "waste-image-classification-efficientnet",
           "smart-wifi-management-system",
           "telu-pseudocode-extension",
           "photo-sorter-telegram-bot",
@@ -61,10 +62,10 @@ export const skillCategories: SkillCategory[] = [
         name: { en: "Python", id: "Python" },
         stage: "practical",
         note: {
-          en: "Applied in an end-to-end Olist e-commerce Root Cause Analysis pipeline (Pandas, NumPy, SciPy, Matplotlib, PyArrow) across 99.4K orders.",
-          id: "Diterapkan dalam pipeline Root Cause Analysis e-commerce Olist end-to-end (Pandas, NumPy, SciPy, Matplotlib, PyArrow) pada 99,4 ribu pesanan.",
+          en: "Applied in 1st-place FORTRAN 2026 EfficientNet-B0 computer vision training (PyTorch, ONNX, Gradio) and an Olist e-commerce Root Cause Analysis pipeline (Pandas, NumPy, SciPy).",
+          id: "Diterapkan pada pelatihan visi komputer EfficientNet-B0 Juara 1 FORTRAN 2026 (PyTorch, ONNX, Gradio) serta pipeline Root Cause Analysis e-commerce Olist (Pandas, NumPy, SciPy).",
         },
-        relatedProjectSlugs: ["sales-data-analysis"],
+        relatedProjectSlugs: ["waste-image-classification-efficientnet", "sales-data-analysis"],
       },
       {
         id: "vibe-coding",
@@ -179,7 +180,7 @@ export const skillCategories: SkillCategory[] = [
           en: "Implementing responsive layouts, interactive components, and modern Next.js / TypeScript web pages.",
           id: "Mengimplementasikan tata letak responsif, komponen interaktif, dan halaman web Next.js / TypeScript modern.",
         },
-        relatedProjectSlugs: ["affan-personal-portfolio", "smart-wifi-management-system"],
+        relatedProjectSlugs: ["waste-image-classification-efficientnet", "affan-personal-portfolio", "smart-wifi-management-system"],
       },
       {
         id: "ui-ux",
@@ -199,7 +200,7 @@ export const skillCategories: SkillCategory[] = [
           en: "Typography, spacing, contrast, and minimalist layout systems for modern digital products.",
           id: "Tipografi, ritme ruang, kontras, dan sistem tata letak minimalis untuk produk digital modern.",
         },
-        relatedProjectSlugs: ["affan-personal-portfolio", "smart-wifi-management-system"],
+        relatedProjectSlugs: ["waste-image-classification-efficientnet", "affan-personal-portfolio", "smart-wifi-management-system"],
       },
     ],
   },
@@ -223,7 +224,7 @@ export const skillCategories: SkillCategory[] = [
           en: "Decomposing open-ended technical and operational challenges into structured components before building.",
           id: "Mengurai tantangan teknis maupun operasional menjadi komponen terstruktur sebelum membangun solusi.",
         },
-        relatedProjectSlugs: ["volunteer-management-cpp", "photo-sorter-telegram-bot", "sales-data-analysis", "algorithm-learning-platform"],
+        relatedProjectSlugs: ["waste-image-classification-efficientnet", "volunteer-management-cpp", "photo-sorter-telegram-bot", "sales-data-analysis", "algorithm-learning-platform"],
       },
       {
         id: "problem-solving",
@@ -243,7 +244,7 @@ export const skillCategories: SkillCategory[] = [
           en: "Practiced directly as HIMAMIRA Public Relations member, Head of Sponsorship Division, and HIPMI member.",
           id: "Diasah langsung sebagai Anggota Humas HIMAMIRA, Ketua Divisi Sponsorship, dan anggota HIPMI.",
         },
-        relatedProjectSlugs: ["telu-pseudocode-extension", "volunteer-management-cpp"],
+        relatedProjectSlugs: ["waste-image-classification-efficientnet", "telu-pseudocode-extension", "volunteer-management-cpp"],
       },
       {
         id: "collaboration",
@@ -253,7 +254,7 @@ export const skillCategories: SkillCategory[] = [
           en: "Shipping software in a 3-person Git/PR workflow alongside coordinating campus organizational teams.",
           id: "Membangun perangkat lunak dalam alur kerja Git/PR tim 3 orang sekaligus berkoordinasi dalam organisasi kampus.",
         },
-        relatedProjectSlugs: ["telu-pseudocode-extension", "volunteer-management-cpp"],
+        relatedProjectSlugs: ["waste-image-classification-efficientnet", "telu-pseudocode-extension", "volunteer-management-cpp"],
       },
     ],
   },

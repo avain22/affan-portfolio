@@ -45,6 +45,7 @@ export function ProjectMiniDemo({
         }}
       />
 
+      {slug === "waste-image-classification-efficientnet" && <WasteClassifierDemo isHero={isHero} />}
       {slug === "telu-pseudocode-extension" && <TeluPseudocodeDemo isHero={isHero} />}
       {slug === "photo-sorter-telegram-bot" && <PhotoSorterBotDemo isHero={isHero} />}
       {slug === "volunteer-management-cpp" && <VolunteerCppDemo isHero={isHero} />}
@@ -454,6 +455,76 @@ function AlgorithmVisualizerDemo({ isHero }: { isHero: boolean }) {
           <div className="demo-algo-swap-b h-[48%] w-5 rounded-t-md bg-gradient-to-t from-[#38BDF8]/65 to-[#93C5FD] border border-[#38BDF8]/70" />
           <div className="h-[66%] w-5 rounded-t-md bg-[#3B82F6]/55 border border-[#3B82F6]/60" />
           <div className="h-[94%] w-5 rounded-t-md bg-[#3B82F6]/45 border border-[#3B82F6]/60" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WasteClassifierDemo({ isHero }: { isHero: boolean }) {
+  return (
+    <div
+      className={cn(
+        "relative flex h-full w-full items-center justify-center",
+        isHero ? "px-6 pt-14 pb-8 sm:px-10" : "px-3.5 pt-12 pb-3.5",
+      )}
+    >
+      <div className="grid w-full max-w-[680px] grid-cols-[0.95fr_auto_1.15fr] items-center gap-2 sm:gap-3">
+        {/* Left: 224x224 Input + Scanning Laser */}
+        <div className="relative overflow-hidden rounded-xl border border-emerald-400/45 bg-[#0C1426]/95 p-2.5 shadow-lg sm:p-3.5">
+          <div className="flex items-center justify-between gap-1 font-mono-tech text-[8px]">
+            <span className="font-semibold text-emerald-300">224×224 RGB</span>
+            <span className="rounded bg-amber-400/20 px-1.5 py-0.5 text-[7.5px] font-bold text-amber-300">
+              TOP 1
+            </span>
+          </div>
+          <div className="relative mt-2 overflow-hidden rounded-lg border border-[#38BDF8]/25 bg-[#070C17] px-2 py-2.5 text-center font-mono-tech">
+            <div className="demo-scan-sweep-x pointer-events-none absolute top-0 bottom-0 left-0 w-3 bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent" />
+            <p className={cn("font-bold text-[#F3F6FC]", isHero ? "text-xs" : "text-[9.5px]")}>
+              EfficientNet-B0
+            </p>
+            <p className="mt-0.5 text-[7.5px] text-[#93C5FD]">TTA: ORIG + FLIP</p>
+          </div>
+          <p className="mt-1.5 font-mono-tech text-[7.5px] text-[#94A3B8]">
+            ONNX WEB · τ=50%
+          </p>
+        </div>
+
+        {/* Center animated inference flow */}
+        <div className="flex flex-col items-center gap-1">
+          <span className="font-mono-tech rounded-full border border-emerald-400/45 bg-[#0F182C] px-1.5 py-0.5 text-[7.5px] font-semibold text-emerald-300">
+            9→4
+          </span>
+          <div className="relative h-0.5 w-6 overflow-hidden rounded-full bg-[#3B82F6]/30 sm:w-8">
+            <span className="demo-packet-flow absolute top-0 left-0 h-full w-4 rounded-full bg-emerald-400" />
+          </div>
+        </div>
+
+        {/* Right: 4 Bins + Headline Accuracy */}
+        <div className="rounded-xl border border-[#38BDF8]/38 bg-[#0C1426]/95 p-2.5 font-mono-tech shadow-lg sm:p-3.5">
+          <div className="flex items-center justify-between gap-1 text-[8px]">
+            <span className="text-[#93C5FD]">4-BIN OUTPUT</span>
+            <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 font-bold text-emerald-300">
+              98.5% ACC
+            </span>
+          </div>
+          <div className={cn("mt-2 grid grid-cols-2 gap-1.5", isHero ? "text-[10px]" : "text-[8px]")}>
+            <span className="rounded-md border border-emerald-400/40 bg-emerald-500/18 px-1.5 py-1 text-center font-bold text-emerald-300">
+              ORGANIK
+            </span>
+            <span className="rounded-md border border-amber-400/40 bg-amber-500/18 px-1.5 py-1 text-center font-bold text-amber-300">
+              ANORGANIK
+            </span>
+            <span className="rounded-md border border-rose-400/40 bg-rose-500/18 px-1.5 py-1 text-center font-bold text-rose-300">
+              B3 (BATERAI)
+            </span>
+            <span className="rounded-md border border-slate-400/35 bg-slate-500/20 px-1.5 py-1 text-center font-bold text-slate-300">
+              RESIDU
+            </span>
+          </div>
+          <p className="mt-1.5 text-[7.5px] text-[#94A3B8]">
+            REALWASTE: +39.2 PTS · FORTRAN &apos;26
+          </p>
         </div>
       </div>
     </div>

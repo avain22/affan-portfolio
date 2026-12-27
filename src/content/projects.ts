@@ -20,9 +20,114 @@ export const projectCategories: { id: "all" | ProjectCategory }[] = [
 
 export const projects: ProjectEntry[] = [
   {
+    id: "project-08",
+    slug: "waste-image-classification-efficientnet",
+    number: "01",
+    title: {
+      en: "Waste Image Classification — EfficientNet-B0 (1st Place FORTRAN 2026)",
+      id: "Klasifikasi Citra Sampah — EfficientNet-B0 (Juara 1 FORTRAN 2026)",
+    },
+    category: "data-analytics",
+    status: "completed",
+    shortDescription: {
+      en: "1st Place (TOP 1 Mini Paper) FORTRAN 2026 project: two-stage EfficientNet-B0 transfer learning on Kaggle + RealWaste (98.5% 4-bin accuracy, +39.2 pts gain on real landfill photos) deployed live in-browser via ONNX Runtime Web.",
+      id: "Juara 1 (TOP 1 Mini Paper) FORTRAN 2026: transfer learning EfficientNet-B0 dua tahap pada gabungan Kaggle + RealWaste (akurasi 4 tempat sampah 98,5%, lonjakan +39,2 poin pada sampah nyata) dengan demo live ONNX di browser.",
+    },
+    technologies: [
+      "PyTorch",
+      "EfficientNet-B0",
+      "ONNX Runtime Web",
+      "React",
+      "TypeScript",
+      "Gradio",
+      "Python",
+    ],
+    thumbnail: "/images/project-waste-classifier.svg",
+    thumbnailAlt: {
+      en: "Animated architecture preview of the EfficientNet-B0 Waste Image Classification system mapping 9 materials to 4 bins with 98.5% bin accuracy",
+      id: "Pratinjau animasi arsitektur sistem Klasifikasi Citra Sampah EfficientNet-B0 yang memetakan 9 material ke 4 tempat sampah dengan akurasi 98,5%",
+    },
+    details: {
+      overview: {
+        en: "Winner of 1st Place (TOP 1 Mini Paper, Group 14 — DSIS track) at FORTRAN 2026, School of Computing, Telkom University. This end-to-end computer vision system takes a single photo of a waste item, predicts its material across 9 classes (baterai, kaca, kardus, kertas, logam, organik, plastik, residu, tekstil), and maps it to 4 Indonesian waste bins (Organik, Anorganik, B3, Residu)—paired with a live client-side ONNX Runtime Web demo, interactive research dashboard, and full PyTorch/Gradio reproduction pipeline.",
+        id: "Pemenang Juara 1 (TOP 1 Mini Paper, Kelompok 14 — Bidang DSIS) pada FORTRAN 2026, Fakultas Informatika Universitas Telkom. Sistem visi komputer end-to-end ini menerima satu foto sampah, memprediksi jenis material pada 9 kelas (baterai, kaca, kardus, kertas, logam, organik, plastik, residu, tekstil), dan memetakannya ke 4 tempat sampah (Organik, Anorganik, B3, Residu)—dilengkapi demo web live berbasis ONNX Runtime Web, dashboard riset interaktif, serta pipeline reproduksi PyTorch & Gradio lengkap.",
+      },
+      problemStatement: {
+        en: "Source-level waste sorting frequently fails because people hesitate over which bin to choose. Meanwhile, popular public waste datasets (such as Kaggle Garbage Classification) consist mostly of clean product photos on plain backgrounds—causing models with >96% lab accuracy to collapse when tested on real, dirty, crumpled landfill waste (a severe domain gap reinforced by file-size shortcut learning).",
+        id: "Pemilahan sampah di sumber sering gagal karena masyarakat ragu memilih tempat sampah yang tepat. Di sisi lain, dataset sampah publik populer (seperti Kaggle Garbage Classification) didominasi foto produk bersih berlatar polos—sehingga model dengan akurasi >96% di uji lab jatuh drastis saat menghadapi foto sampah nyata yang kotor dan lecek (domain gap besar yang diperparah shortcut learning ukuran berkas).",
+      },
+      objectives: {
+        en: [
+          "Audit and clean public waste datasets by fixing paletted PNG-in-JPG integrity issues, removing MD5 exact duplicates and conflicting labels, grouping 64-bit pHash near-duplicates (Hamming <= 4), and exposing file-size shortcut bias.",
+          "Quantify the exact domain gap between clean product photos (Kaggle) and real landfill photos (RealWaste) under leakage-free 70/10/20 Stratified Group K-Fold splits.",
+          "Recover real-world waste accuracy through two-stage EfficientNet-B0 transfer learning on combined Kaggle + RealWaste data without hurting product-photo accuracy.",
+          "Deploy an exact, accessible web implementation featuring Test-Time Augmentation (TTA), a 50%/70% confidence threshold ('Belum Yakin' fallback), and human-in-the-loop user correction logging for retraining.",
+        ],
+        id: [
+          "Mengaudit dan membersihkan dataset sampah publik: menangani berkas PNG berpalet berekstensi .jpg, membuang duplikat eksak MD5 dan label bertentangan, mengelompokkan hampir-duplikat pHash 64-bit (Hamming <= 4), serta membuktikan gejala shortcut learning.",
+          "Mengukur secara tepat besarnya domain gap antara foto produk bersih (Kaggle) dan foto sampah nyata (RealWaste) menggunakan pembagian data anti-bocor 70/10/20 Stratified Group K-Fold.",
+          "Meningkatkan akurasi pada sampah nyata secara signifikan lewat transfer learning EfficientNet-B0 dua tahap pada gabungan Kaggle + RealWaste tanpa menurunkan akurasi foto produk.",
+          "Menerapkan sistem secara persis pada aplikasi web interaktif dengan Test-Time Augmentation (TTA), ambang keyakinan 50%/70% (respons 'Belum Yakin'), dan fitur koreksi pengguna untuk pelatihan ulang.",
+        ],
+      },
+      proposedSolution: {
+        en: "A leakage-free data cleaning & two-stage EfficientNet-B0 (ImageNet-1K, 5.3M params) pipeline deployed both as a Python/Gradio demo and as a zero-backend static web application running the trained ONNX model directly in any browser via WebAssembly (ONNX Runtime Web) with live webcam capture, 9 real waste sample tests, interactive confusion matrix, and exportable correction queue.",
+        id: "Pipeline pembersihan data anti-bocor dan transfer learning EfficientNet-B0 dua tahap (ImageNet-1K, 5,3 juta parameter) yang diterapkan baik sebagai aplikasi Gradio Python maupun aplikasi web statis tanpa server GPU yang menjalankan model ONNX terlatih langsung di browser via WebAssembly (ONNX Runtime Web), lengkap dengan kamera langsung, 9 sampel sampah nyata, confusion matrix interaktif, dan antrean koreksi siap ekspor.",
+      },
+      technicalApproach: {
+        en: [
+          "Data Audit & Cleaning (`ml/dataset_pipeline.py`): Scanned all 20,267 images (15,515 Kaggle + 4,752 RealWaste), converted all images to RGB (fixing 34 paletted PNGs with .jpg extension), removed 22 exact MD5 duplicates including 3 conflicting-label groups, grouped 161–162 pHash near-duplicate clusters via Union-Find, capped 2,000 images/class prioritizing RealWaste (14,213 total), and split 70/10/20 with StratifiedGroupKFold (zero group leakage).",
+          "Two-Stage EfficientNet-B0 Training (`ml/train.py`): ImageNet-1K pretrained backbone fine-tuned in Stage 1 (2 epochs frozen @ lr 1e-3) and Stage 2 (10 epochs full unfreeze @ lr 2e-4) using AdamW (wd=1e-4), OneCycleLR, sqrt balanced class weights + label smoothing 0.1, and material-safe augmentations (RandomResizedCrop 0.5–1.0, H/V flip, +-15 deg rotation, brightness/contrast/saturation with hue unchanged, RandomErasing p=0.25).",
+          "TTA & Confidence Guard (`ml/export_onnx.py` & `src/lib/wasteModel.ts`): Exported trained checkpoint to a self-contained 15.32 MB ONNX model (PyTorch vs ONNX probability parity 7.35e-6), running batched original + horizontal-mirror TTA in-browser with adjustable 50%/70% threshold returning 'Belum Yakin' on low-confidence items.",
+          "Human-in-the-Loop Retraining & Gradio Parity (`ml/gradio_app.py` & `src/lib/correctionsStore.ts`): Captures user label corrections with 224x224 thumbnails and metadata for direct ingestion into the next training round via `--corrections-dir`.",
+        ],
+        id: [
+          "Audit & Pembersihan Data (`ml/dataset_pipeline.py`): Memindai seluruh 20.267 citra (15.515 Kaggle + 4.752 RealWaste), konversi eksplisit RGB (menangani 34 PNG berpalet berekstensi .jpg), membuang 22 duplikat eksak MD5 termasuk 3 grup label bertentangan, mengelompokkan 161–162 grup hampir-duplikat pHash dengan Union-Find, pembatasan 2.000 citra/kelas prioritas RealWaste (14.213 total), dan split 70/10/20 StratifiedGroupKFold anti-bocor.",
+          "Pelatihan EfficientNet-B0 Dua Tahap (`ml/train.py`): Backbone pralatih ImageNet-1K di-fine-tune Tahap 1 (2 epoch fitur beku lr 1e-3) lalu Tahap 2 (10 epoch seluruh lapisan lr 2e-4) dengan AdamW (wd=1e-4), OneCycleLR, sqrt balanced class weights + label smoothing 0,1, serta augmentasi tanpa mengubah hue (RandomResizedCrop 0,5–1,0, flip H/V, rotasi ±15°, kecerahan/kontras/saturasi, RandomErasing p=0,25).",
+          "TTA & Ambang Keyakinan (`ml/export_onnx.py` & `src/lib/wasteModel.ts`): Model diekspor menjadi berkas ONNX mandiri 15,32 MB (paritas probabilitas PyTorch vs ONNX 7,35e-6), menjalankan TTA rata-rata citra asli & cermin di browser dengan ambang 50%/70% yang menjawab 'Belum Yakin' saat ragu.",
+          "Loop Koreksi Pengguna & Versi Gradio (`ml/gradio_app.py` & `src/lib/correctionsStore.ts`): Menyimpan koreksi label pengguna beserta pratinjau 224×224 dan metadata agar langsung masuk ke siklus pelatihan ulang melalui `--corrections-dir`.",
+        ],
+      },
+      implementation: {
+        en: "Published publicly on GitHub (`avain22/klasifikasi-citra-sampah-efficientnet-b0`) with a live interactive web demo hosted on GitHub Pages and archived officially on the FORTRAN 2026 Paper Archive (`tubes-fortran-angkatan25.vercel.app`). Includes full React + TypeScript + ONNX Runtime Web frontend, trained ONNX weights, 9 real test samples, and complete reproducible PyTorch/Gradio ML scripts.",
+        id: "Dipublikasikan terbuka di GitHub (`avain22/klasifikasi-citra-sampah-efficientnet-b0`) dengan demo web interaktif live di GitHub Pages serta terarsip resmi pada Arsip Paper FORTRAN 2026 (`tubes-fortran-angkatan25.vercel.app`). Mencakup antarmuka React + TypeScript + ONNX Runtime Web, bobot ONNX terlatih, 9 sampel uji nyata, serta skrip reproduksi lengkap PyTorch dan Gradio.",
+      },
+      results: {
+        en: [
+          "Awarded 1st Place (TOP 1 Mini Paper) at FORTRAN 2026 (Informatics Batch '25, Telkom University — Group 14, DSIS track).",
+          "Domain Gap Exposed (S1): Fine-tuned on Kaggle alone, accuracy reached 96.8% on Kaggle test images but collapsed by 42.3 points to 54.5% on real landfill photos (RealWaste); a Random Forest using only image dimensions & file size achieved 48.5% accuracy (0.93 F1 on clothes).",
+          "Paper Final Model (S2): Adding RealWaste boosted real-photo accuracy by +39.2 points to 93.8% (Kaggle stayed 96.6%; gap shrunk from 42.3 to 2.8 pts), reaching 95.7% 9-class accuracy, 95.6% Macro-F1, and 98.5% 4-bin accuracy (97.4% bin accuracy on RealWaste).",
+          "Live Web Reproduction: Re-trained EfficientNet-B0 S2 locally on RTX 5050 achieved 98.14% 4-bin accuracy, 95.29% 9-class accuracy, 96.60% Kaggle accuracy, and 9/9 test samples classified at 97.5%–99.2% confidence directly in the browser via 15.32 MB ONNX.",
+        ],
+        id: [
+          "Meraih Juara 1 (TOP 1 Mini Paper) pada FORTRAN 2026 (Informatika Angkatan 25, Universitas Telkom — Kelompok 14, Bidang DSIS).",
+          "Temuan Domain Gap (S1): Model yang dilatih hanya pada Kaggle meraih 96,8% pada uji Kaggle namun jatuh 42,3 poin menjadi 54,5% pada foto sampah nyata RealWaste; Random Forest hanya dari dimensi & ukuran berkas bahkan meraih akurasi 48,5% (F1 pakaian 0,93).",
+          "Hasil Model Akhir Paper (S2): Penambahan RealWaste melonjakkan akurasi sampah nyata +39,2 poin menjadi 93,8% (Kaggle tetap 96,6%; selisih menyusut dari 42,3 ke 2,8 poin), dengan akurasi 9 kelas 95,7%, Macro-F1 95,6%, dan akurasi 4 tempat sampah 98,5% (97,4% khusus RealWaste).",
+          "Reproduksi Web Live: Model EfficientNet-B0 S2 yang dilatih ulang di RTX 5050 meraih akurasi 4 tempat sampah 98,14%, 9 kelas 95,29%, uji Kaggle 96,60%, dan 9/9 sampel uji nyata terklasifikasi tepat (97,5%–99,2%) langsung di browser lewat ONNX 15,32 MB.",
+        ],
+      },
+      lessonsLearned: {
+        en: [
+          "High accuracy on clean web-scraped benchmarks never guarantees real-world readiness—testing separately per domain and running shortcut audits exposes hidden dataset biases early.",
+          "Preserving color hue during augmentation matters for material classification (e.g., brown cardboard vs green organic leaves), and same-bin confusions (clear plastic vs glass) still yield correct sorting outcomes.",
+          "Exporting a compact 5.3M-parameter EfficientNet-B0 to ONNX Runtime Web brings genuine real-time deep learning inference to static portfolio hosting with zero server cost.",
+        ],
+        id: [
+          "Akurasi tinggi pada dataset bersih hasil pencarian web tidak menjamin kesiapan di dunia nyata—evaluasi terpisah per sumber data dan uji shortcut sangat krusial sejak awal.",
+          "Menjaga nilai hue saat augmentasi penting untuk pengenalan material (seperti kardus cokelat dan sayur hijau), sementara ketertukaran antar-kelas anorganik (plastik bening vs kaca) tetap menghasilkan tempat buang yang tepat.",
+          "Mengekspor EfficientNet-B0 (5,3 juta parameter) ke ONNX Runtime Web menghadirkan inferensi deep learning real-time langsung di hosting statis portfolio tanpa biaya server GPU.",
+        ],
+      },
+    },
+    links: {
+      github: "https://github.com/avain22/klasifikasi-citra-sampah-efficientnet-b0",
+      liveDemo: "https://avain22.github.io/klasifikasi-citra-sampah-efficientnet-b0/",
+    },
+  },
+  {
     id: "project-01",
     slug: "telu-pseudocode-extension",
-    number: "01",
+    number: "02",
     title: {
       en: "Tel-U Pseudocode (Go Edition) — VS Code Extension",
       id: "Tel-U Pseudocode (Go Edition) — Ekstensi VS Code",
@@ -117,7 +222,7 @@ export const projects: ProjectEntry[] = [
   {
     id: "project-02",
     slug: "photo-sorter-telegram-bot",
-    number: "02",
+    number: "03",
     title: {
       en: "All-in-One Photo Sorter Bot (Telegram & Google Drive)",
       id: "All-in-One Photo Sorter Bot (Telegram & Google Drive)",
@@ -213,7 +318,7 @@ export const projects: ProjectEntry[] = [
   {
     id: "project-03",
     slug: "volunteer-management-cpp",
-    number: "03",
+    number: "04",
     title: {
       en: "Social Volunteer Management System (C++ MLL & BST)",
       id: "Sistem Manajemen Kegiatan Relawan Sosial (C++ MLL & BST)",
@@ -308,7 +413,7 @@ export const projects: ProjectEntry[] = [
   {
     id: "project-04",
     slug: "affan-personal-portfolio",
-    number: "04",
+    number: "05",
     title: {
       en: "AFFAN — Personal Brand & Interactive 3D Portfolio",
       id: "AFFAN — Personal Brand & Portofolio 3D Interaktif",
@@ -403,7 +508,7 @@ export const projects: ProjectEntry[] = [
   {
     id: "project-05",
     slug: "sales-data-analysis",
-    number: "05",
+    number: "06",
     title: {
       en: "Olist E-Commerce Sales Decline — Root Cause Analysis",
       id: "Root Cause Analysis Penurunan Penjualan E-Commerce (Olist)",
@@ -507,7 +612,7 @@ export const projects: ProjectEntry[] = [
   {
     id: "project-06",
     slug: "smart-wifi-management-system",
-    number: "06",
+    number: "07",
     title: {
       en: "Smart WiFi Management System (Multi-Tenant SaaS)",
       id: "Sistem Manajemen WiFi Cerdas (Multi-Tenant SaaS)",
@@ -612,7 +717,7 @@ export const projects: ProjectEntry[] = [
   {
     id: "project-07",
     slug: "algorithm-learning-platform",
-    number: "07",
+    number: "08",
     title: {
       en: "Algorithm Learning Platform",
       id: "Platform Pembelajaran Algoritma",
