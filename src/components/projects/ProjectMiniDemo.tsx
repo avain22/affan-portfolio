@@ -262,15 +262,15 @@ function SmartWifiDemo({ isHero }: { isHero: boolean }) {
       )}
     >
       <div className="grid w-full max-w-[620px] grid-cols-[1fr_auto_1fr] items-center gap-3">
-        {/* Left Golang Auth card */}
+        {/* Left NestJS + MikroTik card */}
         <div className="rounded-xl border border-[#3B82F6]/38 bg-[#0C1426]/95 p-2.5 font-mono-tech shadow-lg sm:p-3.5">
-          <p className="text-[8.5px] text-[#38BDF8]">GOLANG ENGINE</p>
+          <p className="text-[8.5px] text-[#38BDF8]">NESTJS · MIKROTIK</p>
           <p className={cn("mt-1 font-sans font-semibold text-[#F3F6FC]", isHero ? "text-sm" : "text-[11px]")}>
-            Session Auth
+            Multi-Tenant SSE
           </p>
           <p className="mt-1.5 inline-flex items-center gap-1.5 text-[8.5px] text-emerald-300">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            ACTIVE · 01:42h
+            100 AP · 136ms
           </p>
         </div>
 
@@ -297,13 +297,13 @@ function SmartWifiDemo({ isHero }: { isHero: boolean }) {
           </div>
         </div>
 
-        {/* Right MySQL quota ledger */}
+        {/* Right PostgreSQL + Prisma Voucher ledger */}
         <div className="rounded-xl border border-[#38BDF8]/32 bg-[#0C1426]/95 p-2.5 font-mono-tech shadow-lg sm:p-3.5">
-          <p className="text-[8.5px] text-[#93C5FD]">MYSQL LEDGER</p>
+          <p className="text-[8.5px] text-[#93C5FD]">POSTGRES · PRISMA</p>
           <p className={cn("mt-1 font-sans font-semibold text-[#F3F6FC]", isHero ? "text-sm" : "text-[11px]")}>
-            Timed Vouchers
+            Atomic Vouchers
           </p>
-          <p className="mt-1.5 text-[8.5px] text-[#94A3B8]">AUTO-REVOKE ✓</p>
+          <p className="mt-1.5 text-[8.5px] text-[#94A3B8]">AES-256-GCM ✓</p>
         </div>
       </div>
     </div>

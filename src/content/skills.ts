@@ -26,10 +26,15 @@ export const skillCategories: SkillCategory[] = [
         name: { en: "TypeScript & JavaScript (Node.js)", id: "TypeScript & JavaScript (Node.js)" },
         stage: "practical",
         note: {
-          en: "Applied in shipping a Node.js Telegram automation bot (grammY + Google Drive API) and contributing to a VS Code extension.",
-          id: "Diterapkan langsung dalam membangun bot otomatisasi Telegram Node.js (grammY + Google Drive API) dan berkontribusi pada ekstensi VS Code.",
+          en: "Applied in shipping a multi-tenant Next.js/NestJS WiFi management platform, a Node.js Telegram automation bot, and a VS Code extension.",
+          id: "Diterapkan langsung dalam membangun platform SaaS WiFi Next.js/NestJS, bot otomatisasi Telegram Node.js, dan ekstensi VS Code.",
         },
-        relatedProjectSlugs: ["telu-pseudocode-extension", "photo-sorter-telegram-bot", "affan-personal-portfolio"],
+        relatedProjectSlugs: [
+          "smart-wifi-management-system",
+          "telu-pseudocode-extension",
+          "photo-sorter-telegram-bot",
+          "affan-personal-portfolio",
+        ],
       },
       {
         id: "golang",
@@ -39,7 +44,7 @@ export const skillCategories: SkillCategory[] = [
           en: "Used alongside Telkom University algorithmic coursework, Go pseudocode mapping, and backend system exploration.",
           id: "Digunakan sejalan dengan pembelajaran algoritma Telkom University, pemetaan pseudocode ke Go, dan eksplorasi sistem backend.",
         },
-        relatedProjectSlugs: ["telu-pseudocode-extension", "smart-wifi-management-system"],
+        relatedProjectSlugs: ["telu-pseudocode-extension"],
       },
       {
         id: "cpp",
@@ -72,7 +77,7 @@ export const skillCategories: SkillCategory[] = [
           en: "Rapidly prototyping, iterating, and shipping software with AI coding agents—paired with structured prompting, code review, typechecking, and automated verification.",
           id: "Merancang prototipe, beriterasi cepat, dan merilis perangkat lunak bersama AI coding agent—dipadukan dengan prompting terstruktur, code review, typecheck, dan verifikasi pengujian.",
         },
-        relatedProjectSlugs: ["affan-personal-portfolio", "photo-sorter-telegram-bot"],
+        relatedProjectSlugs: ["smart-wifi-management-system", "affan-personal-portfolio", "photo-sorter-telegram-bot"],
       },
     ],
   },
@@ -89,12 +94,12 @@ export const skillCategories: SkillCategory[] = [
     },
     items: [
       {
-        id: "mysql",
-        name: { en: "MySQL", id: "MySQL" },
-        stage: "developing",
+        id: "postgresql-mysql",
+        name: { en: "PostgreSQL & MySQL (Prisma)", id: "PostgreSQL & MySQL (Prisma)" },
+        stage: "practical",
         note: {
-          en: "Schema design, relational tables, and backend data persistence for applications.",
-          id: "Perancangan skema, tabel relasional, dan penyimpanan data backend untuk aplikasi.",
+          en: "Multi-tenant relational schema design (13 tables), atomic transactions, indexing, and Prisma ORM migrations.",
+          id: "Perancangan skema relasional multi-tenant (13 tabel), transaksi atomik, indexing, dan migrasi Prisma ORM.",
         },
         relatedProjectSlugs: ["smart-wifi-management-system"],
       },
