@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getDictionary, isValidLocale, locales } from "@/i18n/config";
 import { buildPersonJsonLd } from "@/lib/metadata";
 import { Navbar } from "@/components/navigation/Navbar";
+import { MobileBottomDock } from "@/components/navigation/MobileBottomDock";
 import { Footer } from "@/components/layout/Footer";
 import { LocaleLangSync } from "@/components/layout/LocaleLangSync";
 import { CustomCursor } from "@/components/animations/CustomCursor";
@@ -49,6 +50,8 @@ export default async function LocaleLayout({
       <div className="relative z-30">
         <Footer locale={locale} dict={dict} />
       </div>
+
+      <MobileBottomDock locale={locale} dict={dict} />
     </div>
   );
 }

@@ -29,7 +29,7 @@ export function Footer({ locale, dict }: FooterProps) {
 
   return (
     <footer className="border-t border-[#38BDF8]/16 bg-[#090D16]">
-      <div className="mx-auto max-w-6xl px-6 py-14 lg:px-8">
+      <div className="mx-auto max-w-6xl px-6 pt-14 pb-24 lg:px-8 lg:pb-14">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand column */}
           <div className="md:col-span-5">

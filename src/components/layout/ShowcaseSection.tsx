@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
 import type { CardSide } from "@/content/cardDeck";
 import { CardAnchorSlot } from "@/components/three/CardAnchorSlot";
+import { MobilePageCard } from "@/components/three/MobilePageCard";
 import { cn } from "@/lib/utils";
 
 interface ShowcaseSectionProps {
@@ -15,13 +16,14 @@ interface ShowcaseSectionProps {
 }
 
 /**
- * Guaranteed collision-free 2-column alternating section layout.
- * Reserves a dedicated empty 352px column (`left` or `right`) holding a sticky
- * anchor slot where the single traveling 3D card parks cleanly in the center.
+ * Guaranteed collision-free 2-column alternating section layout on desktop (`lg+`),
+ * plus a compact bespoke mobile card on the lead section (`initialVisible`) on phones.
  */
 export function ShowcaseSection({
   sectionId,
   side,
+  locale,
+  initialVisible,
   className,
   children,
 }: ShowcaseSectionProps) {
@@ -37,7 +39,12 @@ export function ShowcaseSection({
     >
       {side === "left" && <CardAnchorSlot sectionId={sectionId} side="left" />}
 
-      <div className="min-w-0">{children}</div>
+      <div className="min-w-0">
+        {initialVisible && (
+          <MobilePageCard sectionId={sectionId} locale={locale} className="mb-8" />
+        )}
+        {children}
+      </div>
 
       {side === "right" && <CardAnchorSlot sectionId={sectionId} side="right" />}
     </div>

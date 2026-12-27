@@ -301,9 +301,13 @@ export function TravelingCardStage() {
         "(prefers-reduced-motion: reduce)",
       ).matches;
 
-      // Fallback cleanly on mobile, reduced motion, or uninitialized card
+      // Mobile (`< 1024px`) is handled by MobileCardTransitionOverlay
+      if (window.innerWidth < 1024) {
+        return;
+      }
+
+      // Fallback cleanly on reduced motion or uninitialized desktop card
       if (
-        window.innerWidth < 1024 ||
         reducedMotion ||
         !currentPoseRef.current.initialized ||
         !posRef.current ||
@@ -385,7 +389,7 @@ export function TravelingCardStage() {
       liftAnim.finished
         .then(() => {
           // Phase 2: Merge pulse inside Navbar pill + trigger route change!
-          dispatchNavMergePulse({ spotX: payload.spotX });
+          dispatchNavMergePulse({ surface: "top", spotX: payload.spotX });
 
           // Hold invisible inside navbar until new route's anchor slot mounts
           pos.style.transform = `translate3d(${dockX.toFixed(1)}px, ${dockY.toFixed(1)}px, 0px) scale3d(${sx.toFixed(3)}, ${sy}, 1)`;

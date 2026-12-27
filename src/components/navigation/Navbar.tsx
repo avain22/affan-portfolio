@@ -75,7 +75,8 @@ export function Navbar({ locale, dict }: NavbarProps) {
 
     const handleMergePulse = (event: Event) => {
       const detail = (event as CustomEvent<NavMergePulsePayload>).detail;
-      const spotX = detail?.spotX ?? 240;
+      if (!detail || detail.surface !== "top") return;
+      const spotX = detail.spotX ?? 240;
 
       navPillRef.current?.animate(
         [
@@ -158,12 +159,8 @@ export function Navbar({ locale, dict }: NavbarProps) {
       return;
     }
 
-    // Mobile or reduced-motion: standard instant Next.js link navigation
-    if (
-      typeof window === "undefined" ||
-      window.innerWidth < 1024 ||
-      prefersReducedMotion
-    ) {
+    // Reduced motion: standard instant Next.js link navigation
+    if (typeof window === "undefined" || prefersReducedMotion) {
       return;
     }
 
@@ -181,6 +178,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
 
     dispatchNavDock({
       href,
+      surface: "top",
       dockX: btnRect.left + btnRect.width * 0.5,
       dockY: navRect.top + navRect.height * 0.5,
       dockWidth: btnRect.width,

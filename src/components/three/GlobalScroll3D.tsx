@@ -2,17 +2,20 @@
 
 import { StaticScrollBackdrop } from "./StaticScrollBackdrop";
 import { TravelingCardStage } from "./TravelingCardStage";
+import { MobileCardTransitionOverlay } from "./MobileCardTransitionOverlay";
 
 /**
- * Renders the Studio Spotlight + Subtle Grain backdrop (`z-0`) and the
- * single continuous 3D traveling card (`z-5` behind content when crossing,
- * `z-25` inside each section's dedicated empty 300px slot when parked).
+ * Renders:
+ * - Studio Spotlight + Subtle Grain backdrop (`z-0`)
+ * - Desktop (`lg+`) single continuous 3D traveling card with top Navbar-Merge transitions
+ * - Mobile (`< lg`) pure-GPU Bottom-Dock card transition overlay (0% CPU when idle)
  */
 export function GlobalScroll3D() {
   return (
     <>
       <StaticScrollBackdrop />
       <TravelingCardStage />
+      <MobileCardTransitionOverlay />
     </>
   );
 }
