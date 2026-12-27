@@ -61,6 +61,19 @@ export const skillCategories: SkillCategory[] = [
         },
         relatedProjectSlugs: ["sales-data-analysis"],
       },
+      {
+        id: "vibe-coding",
+        name: {
+          en: "Vibe Coding (AI-Assisted Development)",
+          id: "Vibe Coding (Pengembangan Berbantuan AI)",
+        },
+        stage: "practical",
+        note: {
+          en: "Rapidly prototyping, iterating, and shipping software with AI coding agents—paired with structured prompting, code review, typechecking, and automated verification.",
+          id: "Merancang prototipe, beriterasi cepat, dan merilis perangkat lunak bersama AI coding agent—dipadukan dengan prompting terstruktur, code review, typecheck, dan verifikasi pengujian.",
+        },
+        relatedProjectSlugs: ["affan-personal-portfolio", "photo-sorter-telegram-bot"],
+      },
     ],
   },
   {

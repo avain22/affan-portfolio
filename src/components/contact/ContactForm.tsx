@@ -154,9 +154,9 @@ export function ContactForm({ locale, dict }: ContactFormProps) {
     "mt-2 w-full rounded-xl border border-[#38BDF8]/20 bg-[#090D16]/85 px-4 py-3 text-sm text-[#F3F6FC] placeholder:text-[#94A3B8]/55 transition-colors focus:border-[#3B82F6] focus:outline-none";
 
   return (
-    <div className="mt-14 grid gap-8 xl:grid-cols-12 xl:items-start">
-      {/* Left: Contact Form */}
-      <div className="surface-card rounded-3xl p-6 sm:p-8 xl:col-span-7">
+    <div className="mt-14 space-y-8">
+      {/* Top: Contact Form */}
+      <div className="surface-card rounded-3xl p-6 sm:p-8">
         {submitState.status === "success" ? (
           <div className="py-10 text-center">
             <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-400/35 bg-emerald-400/12 text-emerald-300">
@@ -355,9 +355,9 @@ export function ContactForm({ locale, dict }: ContactFormProps) {
         )}
       </div>
 
-      {/* Right: Direct Channels (Stitch Contact screen: GitHub, LinkedIn, Email, Location) */}
-      <aside className="space-y-4 xl:col-span-5">
-        <div className="surface-card rounded-3xl p-6 sm:p-8">
+      {/* Bottom: Direct Channels (GitHub, LinkedIn, Email, Location) */}
+      <aside className="space-y-4">
+        <div className="surface-card overflow-hidden rounded-3xl p-6 sm:p-8">
           <h2 className="font-display text-xl font-bold text-[#F3F6FC]">
             {dict.contact.channels.title}
           </h2>
@@ -365,41 +365,41 @@ export function ContactForm({ locale, dict }: ContactFormProps) {
             {dict.contact.channels.subtitle}
           </p>
 
-          <div className="mt-6 space-y-3">
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
             {/* GitHub */}
             {hasGithub ? (
               <a
                 href={profile.githubUrl!}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-2xl border border-[#38BDF8]/18 bg-[#090D16]/78 p-4 transition-colors hover:border-[#3B82F6]/65"
+                className="group flex min-w-0 items-center justify-between gap-2.5 overflow-hidden rounded-2xl border border-[#38BDF8]/18 bg-[#090D16]/78 p-3.5 transition-colors hover:border-[#3B82F6]/65 sm:p-4"
               >
-                <div className="flex items-center gap-3.5">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#3B82F6]/30 bg-[#131B2E] text-[#38BDF8]">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#3B82F6]/30 bg-[#131B2E] text-[#38BDF8]">
                     <GithubIcon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-[#F3F6FC]">
                       {dict.contact.channels.github}
                     </p>
-                    <p className="font-mono-tech text-xs text-[#94A3B8]">
-                      {profile.githubUrl!.replace(/^https?:\/\//, "")}
+                    <p className="font-mono-tech mt-0.5 text-[11px] leading-snug break-all text-[#94A3B8]">
+                      {profile.githubUrl!.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
                     </p>
                   </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#3B82F6]" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#3B82F6]" />
               </a>
             ) : (
-              <div className="flex items-center justify-between rounded-2xl border border-[#38BDF8]/12 bg-[#090D16]/60 p-4 opacity-75">
-                <div className="flex items-center gap-3.5">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#94A3B8]/20 bg-[#131B2E] text-[#94A3B8]">
+              <div className="flex min-w-0 items-center justify-between gap-2.5 overflow-hidden rounded-2xl border border-[#38BDF8]/12 bg-[#090D16]/60 p-3.5 opacity-75 sm:p-4">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#94A3B8]/20 bg-[#131B2E] text-[#94A3B8]">
                     <GithubIcon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-[#F3F6FC]">
                       {dict.contact.channels.github}
                     </p>
-                    <p className="font-mono-tech text-xs text-[#94A3B8]">
+                    <p className="font-mono-tech mt-0.5 text-[11px] leading-snug break-words text-[#94A3B8]">
                       {dict.contact.channels.notConfigured}
                     </p>
                   </div>
@@ -413,34 +413,34 @@ export function ContactForm({ locale, dict }: ContactFormProps) {
                 href={profile.linkedinUrl!}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between rounded-2xl border border-[#38BDF8]/18 bg-[#090D16]/78 p-4 transition-colors hover:border-[#3B82F6]/65"
+                className="group flex min-w-0 items-center justify-between gap-2.5 overflow-hidden rounded-2xl border border-[#38BDF8]/18 bg-[#090D16]/78 p-3.5 transition-colors hover:border-[#3B82F6]/65 sm:p-4"
               >
-                <div className="flex items-center gap-3.5">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#3B82F6]/30 bg-[#131B2E] text-[#38BDF8]">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#3B82F6]/30 bg-[#131B2E] text-[#38BDF8]">
                     <LinkedinIcon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-[#F3F6FC]">
                       {dict.contact.channels.linkedin}
                     </p>
-                    <p className="font-mono-tech text-xs text-[#94A3B8]">
-                      {profile.linkedinUrl!.replace(/^https?:\/\//, "")}
+                    <p className="font-mono-tech mt-0.5 text-[11px] leading-snug break-all text-[#94A3B8]">
+                      {profile.linkedinUrl!.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
                     </p>
                   </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#3B82F6]" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#3B82F6]" />
               </a>
             ) : (
-              <div className="flex items-center justify-between rounded-2xl border border-[#38BDF8]/12 bg-[#090D16]/60 p-4 opacity-75">
-                <div className="flex items-center gap-3.5">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#94A3B8]/20 bg-[#131B2E] text-[#94A3B8]">
+              <div className="flex min-w-0 items-center justify-between gap-2.5 overflow-hidden rounded-2xl border border-[#38BDF8]/12 bg-[#090D16]/60 p-3.5 opacity-75 sm:p-4">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#94A3B8]/20 bg-[#131B2E] text-[#94A3B8]">
                     <LinkedinIcon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-[#F3F6FC]">
                       {dict.contact.channels.linkedin}
                     </p>
-                    <p className="font-mono-tech text-xs text-[#94A3B8]">
+                    <p className="font-mono-tech mt-0.5 text-[11px] leading-snug break-words text-[#94A3B8]">
                       {dict.contact.channels.notConfigured}
                     </p>
                   </div>
@@ -452,34 +452,34 @@ export function ContactForm({ locale, dict }: ContactFormProps) {
             {hasEmail ? (
               <a
                 href={`mailto:${profile.email}`}
-                className="group flex items-center justify-between rounded-2xl border border-[#38BDF8]/18 bg-[#090D16]/78 p-4 transition-colors hover:border-[#3B82F6]/65"
+                className="group flex min-w-0 items-center justify-between gap-2.5 overflow-hidden rounded-2xl border border-[#38BDF8]/18 bg-[#090D16]/78 p-3.5 transition-colors hover:border-[#3B82F6]/65 sm:p-4"
               >
-                <div className="flex items-center gap-3.5">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#3B82F6]/30 bg-[#131B2E] text-[#38BDF8]">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#3B82F6]/30 bg-[#131B2E] text-[#38BDF8]">
                     <Mail className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-[#F3F6FC]">
                       {dict.contact.channels.email}
                     </p>
-                    <p className="font-mono-tech text-xs text-[#94A3B8]">
+                    <p className="font-mono-tech mt-0.5 text-[11px] leading-snug break-all text-[#94A3B8]">
                       {profile.email}
                     </p>
                   </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#3B82F6]" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#3B82F6]" />
               </a>
             ) : (
-              <div className="flex items-center justify-between rounded-2xl border border-[#38BDF8]/12 bg-[#090D16]/60 p-4 opacity-75">
-                <div className="flex items-center gap-3.5">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#94A3B8]/20 bg-[#131B2E] text-[#94A3B8]">
+              <div className="flex min-w-0 items-center justify-between gap-2.5 overflow-hidden rounded-2xl border border-[#38BDF8]/12 bg-[#090D16]/60 p-3.5 opacity-75 sm:p-4">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#94A3B8]/20 bg-[#131B2E] text-[#94A3B8]">
                     <Mail className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-[#F3F6FC]">
                       {dict.contact.channels.email}
                     </p>
-                    <p className="font-mono-tech text-xs text-[#94A3B8]">
+                    <p className="font-mono-tech mt-0.5 text-[11px] leading-snug break-words text-[#94A3B8]">
                       {dict.contact.channels.notConfigured}
                     </p>
                   </div>
@@ -487,17 +487,17 @@ export function ContactForm({ locale, dict }: ContactFormProps) {
               </div>
             )}
 
-            {/* Location (from Stitch Contact screen) */}
-            <div className="flex items-center justify-between rounded-2xl border border-[#38BDF8]/16 bg-[#090D16]/72 p-4">
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#3B82F6]/30 bg-[#131B2E] text-[#38BDF8]">
+            {/* Location */}
+            <div className="flex min-w-0 items-center justify-between gap-2.5 overflow-hidden rounded-2xl border border-[#38BDF8]/16 bg-[#090D16]/72 p-3.5 sm:p-4">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#3B82F6]/30 bg-[#131B2E] text-[#38BDF8]">
                   <MapPin className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <div>
+                <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold text-[#F3F6FC]">
                     {dict.about.profileCard.locationLabel}
                   </p>
-                  <p className="font-mono-tech text-xs text-[#94A3B8]">
+                  <p className="font-mono-tech mt-0.5 text-[11px] leading-snug break-words text-[#94A3B8]">
                     {pickLocale(profile.location, locale)}
                   </p>
                 </div>
