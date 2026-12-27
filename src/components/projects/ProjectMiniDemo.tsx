@@ -47,6 +47,8 @@ export function ProjectMiniDemo({
 
       {slug === "telu-pseudocode-extension" && <TeluPseudocodeDemo isHero={isHero} />}
       {slug === "photo-sorter-telegram-bot" && <PhotoSorterBotDemo isHero={isHero} />}
+      {slug === "volunteer-management-cpp" && <VolunteerCppDemo isHero={isHero} />}
+      {slug === "affan-personal-portfolio" && <PortfolioWebDemo isHero={isHero} />}
       {slug === "sales-data-analysis" && <SalesAnalyticsDemo isHero={isHero} />}
       {slug === "smart-wifi-management-system" && <SmartWifiDemo isHero={isHero} />}
       {slug === "algorithm-learning-platform" && <AlgorithmVisualizerDemo isHero={isHero} />}
@@ -295,6 +297,129 @@ function SmartWifiDemo({ isHero }: { isHero: boolean }) {
             Timed Vouchers
           </p>
           <p className="mt-1.5 text-[8.5px] text-[#94A3B8]">AUTO-REVOKE ✓</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function VolunteerCppDemo({ isHero }: { isHero: boolean }) {
+  return (
+    <div
+      className={cn(
+        "relative flex h-full w-full items-center justify-center",
+        isHero ? "px-6 pt-14 pb-8 sm:px-10" : "px-3.5 pt-12 pb-3.5",
+      )}
+    >
+      <div className="grid w-full max-w-[660px] grid-cols-[1.05fr_auto_1fr] items-center gap-2 sm:gap-3">
+        {/* Left: MLL-01 Volunteer <-> Event Linked List */}
+        <div className="rounded-xl border border-[#3B82F6]/45 bg-[#0C1426]/95 p-2.5 font-mono-tech shadow-lg sm:p-3.5">
+          <div className="flex items-center justify-between text-[8.5px]">
+            <span className="font-semibold text-[#38BDF8]">MLL-01 (M-N)</span>
+            <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[7.5px] text-emerald-300">
+              NO STL
+            </span>
+          </div>
+          <div className={cn("mt-2 space-y-1.5", isHero ? "text-[11px]" : "text-[8.5px]")}>
+            <div className="flex items-center justify-between rounded-md border border-[#38BDF8]/25 bg-[#090F1E] px-2 py-1 text-[#F3F6FC]">
+              <span>Kegiatan_A</span>
+              <span className="text-emerald-300">3/5 ✓</span>
+            </div>
+            <div className="flex items-center justify-between rounded-md border border-[#3B82F6]/25 bg-[#090F1E] px-2 py-1 text-[#93C5FD]">
+              <span>→ Relawan</span>
+              <span>SKILL ✓</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Center sync stream */}
+        <div className="flex flex-col items-center gap-1">
+          <span className="font-mono-tech rounded-full border border-[#38BDF8]/40 bg-[#0F182C] px-1.5 py-0.5 text-[7.5px] font-semibold text-[#38BDF8]">
+            SYNC
+          </span>
+          <div className="relative h-0.5 w-6 overflow-hidden rounded-full bg-[#3B82F6]/30 sm:w-8">
+            <span className="demo-packet-flow absolute top-0 left-0 h-full w-4 rounded-full bg-[#38BDF8]" />
+          </div>
+        </div>
+
+        {/* Right: Recursive Date-Indexed BST */}
+        <div className="rounded-xl border border-[#38BDF8]/40 bg-[#0C1426]/95 p-2.5 font-mono-tech shadow-lg sm:p-3.5">
+          <p className="text-[8.5px] font-semibold text-[#93C5FD]">BST // YYYYMMDD</p>
+          <div className="mt-2 flex flex-col items-center">
+            <span className="rounded-md border border-[#38BDF8]/65 bg-[#3B82F6]/25 px-2 py-0.5 text-[8.5px] font-bold text-[#F3F6FC]">
+              20260512
+            </span>
+            <div className="my-1 flex w-20 justify-between px-3 text-[9px] text-[#38BDF8]/70">
+              <span>/</span>
+              <span>\</span>
+            </div>
+            <div className="flex items-center gap-2 text-[8px]">
+              <span className="rounded border border-[#38BDF8]/30 bg-[#090F1E] px-1.5 py-0.5 text-[#93C5FD]">
+                0420
+              </span>
+              <span className="demo-cursor-blink rounded border border-emerald-400/55 bg-emerald-500/20 px-1.5 py-0.5 text-emerald-300">
+                0601 ✓
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PortfolioWebDemo({ isHero }: { isHero: boolean }) {
+  return (
+    <div
+      className={cn(
+        "relative flex h-full w-full items-center justify-center",
+        isHero ? "px-6 pt-14 pb-8 sm:px-10" : "px-3.5 pt-12 pb-3.5",
+      )}
+    >
+      <div className="flex w-full max-w-[620px] flex-col gap-2.5 rounded-xl border border-[#38BDF8]/38 bg-[#0C1426]/95 p-3 shadow-lg sm:p-4">
+        {/* Mini floating pill navbar */}
+        <div className="flex items-center justify-between rounded-full border border-[#38BDF8]/30 bg-[#090F1E] px-3 py-1 font-mono-tech text-[8.5px]">
+          <span className="font-bold tracking-widest text-[#F3F6FC]">
+            AFFAN<span className="text-[#38BDF8]">.</span>
+          </span>
+          <span className="flex items-center gap-1.5 text-[#93C5FD]">
+            <span className="rounded-full bg-[#3B82F6]/25 px-1.5 py-0.5 text-[7.5px] text-white">
+              HOME
+            </span>
+            <span>PRJ</span>
+            <span>EXP</span>
+          </span>
+          <span className="text-[#38BDF8]">☀ · EN/ID</span>
+        </div>
+
+        {/* Mini hero split + floating semi-sharp white collector card */}
+        <div className="grid grid-cols-[1.2fr_0.8fr] items-center gap-3 pt-1">
+          <div className="space-y-1.5">
+            <div className="h-2 w-16 rounded-full bg-[#38BDF8]/50" />
+            <div className={cn("font-display font-bold text-[#F3F6FC]", isHero ? "text-base" : "text-xs")}>
+              Beyond Code, Building Impact.
+            </div>
+            <div className="flex flex-wrap gap-1 font-mono-tech text-[7.5px]">
+              <span className="rounded bg-[#3B82F6]/25 px-1.5 py-0.5 text-[#93C5FD]">
+                NEXT.JS 16
+              </span>
+              <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-emerald-300">
+                LIVE PAGES
+              </span>
+            </div>
+          </div>
+
+          <div className="relative flex justify-center">
+            <div className="demo-radar-ring pointer-events-none absolute inset-1 rounded-full border border-[#38BDF8]/45" />
+            <div className="animate-subtle-float relative flex h-20 w-16 flex-col justify-between overflow-hidden rounded-[6px] border border-white bg-gradient-to-br from-white to-[#E6EFFD] p-1.5 pl-3 text-[#0B1221] shadow-[0_0_24px_rgba(56,189,248,0.45)] sm:h-24 sm:w-20">
+              <span className="absolute top-0 bottom-0 left-0 w-1.5 bg-gradient-to-b from-[#0B1221] to-[#2563EB]" />
+              <span className="h-1 w-6 rounded-sm bg-[#2563EB]" />
+              <div className="h-7 w-full rounded-[3px] bg-[#0F172A]" />
+              <span className="font-mono-tech text-[6.5px] font-bold text-[#1D4ED8]">
+                AFFAN.
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </div>

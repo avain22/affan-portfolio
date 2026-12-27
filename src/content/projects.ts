@@ -212,8 +212,198 @@ export const projects: ProjectEntry[] = [
   },
   {
     id: "project-03",
-    slug: "sales-data-analysis",
+    slug: "volunteer-management-cpp",
     number: "03",
+    title: {
+      en: "Social Volunteer Management System (C++ MLL & BST)",
+      id: "Sistem Manajemen Kegiatan Relawan Sosial (C++ MLL & BST)",
+    },
+    category: "academic-projects",
+    status: "completed",
+    shortDescription: {
+      en: "A pure C++17 console application built by a 3-student Telkom University team combining Multi Linked List (MLL-01) and Recursive Binary Search Tree (BST) with zero STL and zero break statements.",
+      id: "Aplikasi console C++17 murni kolaborasi tim 3 mahasiswa Telkom University yang memadukan Multi Linked List (MLL-01) dan Binary Search Tree (BST) rekursif tanpa STL dan tanpa pernyataan break.",
+    },
+    technologies: ["C++", "Data Structures", "Multi Linked List", "Binary Search Tree", "Algorithms"],
+    thumbnail: "/images/project-algorithm-platform.svg",
+    thumbnailAlt: {
+      en: "Animated architecture preview of the C++17 MLL-01 and Recursive BST Social Volunteer Management System",
+      id: "Pratinjau animasi arsitektur Sistem Manajemen Kegiatan Relawan Sosial berbasis C++17 MLL-01 dan BST Rekursif",
+    },
+    details: {
+      overview: {
+        en: "Developed as a 3-person Data Structures capstone project (Group dikici, Class IF-49-10, Telkom University), this pure C++17 system synchronizes a Multi Linked List (MLL-01 for M-N volunteer-to-activity relations) with a Recursive Binary Search Tree (BST keyed by YYYYMMDD dates) to manage social volunteer events, quotas, schedule conflicts, and contribution reports without relying on STL containers.",
+        id: "Dikembangkan sebagai Tugas Besar Struktur Data tim 3 orang (Kelompok dikici, Kelas IF-49-10, Telkom University), sistem C++17 murni ini menyinkronkan Multi Linked List (MLL-01 untuk relasi M-N relawan dan kegiatan) dengan Binary Search Tree (BST rekursif berbasis tanggal YYYYMMDD) untuk mengelola kegiatan sosial, kuota, bentrok jadwal, serta laporan kontribusi tanpa pustaka STL.",
+      },
+      problemStatement: {
+        en: "Coordinating multiple social volunteer events requires checking capacity quotas, preventing double-booked volunteers on the same date, finding events within date ranges efficiently, and recommending qualified free volunteers—all under strict low-level pointer and memory-management constraints.",
+        id: "Koordinasi berbagai kegiatan relawan sosial menuntut pengecekan kuota, pencegahan bentrok jadwal pada tanggal yang sama, pencarian rentang tanggal secara efisien, serta rekomendasi relawan berkeahlian yang masih kosong—semuanya di bawah aturan pointer dan pengelolaan memori dinamis secara manual.",
+      },
+      objectives: {
+        en: [
+          "Maintain strict synchronization between MLL-01 (parent/child/relation lists) and a recursive date-indexed BST with branch pruning.",
+          "Enforce volunteer capacity limits and same-day schedule-conflict prevention during registration.",
+          "Implement Topic 6 domain features: understaffed-activity reports, skill-matched volunteer recommendations, top-contributor tracking, appreciation certificates, cancellation notifications, and per-location summaries.",
+          "Build a clean, validated interactive console menu (`main.cpp`) using disciplined while-loops without `break` statements and full dynamic memory cleanup.",
+        ],
+        id: [
+          "Menjaga sinkronisasi ketat antara MLL-01 (daftar parent/child/relasi) dan BST rekursif berindeks tanggal dengan pruning cabang.",
+          "Menegakkan validasi kuota kebutuhan relawan serta pencegahan bentrok jadwal pada tanggal yang sama saat pendaftaran.",
+          "Mengimplementasikan fitur khusus Topik 6: laporan kekurangan relawan, rekomendasi relawan berkeahlian tanpa bentrok jadwal, peringkat jam kontribusi tertinggi, cetak sertifikat apresiasi, notifikasi pembatalan, dan rekap per lokasi.",
+          "Membangun antarmuka menu console interaktif (`main.cpp`) bervalidasi rapi memakai loop `while` tanpa `break` serta pembersihan memori dinamis penuh.",
+        ],
+      },
+      proposedSolution: {
+        en: "A modular C++17 codebase (`tubes.h`, `tubes.cpp`, `main.cpp`) dividing ownership across three teammates: MLL-01 ADT, Recursive BST ADT, and Topic 6 Domain Features, Advisory Recommendations & Interactive Menu (Affan's ownership).",
+        id: "Basis kode C++17 modular (`tubes.h`, `tubes.cpp`, `main.cpp`) dengan pembagian tugas rapi antar 3 anggota: ADT MLL-01, ADT BST Rekursif, serta Fungsionalitas Khusus Topik 6, Fitur Saran, & Menu Utama (tanggung jawab Affan).",
+      },
+      technicalApproach: {
+        en: [
+          "Custom pointer-based MLL-01 (parent insert-first, child insert-last, relation insert-first) synchronized with a recursive BST (YYYYMMDD key, duplicates to right subtree, in-order range search with pruning).",
+          "Built Topic 6 operational logic: skill-matching conflict-free volunteer recommendations, accumulated contribution-hours leaderboard, appreciation certificate printer, cancellation alerts to registered volunteers, and per-location activity recap.",
+          "Designed resilient interactive `main.cpp` navigation with input re-validation, preloaded dummy dataset seeding, and zero-leak dynamic deallocation.",
+          "Compiled cleanly under `g++ -Wall -Wextra -std=c++17` with full Initial State (I.S.) and Final State (F.S.) procedure contracts plus final Phase 2 technical report.",
+        ],
+        id: [
+          "MLL-01 berbasis pointer manual (parent insert-first, child insert-last, relasi insert-first) yang tersinkron dengan BST rekursif (key YYYYMMDD, duplikat ke subtree kanan, range search in-order dengan pruning).",
+          "Membangun logika operasional Topik 6: rekomendasi relawan berkeahlian bebas bentrok jadwal, rekap jam kontribusi terbanyak, cetak sertifikat apresiasi, notifikasi pembatalan ke relawan terdaftar, dan rekap kegiatan per lokasi.",
+          "Merancang alur menu interaktif `main.cpp` yang tangguh dengan validasi ulang input, pemuat data dummy awal, serta dealokasi memori dinamis tanpa kebocoran.",
+          "Dikompilasi bersih menggunakan `g++ -Wall -Wextra -std=c++17` lengkap dengan spesifikasi I.S./F.S. pada seluruh prosedur serta laporan akhir Tahap 2.",
+        ],
+      },
+      implementation: {
+        en: "Completed and submitted with full source code (`main.cpp`, `tubes.h`, `tubes.cpp`), compilation instructions, and Phase 2 documentation on GitHub. My focus covered Topic 6 domain functionality, advisory recommendation & certificate features, and the `main.cpp` interactive menu flow.",
+        id: "Selesai dikerjakan lengkap dengan kode sumber (`main.cpp`, `tubes.h`, `tubes.cpp`), panduan kompilasi, serta laporan final Tahap 2 di GitHub. Kontribusi saya berfokus pada fungsionalitas khusus Topik 6, fitur saran/rekomendasi & sertifikat, serta antarmuka menu utama `main.cpp`.",
+      },
+      results: {
+        en: [
+          "Delivered a complete zero-STL, zero-`break` C++17 system synchronizing MLL-01 and Recursive BST cleanly under strict `-Wall -Wextra` compiler flags.",
+          "Implemented all 6 core & advisory features including conflict-free volunteer matching, date-range pruning queries, certificates, cancellation notices, and location recaps.",
+          "Documented full I.S./F.S. contracts and published the final capstone repository and PDF report publicly on GitHub.",
+        ],
+        id: [
+          "Menghasilkan sistem C++17 murni tanpa STL dan tanpa `break` yang menyinkronkan MLL-01 dan BST Rekursif secara bersih di bawah flag `-Wall -Wextra`.",
+          "Mengimplementasikan seluruh 6 fitur utama & saran termasuk pencocokan relawan bebas bentrok, kueri rentang tanggal dengan pruning, sertifikat, notifikasi pembatalan, dan rekap lokasi.",
+          "Mendokumentasikan kontrak I.S./F.S. secara lengkap serta memublikasikan repositori kode dan laporan PDF secara terbuka di GitHub.",
+        ],
+      },
+      lessonsLearned: {
+        en: [
+          "Building MLL and BST from raw pointers deepens intuition for memory safety, ownership, and time complexity trade-offs.",
+          "Keeping two data structures synchronized on insert and delete requires disciplined helper contracts so state never drifts.",
+          "Clear division between ADT primitives and user-facing workflows makes team integration smooth.",
+        ],
+        id: [
+          "Membangun MLL dan BST dari pointer manual memperdalam intuisi mengenai keamanan memori, kepemilikan node, dan kompleksitas waktu.",
+          "Menjaga sinkronisasi dua struktur data saat tambah/hapus membutuhkan kontrak fungsi pembantu yang disiplin agar state tidak menyimpang.",
+          "Pemisahan yang tegas antara primitif ADT dan alur antarmuka pengguna membuat integrasi tim jauh lebih mulus.",
+        ],
+      },
+    },
+    links: {
+      github: "https://github.com/nrj123k/tubes-std-relawan-kegiatan-sosial",
+      liveDemo: null,
+    },
+  },
+  {
+    id: "project-04",
+    slug: "affan-personal-portfolio",
+    number: "04",
+    title: {
+      en: "AFFAN — Personal Brand & Interactive 3D Portfolio",
+      id: "AFFAN — Personal Brand & Portofolio 3D Interaktif",
+    },
+    category: "web-development",
+    status: "completed",
+    shortDescription: {
+      en: "A bilingual (EN/ID), Dark/Light personal brand website built with Next.js 16, TypeScript, Tailwind CSS v4, pure-GPU 3D card-to-navbar transitions, and automated GitHub Pages CI/CD.",
+      id: "Website personal brand dwibahasa (EN/ID) dengan Mode Gelap/Terang yang dibangun memakai Next.js 16, TypeScript, Tailwind CSS v4, transisi kartu 3D menyatu ke navbar murni GPU, dan CI/CD GitHub Pages otomatis.",
+    },
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "GitHub Actions"],
+    thumbnail: "/images/project-smart-wifi.svg",
+    thumbnailAlt: {
+      en: "Animated preview of the AFFAN Personal Brand Website with floating 3D collector card and dual theme",
+      id: "Pratinjau animasi Website Personal Brand AFFAN dengan kartu kolektor 3D melayang dan tema ganda",
+    },
+    details: {
+      overview: {
+        en: "My own production personal brand platform engineered from scratch to communicate identity, completed software builds, academic work, and organizational leadership through a custom interactive 3D card choreography—running smoothly across desktop and mobile without heavy WebGL overhead.",
+        id: "Platform personal brand produksi yang dirancang dari nol untuk menampilkan identitas, karya perangkat lunak nyata, proyek akademik, dan kepemimpinan organisasi lewat koreografi kartu 3D interaktif—berjalan super ringan di desktop maupun HP tanpa beban WebGL berat.",
+      },
+      problemStatement: {
+        en: "Generic portfolio templates either feel static and indistinguishable or sacrifice mobile smoothness and accessibility for heavy 3D canvases that stutter on everyday laptops and phones.",
+        id: "Templat portofolio generik sering kali terasa kaku dan seragam, atau justru mengorbankan kelancaran di HP serta aksesibilitas demi kanvas 3D berat yang patah-patah di perangkat sehari-hari.",
+      },
+      objectives: {
+        en: [
+          "Deliver a signature, unmistakable 3D collector card with 6 bespoke page layouts that merges smoothly into the top Navbar (desktop) and compact Bottom Dock (mobile) using pure GPU `transform` + `opacity`.",
+          "Support full English & Bahasa Indonesia routing (`/en`, `/id`), Dark & Light modes with high-contrast card inversion, and universal cross-platform Back navigation.",
+          "Provide pure-CSS animated mini-demos and direct GitHub links for every showcased project.",
+          "Maintain dual deployment compatibility: zero-config automated GitHub Pages static export while preserving Next.js `/api/contact` support for Vercel.",
+        ],
+        id: [
+          "Menghadirkan kartu kolektor 3D ikonik dengan 6 layout halaman unik yang menyatu mulus ke Navbar atas (desktop) dan Bottom Dock kompak (HP) memakai `transform` + `opacity` murni GPU.",
+          "Mendukung routing penuh Bahasa Inggris & Indonesia (`/en`, `/id`), Mode Gelap & Terang dengan kontras kartu otomatis, serta tombol Back lintas halaman di semua platform.",
+          "Menyediakan demo mini animasi CSS murni dan tautan GitHub langsung pada setiap proyek.",
+          "Menjaga kompatibilitas deploy ganda: ekspor statis otomatis ke GitHub Pages sambil tetap mempertahankan dukungan `/api/contact` Next.js untuk Vercel.",
+        ],
+      },
+      proposedSolution: {
+        en: "A modular Next.js 16 App Router architecture pairing structured bilingual content files (`src/content/*`) with a single Web Animations API GPU traveling card stage, responsive compact mobile dock, and automated GitHub Actions verification & Pages deployment.",
+        id: "Arsitektur Next.js 16 App Router modular yang memadukan file konten dwibahasa terstruktur (`src/content/*`) dengan panggung kartu 3D Web Animations API murni GPU, Bottom Dock mobile responsif, serta verifikasi & deployment GitHub Actions otomatis.",
+      },
+      technicalApproach: {
+        en: [
+          "Built zero-repaint 3D card animations (`TravelingCardStage` & `MobileCardTransitionOverlay`) using Web Animations API (`transform` + `opacity` only) and `ResizeObserver` sticky anchor lanes.",
+          "Engineered dual Dark/Light theme synchronization with anti-flash `<head>` initialization script, `useSyncExternalStore` hook, and high-contrast inverted collector card styling.",
+          "Configured dual-target Next.js `pageExtensions` + `withBasePath` helper so `npm run build:pages` exports 30 static pages cleanly to GitHub Pages while `npm run build` retains `/api/contact` for Vercel.",
+          "Automated continuous typecheck, ESLint, production build, and live Pages publishing via `.github/workflows/ci.yml` and `.github/workflows/pages.yml`.",
+        ],
+        id: [
+          "Membangun animasi kartu 3D tanpa repaint (`TravelingCardStage` & `MobileCardTransitionOverlay`) memakai Web Animations API (`transform` + `opacity` murni) dan kolom jangkar sticky.",
+          "Merancang sinkronisasi tema Gelap/Terang dengan skrip inisialisasi anti-kedip di `<head>`, hook `useSyncExternalStore`, serta kontras kartu otomatis.",
+          "Mengonfigurasi `pageExtensions` ganda + helper `withBasePath` agar `npm run build:pages` mengekspor 30 halaman statis mulus ke GitHub Pages sementara `npm run build` tetap mempertahankan `/api/contact` untuk Vercel.",
+          "Mengotomatiskan typecheck, ESLint, production build, dan publikasi Pages lewat `.github/workflows/ci.yml` dan `.github/workflows/pages.yml`.",
+        ],
+      },
+      implementation: {
+        en: "Live in production on GitHub Pages with full source code published publicly on GitHub. Every push to `main` passes automated TypeScript, ESLint, and Next.js builds before publishing.",
+        id: "Sudah live di produksi melalui GitHub Pages dengan seluruh kode sumber tersedia terbuka di GitHub. Setiap push ke `main` melewati verifikasi TypeScript, ESLint, dan build Next.js secara otomatis sebelum dipublikasikan.",
+      },
+      results: {
+        en: [
+          "Shipped a live bilingual (EN/ID), Dark/Light personal brand website hosted on GitHub Pages with 30+ statically generated routes.",
+          "Achieved smooth 60–120fps card-to-navbar and mobile bottom-dock transitions using pure GPU compositor layers.",
+          "Set up automated CI verification and continuous deployment pipelines directly from GitHub.",
+        ],
+        id: [
+          "Merilis situs personal brand dwibahasa (EN/ID) dengan Mode Gelap/Terang yang live di GitHub Pages dengan 30+ rute ter-generate statis.",
+          "Mencapai transisi kartu menyatu ke navbar desktop dan bottom dock HP yang mulus 60–120fps lewat lapisan GPU compositor murni.",
+          "Menjalankan pipeline CI verifikasi dan deployment berkelanjutan secara otomatis langsung dari GitHub.",
+        ],
+      },
+      lessonsLearned: {
+        en: [
+          "Restricting transitions to GPU `transform` and `opacity` (avoiding live `blur` and `border-radius` animations) eliminates frame drops dramatically.",
+          "Testing static export `basePath` and root redirects locally catches hosting edge cases before production deployment.",
+          "Designing Dark and Light themes with intentional foreground/card contrast inversion makes key visual anchors stand out in both modes.",
+        ],
+        id: [
+          "Membatasi transisi hanya pada `transform` dan `opacity` GPU (menghindari animasi `blur` dan `border-radius`) menghilangkan patah-patah secara drastis.",
+          "Menguji `basePath` static export dan redirect root secara lokal mencegah error aset saat tayang di GitHub Pages.",
+          "Merancang Mode Gelap dan Terang dengan kontras kartu terbalik membuat elemen utama selalu menonjol di kedua tema.",
+        ],
+      },
+    },
+    links: {
+      github: "https://github.com/avain22/affan-portfolio",
+      liveDemo: "https://avain22.github.io/affan-portfolio/",
+    },
+  },
+  {
+    id: "project-05",
+    slug: "sales-data-analysis",
+    number: "05",
     title: {
       en: "Sales Data Analysis",
       id: "Analisis Data Penjualan",
@@ -294,9 +484,9 @@ export const projects: ProjectEntry[] = [
     },
   },
   {
-    id: "project-04",
+    id: "project-06",
     slug: "smart-wifi-management-system",
-    number: "04",
+    number: "06",
     title: {
       en: "Smart WiFi Management System",
       id: "Sistem Manajemen WiFi Cerdas",
@@ -377,9 +567,9 @@ export const projects: ProjectEntry[] = [
     },
   },
   {
-    id: "project-05",
+    id: "project-07",
     slug: "algorithm-learning-platform",
-    number: "05",
+    number: "07",
     title: {
       en: "Algorithm Learning Platform",
       id: "Platform Pembelajaran Algoritma",

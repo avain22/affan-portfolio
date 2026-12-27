@@ -29,7 +29,7 @@ export const skillCategories: SkillCategory[] = [
           en: "Applied in shipping a Node.js Telegram automation bot (grammY + Google Drive API) and contributing to a VS Code extension.",
           id: "Diterapkan langsung dalam membangun bot otomatisasi Telegram Node.js (grammY + Google Drive API) dan berkontribusi pada ekstensi VS Code.",
         },
-        relatedProjectSlugs: ["telu-pseudocode-extension", "photo-sorter-telegram-bot"],
+        relatedProjectSlugs: ["telu-pseudocode-extension", "photo-sorter-telegram-bot", "affan-personal-portfolio"],
       },
       {
         id: "golang",
@@ -44,12 +44,12 @@ export const skillCategories: SkillCategory[] = [
       {
         id: "cpp",
         name: { en: "C++", id: "C++" },
-        stage: "foundational",
+        stage: "developing",
         note: {
-          en: "Used for algorithmic logic, fundamental data structures, and structured computational thinking.",
-          id: "Digunakan untuk logika algoritma, struktur data fundamental, dan pemikiran komputasional yang terstruktur.",
+          en: "Applied in pure C++17 pointer-based Multi Linked List (MLL-01), recursive BST, and algorithmic problem solving.",
+          id: "Diterapkan pada proyek C++17 murni berbasis pointer Multi Linked List (MLL-01), BST rekursif, dan pemecahan masalah algoritmik.",
         },
-        relatedProjectSlugs: ["algorithm-learning-platform"],
+        relatedProjectSlugs: ["volunteer-management-cpp", "algorithm-learning-platform"],
       },
       {
         id: "python",
@@ -161,7 +161,7 @@ export const skillCategories: SkillCategory[] = [
           en: "Implementing responsive layouts, interactive components, and modern Next.js / TypeScript web pages.",
           id: "Mengimplementasikan tata letak responsif, komponen interaktif, dan halaman web Next.js / TypeScript modern.",
         },
-        relatedProjectSlugs: ["smart-wifi-management-system"],
+        relatedProjectSlugs: ["affan-personal-portfolio", "smart-wifi-management-system"],
       },
       {
         id: "ui-ux",
@@ -171,7 +171,7 @@ export const skillCategories: SkillCategory[] = [
           en: "Structuring intuitive user flows, progressive disclosure in interactive menus, and clear information hierarchy.",
           id: "Menyusun alur pengguna yang intuitif, progressive disclosure pada menu interaktif, dan hierarki informasi yang jelas.",
         },
-        relatedProjectSlugs: ["photo-sorter-telegram-bot", "telu-pseudocode-extension"],
+        relatedProjectSlugs: ["affan-personal-portfolio", "photo-sorter-telegram-bot", "telu-pseudocode-extension"],
       },
       {
         id: "web-design",
@@ -181,7 +181,7 @@ export const skillCategories: SkillCategory[] = [
           en: "Typography, spacing, contrast, and minimalist layout systems for modern digital products.",
           id: "Tipografi, ritme ruang, kontras, dan sistem tata letak minimalis untuk produk digital modern.",
         },
-        relatedProjectSlugs: ["smart-wifi-management-system"],
+        relatedProjectSlugs: ["affan-personal-portfolio", "smart-wifi-management-system"],
       },
     ],
   },
@@ -205,7 +205,7 @@ export const skillCategories: SkillCategory[] = [
           en: "Decomposing open-ended technical and operational challenges into structured components before building.",
           id: "Mengurai tantangan teknis maupun operasional menjadi komponen terstruktur sebelum membangun solusi.",
         },
-        relatedProjectSlugs: ["photo-sorter-telegram-bot", "sales-data-analysis", "algorithm-learning-platform"],
+        relatedProjectSlugs: ["volunteer-management-cpp", "photo-sorter-telegram-bot", "sales-data-analysis", "algorithm-learning-platform"],
       },
       {
         id: "problem-solving",
@@ -215,7 +215,7 @@ export const skillCategories: SkillCategory[] = [
           en: "Solving real constraints—such as zero-disk cloud photo sorting and syntax-grammar edge cases—methodically.",
           id: "Menyelesaikan kendala nyata—seperti sortir foto cloud tanpa disk lokal dan kasus tepi syntax grammar—secara metodis.",
         },
-        relatedProjectSlugs: ["photo-sorter-telegram-bot", "telu-pseudocode-extension", "smart-wifi-management-system"],
+        relatedProjectSlugs: ["volunteer-management-cpp", "photo-sorter-telegram-bot", "telu-pseudocode-extension", "smart-wifi-management-system"],
       },
       {
         id: "communication",
@@ -225,7 +225,7 @@ export const skillCategories: SkillCategory[] = [
           en: "Practiced directly as HIMAMIRA Public Relations member, Head of Sponsorship Division, and HIPMI member.",
           id: "Diasah langsung sebagai Anggota Humas HIMAMIRA, Ketua Divisi Sponsorship, dan anggota HIPMI.",
         },
-        relatedProjectSlugs: ["telu-pseudocode-extension"],
+        relatedProjectSlugs: ["telu-pseudocode-extension", "volunteer-management-cpp"],
       },
       {
         id: "collaboration",
@@ -235,7 +235,7 @@ export const skillCategories: SkillCategory[] = [
           en: "Shipping software in a 3-person Git/PR workflow alongside coordinating campus organizational teams.",
           id: "Membangun perangkat lunak dalam alur kerja Git/PR tim 3 orang sekaligus berkoordinasi dalam organisasi kampus.",
         },
-        relatedProjectSlugs: ["telu-pseudocode-extension"],
+        relatedProjectSlugs: ["telu-pseudocode-extension", "volunteer-management-cpp"],
       },
     ],
   },
