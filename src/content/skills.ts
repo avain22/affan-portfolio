@@ -54,10 +54,10 @@ export const skillCategories: SkillCategory[] = [
       {
         id: "python",
         name: { en: "Python", id: "Python" },
-        stage: "developing",
+        stage: "practical",
         note: {
-          en: "Applied to scripting, data wrangling, and exploratory analytical workflows.",
-          id: "Digunakan untuk skrip otomatisasi, pengolahan data, dan alur analisis eksploratif.",
+          en: "Applied in an end-to-end Olist e-commerce Root Cause Analysis pipeline (Pandas, NumPy, SciPy, Matplotlib, PyArrow) across 99.4K orders.",
+          id: "Diterapkan dalam pipeline Root Cause Analysis e-commerce Olist end-to-end (Pandas, NumPy, SciPy, Matplotlib, PyArrow) pada 99,4 ribu pesanan.",
         },
         relatedProjectSlugs: ["sales-data-analysis"],
       },
@@ -132,10 +132,10 @@ export const skillCategories: SkillCategory[] = [
       {
         id: "statistics",
         name: { en: "Statistics", id: "Statistika" },
-        stage: "foundational",
+        stage: "developing",
         note: {
-          en: "Descriptive metrics, distributions, and quantitative reasoning for interpreting trends.",
-          id: "Metrik deskriptif, distribusi, dan penalaran kuantitatif untuk menafsirkan tren.",
+          en: "Applied Welch's t-test, Mann-Whitney U, Pearson/Spearman correlations, Chi-Square tests, RFM, and volume-vs-price decomposition on real e-commerce data.",
+          id: "Menerapkan Welch's t-test, Mann-Whitney U, korelasi Pearson/Spearman, uji Chi-Square, RFM, dan dekomposisi volume vs harga pada data e-commerce nyata.",
         },
         relatedProjectSlugs: ["sales-data-analysis"],
       },

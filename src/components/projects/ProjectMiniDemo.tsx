@@ -208,11 +208,11 @@ function PhotoSorterBotDemo({ isHero }: { isHero: boolean }) {
 
 function SalesAnalyticsDemo({ isHero }: { isHero: boolean }) {
   const bars = [
-    { label: "Q1", h: "42%", delay: "0s" },
-    { label: "Q2", h: "64%", delay: "0.25s" },
-    { label: "Q3", h: "54%", delay: "0.5s" },
-    { label: "Q4", h: "82%", delay: "0.75s" },
-    { label: "Q5", h: "96%", delay: "1.0s" },
+    { label: "NOV 17", h: "96%", delay: "0s", tone: "normal" },
+    { label: "MAR 18", h: "92%", delay: "0.2s", tone: "normal" },
+    { label: "MAY 18", h: "91%", delay: "0.4s", tone: "normal" },
+    { label: "AUG 18", h: "81%", delay: "0.6s", tone: "warn" },
+    { label: "SEP 18", h: "10%", delay: "0.8s", tone: "drop" },
   ];
 
   return (
@@ -223,10 +223,10 @@ function SalesAnalyticsDemo({ isHero }: { isHero: boolean }) {
       )}
     >
       <div className="flex w-full max-w-[600px] flex-col gap-2.5 rounded-xl border border-[#3B82F6]/38 bg-[#0C1426]/95 p-3 shadow-lg sm:p-4">
-        <div className="flex items-center justify-between font-mono-tech text-[9px]">
-          <span className="truncate text-[#93C5FD]">SELECT sku, SUM(rev) GROUP BY period</span>
+        <div className="flex items-center justify-between gap-2 font-mono-tech text-[9px]">
+          <span className="truncate text-[#93C5FD]">OLIST RCA // 99.4K ORDERS · R$ 16.01M</span>
           <span className="shrink-0 rounded-full border border-[#38BDF8]/35 bg-[#3B82F6]/16 px-2 py-0.5 text-[8px] text-[#38BDF8]">
-            SQL · PY · R
+            PY · SCIPY · RFM
           </span>
         </div>
 
@@ -235,9 +235,16 @@ function SalesAnalyticsDemo({ isHero }: { isHero: boolean }) {
             <div key={bar.label} className="flex h-full flex-col items-center justify-end gap-1">
               <div
                 style={{ height: bar.h, animationDelay: bar.delay }}
-                className="demo-bar-wave w-full rounded-t-md border border-[#38BDF8]/40 bg-gradient-to-t from-[#3B82F6]/35 via-[#3B82F6]/70 to-[#38BDF8]"
+                className={cn(
+                  "demo-bar-wave w-full rounded-t-md border",
+                  bar.tone === "drop"
+                    ? "border-rose-400/60 bg-gradient-to-t from-rose-600/45 to-rose-400"
+                    : bar.tone === "warn"
+                      ? "border-amber-300/55 bg-gradient-to-t from-amber-500/40 to-amber-300"
+                      : "border-[#38BDF8]/40 bg-gradient-to-t from-[#3B82F6]/35 via-[#3B82F6]/70 to-[#38BDF8]",
+                )}
               />
-              <span className="font-mono-tech text-[8.5px] text-[#94A3B8]">{bar.label}</span>
+              <span className="font-mono-tech text-[8px] text-[#94A3B8]">{bar.label}</span>
             </div>
           ))}
         </div>

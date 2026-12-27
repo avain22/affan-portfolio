@@ -11,7 +11,8 @@ Bilingual (`EN` / `ID`) personal portfolio website for **Affan Mangi L** — Inf
 - **Verified Projects & Case Studies**:
   - **Tel-U Pseudocode (Go Edition)** — 3-person team VS Code extension for Telkom University `.alg` algorithmic notation & Go conversion.
   - **All-in-One Photo Sorter Bot** — Zero-disk, zero-quota Telegram + Google Drive event photo organizer (Node.js, grammY, Sharp, EXIF).
-  - Transparently labeled upcoming concepts (**Sales Data Analysis**, **Smart WiFi Management System**, **Algorithm Learning Platform**).
+  - **Olist E-Commerce Sales Decline — Root Cause Analysis** — End-to-end Python/SciPy statistical RCA on 99,441 Kaggle Olist orders with RFM segmentation, volume-vs-price decomposition, revenue leakage funnel, and live interactive dashboard.
+  - Transparently labeled upcoming concepts (**Smart WiFi Management System**, **Algorithm Learning Platform**).
 - **Experience, Skills & Journey**: Organizational leadership at **HIMAMIRA** (Public Relations & Head of Sponsorship Division), 3-developer software teamwork, and leadership development at **HIPMI**.
 - **Contact Form API + Fallback**: Server-side Zod validation, honeypot spam protection, Resend integration, and direct `mailto:` fallback.
 
