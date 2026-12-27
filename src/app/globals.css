@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg-primary: #090d16;
+  --color-bg-secondary: #0f1624;
+  --color-surface: #131b2e;
+  --color-surface-elevated: #1a243b;
+  --color-accent: #3b82f6;
+  --color-accent-soft: #38bdf8;
+  --color-accent-ice: #93c5fd;
+  --color-text-main: #f3f6fc;
+  --color-text-muted: #94a3b8;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #090d16;
+  --bg-secondary: #0f1624;
+  --surface: #131b2e;
+  --accent: #3b82f6;
+  --accent-soft: #38bdf8;
+  --accent-ice: #93c5fd;
+  --text-main: #f3f6fc;
+  --text-muted: #94a3b8;
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background-color: rgba(59, 130, 246, 0.34);
+  color: #f3f6fc;
+}
+
+/* Solid obsidian panel so the z-[5] 3D card passes cleanly behind with zero bleed-through */
+.glass-panel {
+  background: #0e1524;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+/* Solid card surface — executive dark slate with crisp hover illumination */
+.surface-card {
+  background-color: #101727;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.surface-card:hover {
+  border-color: rgba(59, 130, 246, 0.48);
+  box-shadow: 0 18px 42px -24px rgba(56, 189, 248, 0.28);
+}
+
+/* Solid opaque executive cobalt-cyan tech strip (card glides cleanly behind it) */
+.accent-ribbon {
+  background: linear-gradient(
+    90deg,
+    #0c1220 0%,
+    #112240 34%,
+    #16325b 52%,
+    #112240 76%,
+    #0c1220 100%
+  );
+  border-top: 1px solid rgba(56, 189, 248, 0.26);
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+/* Subtle studio film grain overlay (pure SVG data URI, zero GPU blur cost) */
+.studio-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.032;
+}
+
+/* Accessible focus outlines */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 3px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090d16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6;
+}
+
+@keyframes subtle-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* Alive, silky 3D idle sway for Section3DCard (pure GPU compositor, 0% JS) */
+@keyframes card-sway-3d {
+  0%,
+  100% {
+    transform: translate3d(0px, -7px, 0px) rotateY(-7.5deg) rotateX(3.2deg) rotateZ(-1.6deg);
+  }
+  25% {
+    transform: translate3d(3px, 2px, 0px) rotateY(5.5deg) rotateX(-2.4deg) rotateZ(1.1deg);
+  }
+  50% {
+    transform: translate3d(0px, 8px, 0px) rotateY(7.5deg) rotateX(-3.2deg) rotateZ(1.6deg);
+  }
+  75% {
+    transform: translate3d(-3px, -2px, 0px) rotateY(-5.5deg) rotateX(2.4deg) rotateZ(-1.1deg);
+  }
+}
+
+.animate-subtle-float {
+  animation: subtle-float 7s ease-in-out infinite;
+}
+
+.animate-card-sway {
+  animation: card-sway-3d 6.2s ease-in-out infinite;
+}
+
+/* Tactile hover motion: zoom-out dip -> spring zoom-in -> subtle breathing pulse */
+@keyframes card-hover-pop {
+  0% {
+    transform: scale(1) translate3d(0px, 0px, 0px);
+  }
+  26% {
+    transform: scale(0.925) translate3d(0px, 4px, 0px);
+  }
+  64% {
+    transform: scale(1.125) translate3d(0px, -6px, 0px);
+  }
+  84% {
+    transform: scale(1.065) translate3d(0px, -2px, 0px);
+  }
+  100% {
+    transform: scale(1.09) translate3d(0px, -4px, 0px);
+  }
+}
+
+@keyframes card-hover-breathe {
+  0%,
+  100% {
+    transform: scale(1.09) translate3d(0px, -4px, 0px);
+  }
+  50% {
+    transform: scale(1.045) translate3d(0px, 2px, 0px);
+  }
+}
+
+.card-hover-stage {
+  transform: scale(1) translate3d(0px, 0px, 0px);
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.card-hover-stage[data-hovered="true"] {
+  animation:
+    card-hover-pop 640ms cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    card-hover-breathe 2.6s ease-in-out 640ms infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-subtle-float,
+  .animate-card-sway,
+  .card-hover-stage[data-hovered="true"] {
+    animation: none;
+  }
+
+  .card-hover-stage[data-hovered="true"] {
+    transform: scale(1.04);
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

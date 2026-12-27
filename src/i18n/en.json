@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "siteTitle": "Affan Mangi L — Personal Portfolio",
+    "tagline": "Beyond Code, Building Impact.",
+    "defaultDescription": "Personal brand and portfolio of Affan Mangi L — Informatics student at Telkom University ('25) in Bandung combining software development, analytical thinking, and continuous learning to build practical digital solutions.",
+    "pages": {
+      "home": {
+        "title": "Affan Mangi L — Personal Portfolio",
+        "description": "Building ideas into digital solutions. Explore Affan Mangi L's software projects, technical capabilities, organizational leadership, and development journey."
+      },
+      "about": {
+        "title": "About | Affan Mangi L",
+        "description": "Learn about Affan Mangi L's background in Informatics at Telkom University, analytical mindset, personal philosophy, and current focus."
+      },
+      "projects": {
+        "title": "Projects | Affan Mangi L",
+        "description": "Explore Affan Mangi L's completed software builds, collaborative developer tools, automation bots, and planned technical initiatives."
+      },
+      "skills": {
+        "title": "Skills | Affan Mangi L",
+        "description": "Technical stack, analytical capabilities, professional strengths, and ongoing learning areas."
+      },
+      "experience": {
+        "title": "Experience | Affan Mangi L",
+        "description": "Organizational leadership at HIMAMIRA, collaborative software development, and leadership learning at HIPMI."
+      },
+      "journey": {
+        "title": "Journey | Affan Mangi L",
+        "description": "Affan Mangi L's continuous learning milestones and growth in Informatics at Telkom University from 2025 onward."
+      },
+      "contact": {
+        "title": "Contact | Affan Mangi L",
+        "description": "Start a conversation about internships, collaborations, or technology projects."
+      }
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "skills": "Skills",
+    "experience": "Experience",
+    "journey": "Journey",
+    "contact": "Contact",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "switchLanguage": "Switch language",
+    "skipToContent": "Skip to main content"
+  },
+  "hero": {
+    "availabilityFallback": "Open for internships & collaborations",
+    "headline": "Building Ideas Into Digital Solutions.",
+    "subheadline": "Informatics Student · Telkom University '25 · Problem Solver.",
+    "description": "I explore technology, software development, and analytical thinking to create practical solutions and meaningful digital experiences.",
+    "exploreProjects": "Explore Projects",
+    "downloadCv": "Download CV",
+    "requestCv": "Request CV",
+    "scrollIndicator": "Scroll to explore",
+    "interactiveHint": "Scroll-Following 3D • Scroll down & move cursor"
+  },
+  "home": {
+    "positioningLabel": "Personal Positioning",
+    "featuredProjectsEyebrow": "Selected Initiatives",
+    "featuredProjectsTitle": "Working Builds & Concepts",
+    "featuredProjectsSubtitle": "Real shipped tools—from a 3-person VS Code extension to a zero-disk Google Drive Telegram bot—paired transparently with upcoming concepts.",
+    "viewAllProjects": "View All Projects",
+    "pillarsEyebrow": "Core Focus",
+    "pillarsTitle": "How I Approach Technology",
+    "pillars": [
+      {
+        "code": "01",
+        "title": "Software Engineering",
+        "description": "Designing structured, maintainable applications with clean logic across backend services and modern web interfaces."
+      },
+      {
+        "code": "02",
+        "title": "Analytical Thinking",
+        "description": "Breaking complex challenges into clear questions, examining data objectively, and translating findings into practical action."
+      },
+      {
+        "code": "03",
+        "title": "Continuous Growth",
+        "description": "Expanding core foundations in Informatics through disciplined study, real collaboration, and hands-on experimentation."
+      }
+    ],
+    "quickLinksEyebrow": "Explore Further",
+    "quickLinksTitle": "Discover the Full Picture",
+    "quickLinks": {
+      "about": "Background, philosophy, and personal focus",
+      "skills": "Technical foundations & current learning",
+      "experience": "Organizations, leadership & collaboration",
+      "journey": "Milestones from 2025 onward"
+    },
+    "ctaEyebrow": "Let's Connect",
+    "ctaTitle": "Interested in collaborating or discussing opportunities?",
+    "ctaButton": "Get in Touch"
+  },
+  "about": {
+    "eyebrow": "About Me",
+    "title": "Curiosity-Driven, Solution-Oriented.",
+    "paragraphs": [
+      "I'm Affan Mangi L, an Informatics student at Telkom University (Class of 2025) in Bandung with a strong interest in technology, analytical thinking, and software development.",
+      "I enjoy exploring how technology can solve real-world problems, improve efficiency, and create meaningful opportunities—from building collaborative developer tools to automating workflows.",
+      "My journey is driven by curiosity, continuous learning, and the desire to turn ideas into practical solutions."
+    ],
+    "philosophyLabel": "Personal Philosophy",
+    "philosophyQuote": "Learn continuously. Think critically. Build something meaningful.",
+    "backgroundTitle": "Academic Background",
+    "backgroundBody": "Currently pursuing Informatics at Telkom University (Class of 2025) in Bandung, focusing on programming fundamentals, structured problem-solving, databases, and software systems. Beyond coursework, I contribute to student leadership at HIMAMIRA (Public Relations & Head of Sponsorship Division), learn leadership and entrepreneurial thinking in HIPMI, and collaborate on practical software projects.",
+    "interestsTitle": "Professional Interests",
+    "interests": [
+      "Software Development, Developer Tooling & Automation",
+      "Backend Systems, APIs & Cloud Workflows",
+      "Data Analytics & Structured Decision-Making",
+      "Algorithms, Logic & Problem Solving"
+    ],
+    "focusTitle": "Current Focus",
+    "focusItems": [
+      "Strengthening engineering foundations in Golang, TypeScript/JavaScript, Python, C++, and SQL.",
+      "Shipping well-structured software projects and turning planned concepts into working systems.",
+      "Practicing disciplined teamwork: clean Git workflows, pull-request reviews, and clear documentation.",
+      "Seeking internship, mentorship, and collaborative technology opportunities."
+    ],
+    "journeyCtaTitle": "Development Journey",
+    "journeyCtaDesc": "Explore the milestones shaping my growth in Informatics at Telkom University from 2025 onward.",
+    "journeyCtaButton": "View Journey Timeline",
+    "profileCard": {
+      "locationLabel": "Location",
+      "statusLabel": "Status",
+      "focusLabel": "Education",
+      "disciplineValue": "Informatics · Telkom University '25"
+    }
+  },
+  "projects": {
+    "eyebrow": "Projects & Case Studies",
+    "title": "From Concepts to Working Systems.",
+    "subtitle": "Every entry below transparently states its actual development stage—no inflated metrics or misrepresented prototypes.",
+    "filters": {
+      "all": "All",
+      "software-development": "Software Development",
+      "data-analytics": "Data Analytics",
+      "web-development": "Web Development",
+      "academic-projects": "Academic Projects"
+    },
+    "status": {
+      "planned": "Planned",
+      "concept": "Concept",
+      "in-progress": "In Progress",
+      "previous-experience": "Previous Experience",
+      "completed": "Completed"
+    },
+    "viewDetails": "View Details",
+    "emptyState": "No projects match this category yet.",
+    "transparencyNote": "Transparency note: Planned and concept initiatives are clearly labeled as such and are not presented as completed deliverables.",
+    "detail": {
+      "backToProjects": "Back to Projects",
+      "statusLabel": "Current Stage",
+      "categoryLabel": "Category",
+      "stackLabel": "Technology Stack",
+      "githubRepo": "GitHub Repository",
+      "liveDemo": "Live Demo",
+      "verificationNoticeTitle": "Verification Reminder",
+      "sections": {
+        "overview": "01 / Project Overview",
+        "problem": "02 / Problem Statement",
+        "objectives": "03 / Objectives",
+        "solution": "04 / Proposed Solution",
+        "approach": "05 / Technical Approach",
+        "stack": "06 / Technology Stack",
+        "implementation": "07 / Implementation",
+        "results": "08 / Results",
+        "lessons": "09 / Lessons Learned"
+      },
+      "resultsUnavailable": "Measured results will be published once implementation and evaluation are completed.",
+      "nextProject": "Next Project",
+      "discussProject": "Discuss This Project"
+    }
+  },
+  "skills": {
+    "eyebrow": "Technical & Professional Capabilities",
+    "title": "Tools, Foundations & Mindset.",
+    "subtitle": "Organized honestly by domain and current proficiency stage—without arbitrary percentage bars.",
+    "stages": {
+      "foundational": "Foundational",
+      "developing": "Developing",
+      "practical": "Practical",
+      "exploring": "Exploring"
+    },
+    "relatedProjects": "Related Projects",
+    "currentlyLearningEyebrow": "Active Growth",
+    "currentlyLearningTitle": "Currently Learning",
+    "currentlyLearningSubtitle": "Areas I am actively studying to deepen my engineering and analytical capabilities."
+  },
+  "experience": {
+    "eyebrow": "Experience & Involvement",
+    "title": "Leadership, Collaboration & Practice.",
+    "subtitle": "Organizational roles and collaborative work that shaped communication, teamwork, and execution.",
+    "responsibilities": "Responsibilities",
+    "contributions": "Contributions",
+    "achievements": "Highlights & Outcomes",
+    "placeholderNotice": "Editable entry — exact dates, scope, and verified outcomes can be updated in src/content/experience.ts.",
+    "pendingVerification": "Details pending verification"
+  },
+  "journey": {
+    "eyebrow": "Personal Development",
+    "title": "The Journey So Far.",
+    "subtitle": "A timeline of intentional steps—moving from foundational curiosity toward building meaningful technology.",
+    "backToAbout": "Back to About",
+    "nextStepTitle": "What's Next?",
+    "nextStepBody": "Turning concepts into production-grade software, deepening analytical skills, and collaborating with teams that care about impact.",
+    "nextStepCta": "Start a Conversation"
+  },
+  "contact": {
+    "eyebrow": "Contact & Collaboration",
+    "title": "Have an Idea, Opportunity, or Project in Mind?",
+    "description": "I'm always open to exploring new opportunities, collaborating on interesting projects, and connecting with people who share similar interests.",
+    "form": {
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "Your full name",
+      "email": "Email Address",
+      "emailPlaceholder": "you@example.com",
+      "subject": "Subject",
+      "subjectPlaceholder": "Internship, collaboration, or project inquiry",
+      "message": "Message",
+      "messagePlaceholder": "Share a brief overview of your idea, role, or how we can work together...",
+      "submit": "Send Message",
+      "sending": "Sending message...",
+      "successTitle": "Message received",
+      "successBody": "Thank you for reaching out. Your message has been sent and I will get back to you as soon as possible.",
+      "sendAnother": "Send Another Message",
+      "errorFallbackTitle": "Email delivery is not configured yet",
+      "errorFallbackBody": "The contact API works, but email credentials (RESEND_API_KEY & CONTACT_TO_EMAIL) have not been configured on this deployment yet.",
+      "mailtoButton": "Open in Email App",
+      "mailtoUnavailable": "Direct email address is not configured yet in src/content/profile.ts.",
+      "genericError": "Something went wrong while sending your message. Please try again shortly."
+    },
+    "channels": {
+      "title": "Direct Channels",
+      "subtitle": "Connect on professional platforms or send a message directly.",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "email": "Email",
+      "notConfigured": "Link not yet configured"
+    },
+    "validation": {
+      "nameMin": "Please enter at least 2 characters for your name.",
+      "emailInvalid": "Please enter a valid email address.",
+      "subjectMin": "Please enter a subject of at least 3 characters.",
+      "messageMin": "Please write a message of at least 15 characters."
+    }
+  },
+  "footer": {
+    "navigation": "Navigation",
+    "connect": "Connect",
+    "rights": "All rights reserved.",
+    "builtWith": "Designed & engineered for clarity, speed, and impact."
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page Not Found",
+    "description": "The page you are looking for does not exist or may have been moved.",
+    "backHome": "Return Home",
+    "viewProjects": "Explore Projects"
+  },
+  "cvModal": {
+    "title": "Curriculum Vitae",
+    "pendingMessage": "The downloadable CV PDF has not been uploaded to this site yet. You can request the latest copy directly via the Contact page.",
+    "goToContact": "Request via Contact",
+    "close": "Close"
+  }
+}

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <radialGradient id="glowBot" cx="50%" cy="48%" r="56%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pipeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="#090D16"/>
+  <rect width="1200" height="720" fill="url(#glowBot)"/>
+
+  <!-- Background rings -->
+  <circle cx="600" cy="360" r="260" stroke="#3B82F6" stroke-opacity="0.14" stroke-dasharray="6 10" stroke-width="1.5"/>
+  <circle cx="600" cy="360" r="175" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/>
+
+  <!-- Node 1: Telegram Bot Trigger -->
+  <rect x="88" y="246" width="264" height="228" rx="22" fill="#0F1624" stroke="#3B82F6" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="116" y="286" fill="#38BDF8" font-family="monospace" font-size="12" letter-spacing="1.6">TELEGRAM // GRAMMY</text>
+  <text x="116" y="324" fill="#F3F6FC" font-family="sans-serif" font-size="22" font-weight="700">Photo Sorter Bot</text>
+  <rect x="116" y="346" width="208" height="32" rx="10" fill="#131D31" stroke="#3B82F6" stroke-opacity="0.3"/>
+  <text x="132" y="367" fill="#93C5FD" font-family="monospace" font-size="12">/drive &lt;gdrive-link&gt;</text>
+  <rect x="116" y="390" width="208" height="32" rx="10" fill="#131D31" stroke="#94A3B8" stroke-opacity="0.24"/>
+  <text x="132" y="411" fill="#CBD5E1" font-family="monospace" font-size="12">6-Menu Wizard + Undo</text>
+  <text x="116" y="452" fill="#94A3B8" font-family="monospace" font-size="11">CONCURRENCY: 5 USERS</text>
+
+  <!-- Connector 1 -->
+  <path d="M352 360 L442 360" stroke="url(#pipeGrad)" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <circle cx="397" cy="360" r="5" fill="#38BDF8"/>
+
+  <!-- Node 2: In-RAM Analyzer Core -->
+  <rect x="444" y="180" width="312" height="360" rx="26" fill="#10192B" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="2"/>
+  <rect x="472" y="212" width="164" height="28" rx="14" fill="#3B82F6" fill-opacity="0.2" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="488" y="230" fill="#93C5FD" font-family="monospace" font-size="11" font-weight="600" letter-spacing="1.2">0 MB LOCAL DISK</text>
+  <text x="472" y="276" fill="#F3F6FC" font-family="sans-serif" font-size="23" font-weight="700">In-RAM Pipeline</text>
+  <text x="472" y="302" fill="#94A3B8" font-family="monospace" font-size="12">NODE.JS · SHARP · EXIFR</text>
+
+  <rect x="472" y="328" width="256" height="44" rx="12" fill="#090D16" stroke="#3B82F6" stroke-opacity="0.35"/>
+  <text x="490" y="355" fill="#E2E8F0" font-family="monospace" font-size="13">01 · Grid 4x4 Blur + dHash</text>
+
+  <rect x="472" y="384" width="256" height="44" rx="12" fill="#090D16" stroke="#38BDF8" stroke-opacity="0.35"/>
+  <text x="490" y="411" fill="#E2E8F0" font-family="monospace" font-size="13">02 · EXIF Session / Rundown</text>
+
+  <rect x="472" y="440" width="256" height="44" rx="12" fill="#090D16" stroke="#3B82F6" stroke-opacity="0.35"/>
+  <text x="490" y="467" fill="#E2E8F0" font-family="monospace" font-size="13">03 · Wide / Medium / CloseUp</text>
+
+  <text x="472" y="514" fill="#38BDF8" font-family="monospace" font-size="11" letter-spacing="1.2">ZERO BOT DRIVE QUOTA</text>
+
+  <!-- Connector 2 -->
+  <path d="M756 360 L846 360" stroke="url(#pipeGrad)" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <circle cx="801" cy="360" r="5" fill="#38BDF8"/>
+
+  <!-- Node 3: Google Drive Output Tree -->
+  <rect x="848" y="216" width="264" height="288" rx="22" fill="#0F1624" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1.5"/>
+  <text x="876" y="256" fill="#38BDF8" font-family="monospace" font-size="12" letter-spacing="1.6">GOOGLE DRIVE API</text>
+  <text x="876" y="292" fill="#F3F6FC" font-family="sans-serif" font-size="20" font-weight="700">Hasil_Sortir/</text>
+
+  <text x="876" y="330" fill="#93C5FD" font-family="monospace" font-size="13">├─ Sesi_01_Artist/</text>
+  <text x="896" y="358" fill="#E2E8F0" font-family="monospace" font-size="13">├─ Tajam/</text>
+  <text x="918" y="384" fill="#38BDF8" font-family="monospace" font-size="12">├─ Wide/</text>
+  <text x="918" y="408" fill="#38BDF8" font-family="monospace" font-size="12">├─ Medium/</text>
+  <text x="918" y="432" fill="#38BDF8" font-family="monospace" font-size="12">└─ Close_Up/</text>
+  <text x="896" y="460" fill="#94A3B8" font-family="monospace" font-size="13">└─ Blur/</text>
+  <text x="876" y="486" fill="#94A3B8" font-family="monospace" font-size="11">MOVE OR 0-BYTE SHORTCUT</text>
+</svg>

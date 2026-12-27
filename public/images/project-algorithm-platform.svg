@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <radialGradient id="g4" cx="62%" cy="52%" r="55%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="720" fill="#090D16"/>
+  <rect width="1200" height="720" fill="url(#g4)"/>
+  <line x1="600" y1="168" x2="412" y2="312" stroke="#3B82F6" stroke-opacity="0.6" stroke-width="2.5"/>
+  <line x1="600" y1="168" x2="788" y2="312" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="2.5"/>
+  <line x1="412" y1="312" x2="292" y2="472" stroke="#94A3B8" stroke-opacity="0.32" stroke-width="2"/>
+  <line x1="412" y1="312" x2="508" y2="472" stroke="#3B82F6" stroke-opacity="0.65" stroke-width="2.5"/>
+  <line x1="788" y1="312" x2="692" y2="472" stroke="#94A3B8" stroke-opacity="0.32" stroke-width="2"/>
+  <line x1="788" y1="312" x2="908" y2="472" stroke="#38BDF8" stroke-opacity="0.52" stroke-width="2"/>
+  <circle cx="600" cy="168" r="36" fill="#0F1624" stroke="#38BDF8" stroke-width="3"/>
+  <text x="582" y="174" fill="#F3F6FC" font-family="monospace" font-size="16" font-weight="600">O(n)</text>
+  <circle cx="412" cy="312" r="32" fill="#131B2E" stroke="#3B82F6" stroke-width="2.5"/>
+  <text x="399" y="318" fill="#93C5FD" font-family="monospace" font-size="15">01</text>
+  <circle cx="788" cy="312" r="32" fill="#131B2E" stroke="#94A3B8" stroke-opacity="0.5" stroke-width="2"/>
+  <text x="775" y="318" fill="#F3F6FC" font-family="monospace" font-size="15">02</text>
+  <circle cx="292" cy="472" r="28" fill="#0F1624" stroke="#94A3B8" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="281" y="478" fill="#94A3B8" font-family="monospace" font-size="14">A</text>
+  <circle cx="508" cy="472" r="28" fill="#3B82F6" fill-opacity="0.25" stroke="#38BDF8" stroke-width="2.5"/>
+  <text x="498" y="478" fill="#F3F6FC" font-family="monospace" font-size="14">B</text>
+  <circle cx="692" cy="472" r="28" fill="#0F1624" stroke="#94A3B8" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="681" y="478" fill="#94A3B8" font-family="monospace" font-size="14">C</text>
+  <circle cx="908" cy="472" r="28" fill="#0F1624" stroke="#3B82F6" stroke-opacity="0.65" stroke-width="2"/>
+  <text x="897" y="478" fill="#38BDF8" font-family="monospace" font-size="14">D</text>
+  <rect x="292" y="556" width="616" height="68" rx="14" fill="#0F1624" stroke="#94A3B8" stroke-opacity="0.2"/>
+  <text x="332" y="596" fill="#38BDF8" font-family="monospace" font-size="14" letter-spacing="2">C++ // ALGORITHMS // DATA STRUCTURES</text>
+</svg>

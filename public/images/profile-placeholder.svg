@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 660" fill="none">
+  <defs>
+    <radialGradient id="portraitGlow" cx="50%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#090D16" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ringGrad" x1="120" y1="120" x2="480" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="660" fill="#0D1424"/>
+  <rect width="600" height="660" fill="url(#portraitGlow)"/>
+  <circle cx="300" cy="276" r="154" stroke="url(#ringGrad)" stroke-width="1.5"/>
+  <circle cx="300" cy="276" r="112" stroke="#3B82F6" stroke-opacity="0.38" stroke-dasharray="5 9" stroke-width="1.5"/>
+  <circle cx="300" cy="276" r="76" fill="#090D16" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="2"/>
+  <text x="300" y="294" text-anchor="middle" fill="#F3F6FC" font-family="sans-serif" font-size="60" font-weight="700" letter-spacing="3">A.</text>
+  <rect x="86" y="492" width="428" height="92" rx="16" fill="#090D16" fill-opacity="0.88" stroke="#38BDF8" stroke-opacity="0.24"/>
+  <text x="300" y="530" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="13" letter-spacing="2.2">PORTRAIT PHOTO SLOT</text>
+  <text x="300" y="560" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="12">Update profileImage in src/content/profile.ts</text>
+</svg>

@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getDictionary, isValidLocale } from "@/i18n/config";
+import { buildPageMetadata } from "@/lib/metadata";
+import { AboutContent } from "@/components/sections/AboutContent";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isValidLocale(locale)) return {};
+  return buildPageMetadata(locale, "about", "about");
+}
+
+export default async function AboutPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!isValidLocale(locale)) notFound();
+
+  const dict = getDictionary(locale);
+
+  return <AboutContent locale={locale} dict={dict} />;
+}

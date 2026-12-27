@@ -1,0 +1,285 @@
+import type { LearningFocusItem, SkillCategory } from "./types";
+
+/**
+ * ============================================================================
+ * SKILLS & LEARNING CONFIGURATION — AFFAN MANGI L
+ * ============================================================================
+ * Stages are configurable ("foundational" | "developing" | "practical" | "exploring")
+ * to communicate honest capability levels without invented percentage bars.
+ * ============================================================================
+ */
+export const skillCategories: SkillCategory[] = [
+  {
+    id: "programming",
+    code: "01",
+    title: {
+      en: "Programming",
+      id: "Pemrograman",
+    },
+    description: {
+      en: "Core languages used for developer tools, automation bots, backend concepts, and algorithmic problem solving.",
+      id: "Bahasa pemrograman inti yang digunakan untuk developer tooling, bot otomatisasi, konsep backend, dan pemecahan masalah algoritmik.",
+    },
+    items: [
+      {
+        id: "typescript-javascript",
+        name: { en: "TypeScript & JavaScript (Node.js)", id: "TypeScript & JavaScript (Node.js)" },
+        stage: "practical",
+        note: {
+          en: "Applied in shipping a Node.js Telegram automation bot (grammY + Google Drive API) and contributing to a VS Code extension.",
+          id: "Diterapkan langsung dalam membangun bot otomatisasi Telegram Node.js (grammY + Google Drive API) dan berkontribusi pada ekstensi VS Code.",
+        },
+        relatedProjectSlugs: ["telu-pseudocode-extension", "photo-sorter-telegram-bot"],
+      },
+      {
+        id: "golang",
+        name: { en: "Golang", id: "Golang" },
+        stage: "developing",
+        note: {
+          en: "Used alongside Telkom University algorithmic coursework, Go pseudocode mapping, and backend system exploration.",
+          id: "Digunakan sejalan dengan pembelajaran algoritma Telkom University, pemetaan pseudocode ke Go, dan eksplorasi sistem backend.",
+        },
+        relatedProjectSlugs: ["telu-pseudocode-extension", "smart-wifi-management-system"],
+      },
+      {
+        id: "cpp",
+        name: { en: "C++", id: "C++" },
+        stage: "foundational",
+        note: {
+          en: "Used for algorithmic logic, fundamental data structures, and structured computational thinking.",
+          id: "Digunakan untuk logika algoritma, struktur data fundamental, dan pemikiran komputasional yang terstruktur.",
+        },
+        relatedProjectSlugs: ["algorithm-learning-platform"],
+      },
+      {
+        id: "python",
+        name: { en: "Python", id: "Python" },
+        stage: "developing",
+        note: {
+          en: "Applied to scripting, data wrangling, and exploratory analytical workflows.",
+          id: "Digunakan untuk skrip otomatisasi, pengolahan data, dan alur analisis eksploratif.",
+        },
+        relatedProjectSlugs: ["sales-data-analysis"],
+      },
+    ],
+  },
+  {
+    id: "database",
+    code: "02",
+    title: {
+      en: "Database",
+      id: "Basis Data",
+    },
+    description: {
+      en: "Relational modeling, structured querying, and reliable data storage fundamentals.",
+      id: "Pemodelan relasional, kueri terstruktur, dan dasar penyimpanan data yang andal.",
+    },
+    items: [
+      {
+        id: "mysql",
+        name: { en: "MySQL", id: "MySQL" },
+        stage: "developing",
+        note: {
+          en: "Schema design, relational tables, and backend data persistence for applications.",
+          id: "Perancangan skema, tabel relasional, dan penyimpanan data backend untuk aplikasi.",
+        },
+        relatedProjectSlugs: ["smart-wifi-management-system"],
+      },
+      {
+        id: "sql",
+        name: { en: "SQL", id: "SQL" },
+        stage: "developing",
+        note: {
+          en: "Querying, filtering, joins, and structured aggregations for operational and analytical use.",
+          id: "Penulisan kueri, penyaringan, join, dan agregasi terstruktur untuk kebutuhan operasional maupun analitis.",
+        },
+        relatedProjectSlugs: ["sales-data-analysis", "smart-wifi-management-system"],
+      },
+    ],
+  },
+  {
+    id: "data-analysis",
+    code: "03",
+    title: {
+      en: "Data Analysis",
+      id: "Analisis Data",
+    },
+    description: {
+      en: "Turning raw numbers into structured observations using statistical reasoning and analytical tools.",
+      id: "Mengubah angka mentah menjadi pengamatan terstruktur menggunakan penalaran statistik dan alat analitis.",
+    },
+    items: [
+      {
+        id: "r-lang",
+        name: { en: "R", id: "R" },
+        stage: "foundational",
+        note: {
+          en: "Statistical computing and exploratory analysis for structured datasets.",
+          id: "Komputasi statistik dan analisis eksploratif untuk kumpulan data terstruktur.",
+        },
+        relatedProjectSlugs: ["sales-data-analysis"],
+      },
+      {
+        id: "excel",
+        name: { en: "Excel", id: "Excel" },
+        stage: "practical",
+        note: {
+          en: "Data cleaning, structured tables, formulas, and clear reporting layouts.",
+          id: "Pembersihan data, tabel terstruktur, formula, serta tata letak pelaporan yang rapi.",
+        },
+        relatedProjectSlugs: ["sales-data-analysis"],
+      },
+      {
+        id: "statistics",
+        name: { en: "Statistics", id: "Statistika" },
+        stage: "foundational",
+        note: {
+          en: "Descriptive metrics, distributions, and quantitative reasoning for interpreting trends.",
+          id: "Metrik deskriptif, distribusi, dan penalaran kuantitatif untuk menafsirkan tren.",
+        },
+        relatedProjectSlugs: ["sales-data-analysis"],
+      },
+    ],
+  },
+  {
+    id: "web-development",
+    code: "04",
+    title: {
+      en: "Web Development",
+      id: "Pengembangan Web",
+    },
+    description: {
+      en: "Building clean, responsive interfaces and approachable interactive workflows with clear visual hierarchy.",
+      id: "Membangun antarmuka bersih, responsif, dan alur interaktif yang nyaman digunakan dengan hierarki visual jelas.",
+    },
+    items: [
+      {
+        id: "frontend",
+        name: { en: "Frontend Development", id: "Pengembangan Frontend" },
+        stage: "developing",
+        note: {
+          en: "Implementing responsive layouts, interactive components, and modern Next.js / TypeScript web pages.",
+          id: "Mengimplementasikan tata letak responsif, komponen interaktif, dan halaman web Next.js / TypeScript modern.",
+        },
+        relatedProjectSlugs: ["smart-wifi-management-system"],
+      },
+      {
+        id: "ui-ux",
+        name: { en: "UI/UX", id: "UI/UX" },
+        stage: "developing",
+        note: {
+          en: "Structuring intuitive user flows, progressive disclosure in interactive menus, and clear information hierarchy.",
+          id: "Menyusun alur pengguna yang intuitif, progressive disclosure pada menu interaktif, dan hierarki informasi yang jelas.",
+        },
+        relatedProjectSlugs: ["photo-sorter-telegram-bot", "telu-pseudocode-extension"],
+      },
+      {
+        id: "web-design",
+        name: { en: "Web Design", id: "Desain Web" },
+        stage: "developing",
+        note: {
+          en: "Typography, spacing, contrast, and minimalist layout systems for modern digital products.",
+          id: "Tipografi, ritme ruang, kontras, dan sistem tata letak minimalis untuk produk digital modern.",
+        },
+        relatedProjectSlugs: ["smart-wifi-management-system"],
+      },
+    ],
+  },
+  {
+    id: "professional",
+    code: "05",
+    title: {
+      en: "Professional",
+      id: "Profesional",
+    },
+    description: {
+      en: "Analytical habits, leadership practice, and interpersonal strengths honed across HIMAMIRA, HIPMI, and team projects.",
+      id: "Kebiasaan analitis, praktik kepemimpinan, dan kemampuan interpersonal yang diasah melalui HIMAMIRA, HIPMI, serta kerja tim proyek.",
+    },
+    items: [
+      {
+        id: "analytical-thinking",
+        name: { en: "Analytical Thinking", id: "Pemikiran Analitis" },
+        stage: "practical",
+        note: {
+          en: "Decomposing open-ended technical and operational challenges into structured components before building.",
+          id: "Mengurai tantangan teknis maupun operasional menjadi komponen terstruktur sebelum membangun solusi.",
+        },
+        relatedProjectSlugs: ["photo-sorter-telegram-bot", "sales-data-analysis", "algorithm-learning-platform"],
+      },
+      {
+        id: "problem-solving",
+        name: { en: "Problem Solving", id: "Pemecahan Masalah" },
+        stage: "practical",
+        note: {
+          en: "Solving real constraints—such as zero-disk cloud photo sorting and syntax-grammar edge cases—methodically.",
+          id: "Menyelesaikan kendala nyata—seperti sortir foto cloud tanpa disk lokal dan kasus tepi syntax grammar—secara metodis.",
+        },
+        relatedProjectSlugs: ["photo-sorter-telegram-bot", "telu-pseudocode-extension", "smart-wifi-management-system"],
+      },
+      {
+        id: "communication",
+        name: { en: "Communication", id: "Komunikasi" },
+        stage: "practical",
+        note: {
+          en: "Practiced directly as HIMAMIRA Public Relations member, Head of Sponsorship Division, and HIPMI member.",
+          id: "Diasah langsung sebagai Anggota Humas HIMAMIRA, Ketua Divisi Sponsorship, dan anggota HIPMI.",
+        },
+        relatedProjectSlugs: ["telu-pseudocode-extension"],
+      },
+      {
+        id: "collaboration",
+        name: { en: "Collaboration", id: "Kolaborasi" },
+        stage: "practical",
+        note: {
+          en: "Shipping software in a 3-person Git/PR workflow alongside coordinating campus organizational teams.",
+          id: "Membangun perangkat lunak dalam alur kerja Git/PR tim 3 orang sekaligus berkoordinasi dalam organisasi kampus.",
+        },
+        relatedProjectSlugs: ["telu-pseudocode-extension"],
+      },
+    ],
+  },
+];
+
+export const currentlyLearning: LearningFocusItem[] = [
+  {
+    id: "advanced-sql",
+    name: { en: "Advanced SQL", id: "SQL Lanjutan" },
+    focus: {
+      en: "Window functions, CTEs, query optimization, and analytical modeling.",
+      id: "Window functions, CTE, optimasi kueri, dan pemodelan analitis.",
+    },
+  },
+  {
+    id: "backend-development",
+    name: { en: "Backend Development", id: "Pengembangan Backend" },
+    focus: {
+      en: "Clean API architecture, authentication flows, queues, and database reliability.",
+      id: "Arsitektur API bersih, alur autentikasi, antrean kerja, dan keandalan basis data.",
+    },
+  },
+  {
+    id: "data-analytics",
+    name: { en: "Data Analytics", id: "Analisis Data" },
+    focus: {
+      en: "Structured exploratory workflows, hypothesis testing, and business storytelling.",
+      id: "Alur eksplorasi terstruktur, pengujian hipotesis, dan penyajian wawasan bisnis.",
+    },
+  },
+  {
+    id: "software-engineering",
+    name: { en: "Software Engineering", id: "Rekayasa Perangkat Lunak" },
+    focus: {
+      en: "Maintainable architecture, Git/PR workflows, testing discipline, and documentation.",
+      id: "Arsitektur mudah dirawat, alur kerja Git/PR, disiplin pengujian, dan dokumentasi.",
+    },
+  },
+  {
+    id: "artificial-intelligence",
+    name: { en: "Artificial Intelligence", id: "Kecerdasan Buatan (AI)" },
+    focus: {
+      en: "Core concepts, practical applications, and responsible integration into software.",
+      id: "Konsep dasar, penerapan praktis, dan integrasi bertanggung jawab ke dalam perangkat lunak.",
+    },
+  },
+];

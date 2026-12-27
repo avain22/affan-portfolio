@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "siteTitle": "Affan Mangi L — Portofolio Pribadi",
+    "tagline": "Melampaui Kode, Membangun Dampak.",
+    "defaultDescription": "Personal brand dan portofolio Affan Mangi L — mahasiswa Informatika Telkom University ('25) di Bandung yang memadukan pengembangan perangkat lunak, pemikiran analitis, dan pembelajaran berkelanjutan.",
+    "pages": {
+      "home": {
+        "title": "Affan Mangi L — Portofolio Pribadi",
+        "description": "Mengubah ide menjadi solusi digital. Jelajahi proyek perangkat lunak, kemampuan teknis, kepemimpinan organisasi, dan perjalanan pengembangan Affan Mangi L."
+      },
+      "about": {
+        "title": "Tentang | Affan Mangi L",
+        "description": "Kenali latar belakang Informatika Affan Mangi L di Telkom University, pola pikir analitis, filosofi pribadi, dan fokus saat ini."
+      },
+      "projects": {
+        "title": "Proyek | Affan Mangi L",
+        "description": "Jelajahi karya perangkat lunak nyata, alat bantu developer kolaboratif, bot otomatisasi, serta konsep proyek Affan Mangi L."
+      },
+      "skills": {
+        "title": "Keahlian | Affan Mangi L",
+        "description": "Fondasi teknis, kemampuan analitis, keterampilan profesional, dan topik yang sedang dipelajari."
+      },
+      "experience": {
+        "title": "Pengalaman | Affan Mangi L",
+        "description": "Kepemimpinan organisasi di HIMAMIRA, kolaborasi pengembangan perangkat lunak, serta pembelajaran kepemimpinan di HIPMI."
+      },
+      "journey": {
+        "title": "Perjalanan | Affan Mangi L",
+        "description": "Tonggak pembelajaran berkelanjutan dan pertumbuhan Affan Mangi L di Informatika Telkom University sejak 2025."
+      },
+      "contact": {
+        "title": "Kontak | Affan Mangi L",
+        "description": "Mulai percakapan mengenai peluang magang, kolaborasi, atau proyek teknologi."
+      }
+    }
+  },
+  "nav": {
+    "home": "Beranda",
+    "about": "Tentang",
+    "projects": "Proyek",
+    "skills": "Keahlian",
+    "experience": "Pengalaman",
+    "journey": "Perjalanan",
+    "contact": "Kontak",
+    "openMenu": "Buka menu navigasi",
+    "closeMenu": "Tutup menu navigasi",
+    "switchLanguage": "Ganti bahasa",
+    "skipToContent": "Langsung ke konten utama"
+  },
+  "hero": {
+    "availabilityFallback": "Terbuka untuk magang & kolaborasi",
+    "headline": "Mengubah Ide Menjadi Solusi Digital.",
+    "subheadline": "Mahasiswa Informatika · Telkom University '25 · Pemecah Masalah.",
+    "description": "Saya mengeksplorasi teknologi, pengembangan perangkat lunak, dan pemikiran analitis untuk menciptakan solusi praktis serta pengalaman digital yang bermakna.",
+    "exploreProjects": "Jelajahi Proyek",
+    "downloadCv": "Unduh CV",
+    "requestCv": "Minta CV",
+    "scrollIndicator": "Gulir untuk menjelajah",
+    "interactiveHint": "3D Mengikuti Scroll • Gulir ke bawah & gerakkan kursor"
+  },
+  "home": {
+    "positioningLabel": "Posisi Profesional",
+    "featuredProjectsEyebrow": "Inisiatif Pilihan",
+    "featuredProjectsTitle": "Karya Nyata & Konsep Terstruktur",
+    "featuredProjectsSubtitle": "Karya perangkat lunak yang benar-benar dibangun—mulai dari ekstensi VS Code tim 3 orang hingga bot Telegram sortir Google Drive—dipadukan secara transparan dengan konsep berikutnya.",
+    "viewAllProjects": "Lihat Semua Proyek",
+    "pillarsEyebrow": "Fokus Utama",
+    "pillarsTitle": "Cara Saya Memandang Teknologi",
+    "pillars": [
+      {
+        "code": "01",
+        "title": "Rekayasa Perangkat Lunak",
+        "description": "Merancang aplikasi terstruktur dan mudah dirawat dengan logika yang bersih di sisi backend maupun antarmuka web modern."
+      },
+      {
+        "code": "02",
+        "title": "Pemikiran Analitis",
+        "description": "Memecah tantangan kompleks menjadi pertanyaan yang jelas, memeriksa data secara objektif, dan menerjemahkan temuan menjadi solusi nyata."
+      },
+      {
+        "code": "03",
+        "title": "Pertumbuhan Berkelanjutan",
+        "description": "Memperkuat fondasi Informatika melalui pembelajaran disiplin, kolaborasi nyata, dan eksperimen langsung."
+      }
+    ],
+    "quickLinksEyebrow": "Jelajahi Lebih Lanjut",
+    "quickLinksTitle": "Kenali Profil Lengkapnya",
+    "quickLinks": {
+      "about": "Latar belakang, filosofi, dan fokus saat ini",
+      "skills": "Fondasi teknis & fokus pembelajaran aktif",
+      "experience": "Organisasi, kepemimpinan & kolaborasi",
+      "journey": "Linimasa perkembangan sejak 2025"
+    },
+    "ctaEyebrow": "Mari Terhubung",
+    "ctaTitle": "Tertarik berkolaborasi atau berdiskusi mengenai peluang baru?",
+    "ctaButton": "Hubungi Saya"
+  },
+  "about": {
+    "eyebrow": "Tentang Saya",
+    "title": "Didorong Rasa Ingin Tahu, Berorientasi Solusi.",
+    "paragraphs": [
+      "Saya Affan Mangi L, mahasiswa Informatika Telkom University (Angkatan 2025) di Bandung yang memiliki ketertarikan kuat pada teknologi, pemikiran analitis, dan pengembangan perangkat lunak.",
+      "Saya senang mengeksplorasi bagaimana teknologi dapat menyelesaikan permasalahan nyata, meningkatkan efisiensi, dan menciptakan peluang bermanfaat—mulai dari membangun alat bantu developer bersama tim hingga mengotomatisasi alur kerja.",
+      "Perjalanan saya didorong oleh rasa ingin tahu, pembelajaran berkelanjutan, dan keinginan untuk mengubah ide menjadi solusi nyata."
+    ],
+    "philosophyLabel": "Filosofi Pribadi",
+    "philosophyQuote": "Belajar terus-menerus. Berpikir kritis. Bangun sesuatu yang bermakna.",
+    "backgroundTitle": "Latar Belakang Akademik",
+    "backgroundBody": "Saat ini menempuh studi Informatika di Telkom University (Angkatan 2025), Bandung, dengan fokus pada dasar pemrograman, pemecahan masalah terstruktur, basis data, dan sistem perangkat lunak. Di luar perkuliahan, saya aktif berkontribusi di HIMAMIRA (Anggota Divisi Humas & Ketua Divisi Sponsorship), memperdalam kepemimpinan serta wawasan kewirausahaan di HIPMI, dan membangun proyek perangkat lunak secara kolaboratif.",
+    "interestsTitle": "Minat Profesional",
+    "interests": [
+      "Pengembangan Perangkat Lunak, Developer Tooling & Otomatisasi",
+      "Sistem Backend, Integrasi API & Alur Kerja Cloud",
+      "Analisis Data & Pengambilan Keputusan Berbasis Data",
+      "Algoritma, Logika & Pemecahan Masalah"
+    ],
+    "focusTitle": "Fokus Saat Ini",
+    "focusItems": [
+      "Memperkuat fondasi rekayasa pada Golang, TypeScript/JavaScript, Python, C++, dan SQL.",
+      "Membangun proyek perangkat lunak yang rapi serta mewujudkan konsep menjadi sistem nyata.",
+      "Membiasakan kerja tim yang disiplin: alur Git, ulasan pull request, dan dokumentasi yang jelas.",
+      "Terbuka untuk peluang magang, mentoring, dan kolaborasi proyek teknologi."
+    ],
+    "journeyCtaTitle": "Perjalanan Pengembangan",
+    "journeyCtaDesc": "Lihat tonggak pembelajaran yang membentuk pertumbuhan saya di Informatika Telkom University sejak 2025.",
+    "journeyCtaButton": "Lihat Linimasa Perjalanan",
+    "profileCard": {
+      "locationLabel": "Lokasi",
+      "statusLabel": "Status",
+      "focusLabel": "Pendidikan",
+      "disciplineValue": "Informatika · Telkom University '25"
+    }
+  },
+  "projects": {
+    "eyebrow": "Proyek & Studi Kasus",
+    "title": "Dari Konsep Menuju Sistem Nyata.",
+    "subtitle": "Setiap proyek di bawah ini mencantumkan tahap pengembangan sebenarnya secara jujur—tanpa klaim berlebihan atau hasil buatan.",
+    "filters": {
+      "all": "Semua",
+      "software-development": "Pengembangan Perangkat Lunak",
+      "data-analytics": "Analisis Data",
+      "web-development": "Pengembangan Web",
+      "academic-projects": "Proyek Akademik"
+    },
+    "status": {
+      "planned": "Direncanakan",
+      "concept": "Konsep",
+      "in-progress": "Sedang Dikerjakan",
+      "previous-experience": "Pengalaman Sebelumnya",
+      "completed": "Selesai"
+    },
+    "viewDetails": "Lihat Detail",
+    "emptyState": "Belum ada proyek untuk kategori ini.",
+    "transparencyNote": "Catatan transparansi: Proyek yang masih direncanakan atau berupa konsep diberi label jelas dan tidak ditampilkan sebagai proyek selesai.",
+    "detail": {
+      "backToProjects": "Kembali ke Proyek",
+      "statusLabel": "Tahap Saat Ini",
+      "categoryLabel": "Kategori",
+      "stackLabel": "Teknologi",
+      "githubRepo": "Repositori GitHub",
+      "liveDemo": "Demo Langsung",
+      "verificationNoticeTitle": "Pengingat Verifikasi",
+      "sections": {
+        "overview": "01 / Ringkasan Proyek",
+        "problem": "02 / Permasalahan",
+        "objectives": "03 / Tujuan",
+        "solution": "04 / Solusi yang Diusulkan",
+        "approach": "05 / Pendekatan Teknis",
+        "stack": "06 / Susunan Teknologi",
+        "implementation": "07 / Implementasi",
+        "results": "08 / Hasil",
+        "lessons": "09 / Pembelajaran"
+      },
+      "resultsUnavailable": "Hasil terukur akan dipublikasikan setelah tahap implementasi dan evaluasi selesai dilakukan.",
+      "nextProject": "Proyek Berikutnya",
+      "discussProject": "Diskusikan Proyek Ini"
+    }
+  },
+  "skills": {
+    "eyebrow": "Kemampuan Teknis & Profesional",
+    "title": "Alat, Fondasi & Pola Pikir.",
+    "subtitle": "Disusun secara jujur berdasarkan bidang dan tingkat penguasaan saat ini—tanpa angka persentase buatan.",
+    "stages": {
+      "foundational": "Dasar",
+      "developing": "Berkembang",
+      "practical": "Praktis",
+      "exploring": "Eksplorasi"
+    },
+    "relatedProjects": "Proyek Terkait",
+    "currentlyLearningEyebrow": "Pertumbuhan Aktif",
+    "currentlyLearningTitle": "Sedang Dipelajari",
+    "currentlyLearningSubtitle": "Bidang yang sedang saya dalami secara aktif untuk memperkuat kemampuan rekayasa dan analitis."
+  },
+  "experience": {
+    "eyebrow": "Pengalaman & Keterlibatan",
+    "title": "Kepemimpinan, Kolaborasi & Praktik.",
+    "subtitle": "Peran organisasi dan kerja sama yang membentuk komunikasi, kerja tim, serta eksekusi di lapangan.",
+    "responsibilities": "Tanggung Jawab",
+    "contributions": "Kontribusi",
+    "achievements": "Poin Penting & Dampak",
+    "placeholderNotice": "Data dapat diedit — periode pasti, ruang lingkup, dan capaian terverifikasi dapat diperbarui di src/content/experience.ts.",
+    "pendingVerification": "Detail menunggu verifikasi"
+  },
+  "journey": {
+    "eyebrow": "Pengembangan Diri",
+    "title": "Perjalanan Sejauh Ini.",
+    "subtitle": "Linimasa langkah terarah—bergerak dari rasa ingin tahu dasar menuju pembangunan solusi teknologi yang bermakna.",
+    "backToAbout": "Kembali ke Tentang",
+    "nextStepTitle": "Langkah Selanjutnya?",
+    "nextStepBody": "Mewujudkan konsep menjadi perangkat lunak siap pakai, memperdalam kemampuan analitis, dan berkolaborasi dengan tim yang mengutamakan dampak.",
+    "nextStepCta": "Mulai Percakapan"
+  },
+  "contact": {
+    "eyebrow": "Kontak & Kolaborasi",
+    "title": "Punya Ide, Peluang, atau Proyek dalam Pikiran?",
+    "description": "Saya selalu terbuka untuk mengeksplorasi peluang baru, berkolaborasi dalam proyek menarik, dan terhubung dengan orang-orang yang memiliki minat serupa.",
+    "form": {
+      "fullName": "Nama Lengkap",
+      "fullNamePlaceholder": "Nama lengkap Anda",
+      "email": "Alamat Email",
+      "emailPlaceholder": "anda@contoh.com",
+      "subject": "Subjek",
+      "subjectPlaceholder": "Magang, kolaborasi, atau diskusi proyek",
+      "message": "Pesan",
+      "messagePlaceholder": "Ceritakan secara singkat mengenai ide, peluang, atau bagaimana kita dapat bekerja sama...",
+      "submit": "Kirim Pesan",
+      "sending": "Mengirim pesan...",
+      "successTitle": "Pesan terkirim",
+      "successBody": "Terima kasih telah menghubungi. Pesan Anda telah diterima dan saya akan membalasnya secepat mungkin.",
+      "sendAnother": "Kirim Pesan Lain",
+      "errorFallbackTitle": "Pengiriman email belum dikonfigurasi",
+      "errorFallbackBody": "API kontak sudah aktif, namun kredensial email (RESEND_API_KEY & CONTACT_TO_EMAIL) belum diatur pada lingkungan ini.",
+      "mailtoButton": "Buka di Aplikasi Email",
+      "mailtoUnavailable": "Alamat email langsung belum dikonfigurasi di src/content/profile.ts.",
+      "genericError": "Terjadi kendala saat mengirim pesan. Silakan coba beberapa saat lagi."
+    },
+    "channels": {
+      "title": "Saluran Langsung",
+      "subtitle": "Terhubung melalui platform profesional atau kirim pesan secara langsung.",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "email": "Email",
+      "notConfigured": "Tautan belum dikonfigurasi"
+    },
+    "validation": {
+      "nameMin": "Mohon masukkan minimal 2 karakter untuk nama Anda.",
+      "emailInvalid": "Mohon masukkan alamat email yang valid.",
+      "subjectMin": "Mohon masukkan subjek minimal 3 karakter.",
+      "messageMin": "Mohon tulis pesan minimal 15 karakter."
+    }
+  },
+  "footer": {
+    "navigation": "Navigasi",
+    "connect": "Terhubung",
+    "rights": "Seluruh hak cipta dilindungi.",
+    "builtWith": "Dirancang & dibangun untuk kejelasan, kecepatan, dan dampak."
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Halaman Tidak Ditemukan",
+    "description": "Halaman yang Anda cari tidak tersedia atau mungkin telah dipindahkan.",
+    "backHome": "Kembali ke Beranda",
+    "viewProjects": "Jelajahi Proyek"
+  },
+  "cvModal": {
+    "title": "Daftar Riwayat Hidup (CV)",
+    "pendingMessage": "File PDF CV belum diunggah ke situs ini. Anda dapat meminta salinan terbaru secara langsung melalui halaman Kontak.",
+    "goToContact": "Minta via Kontak",
+    "close": "Tutup"
+  }
+}
