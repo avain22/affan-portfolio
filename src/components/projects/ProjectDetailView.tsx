@@ -1,14 +1,14 @@
-import Image from "next/image";
 import Link from "next/link";
 import { AlertCircle, ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { GithubIcon } from "@/components/ui/BrandIcons";
 import type { ProjectEntry } from "@/content/types";
 import { pickLocale, pickLocaleList, type Dictionary, type Locale } from "@/i18n/config";
-import { isConfiguredUrl, withBasePath } from "@/lib/utils";
+import { isConfiguredUrl } from "@/lib/utils";
 import { Reveal } from "@/components/animations/Reveal";
 import { MagneticButton } from "@/components/animations/MagneticButton";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { ShowcaseSection } from "@/components/layout/ShowcaseSection";
+import { ProjectMiniDemo } from "./ProjectMiniDemo";
 
 interface ProjectDetailViewProps {
   project: ProjectEntry;
@@ -27,6 +27,9 @@ export function ProjectDetailView({
   const categoryLabel = dict.projects.filters[project.category];
   const hasGithub = isConfiguredUrl(project.links.github);
   const hasLiveDemo = isConfiguredUrl(project.links.liveDemo);
+  const githubCtaLabel = project.links.githubIsProfileFallback
+    ? dict.projects.githubProfileFallback
+    : dict.projects.moreOnGithubFull;
   const results = project.details.results
     ? pickLocaleList(project.details.results, locale)
     : null;
@@ -70,18 +73,23 @@ export function ProjectDetailView({
                 <MagneticButton
                   href={project.links.github!}
                   external
-                  variant="secondary"
+                  variant="primary"
                   size="md"
                 >
                   <GithubIcon className="h-4 w-4" aria-hidden="true" />
-                  <span>{dict.projects.detail.githubRepo}</span>
+                  <span>{githubCtaLabel}</span>
+                  {project.links.githubPrivate && (
+                    <span className="font-mono-tech rounded-full bg-[#090D16]/45 px-2 py-0.5 text-[10px]">
+                      {dict.projects.privateRepoBadge}
+                    </span>
+                  )}
                 </MagneticButton>
               )}
               {hasLiveDemo && (
                 <MagneticButton
                   href={project.links.liveDemo!}
                   external
-                  variant="primary"
+                  variant="secondary"
                   size="md"
                 >
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -109,15 +117,12 @@ export function ProjectDetailView({
         )}
 
         <Reveal delay={0.08} className="mt-10">
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-3xl border border-[#38BDF8]/20 bg-[#0F1624]">
-            <Image
-              src={withBasePath(project.thumbnail)}
-              alt={pickLocale(project.thumbnailAlt, locale)}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 820px"
-              className="object-cover"
-            />
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-3xl border border-[#38BDF8]/24 bg-[#080D18]">
+            <ProjectMiniDemo slug={project.slug} size="hero" />
+            <span className="font-mono-tech pointer-events-none absolute top-4 left-4 inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/35 bg-[#090D16]/88 px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-[#93C5FD] uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
+              {dict.projects.miniDemoLabel}
+            </span>
           </div>
         </Reveal>
 

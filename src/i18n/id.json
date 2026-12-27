@@ -150,6 +150,11 @@
       "completed": "Selesai"
     },
     "viewDetails": "Lihat Detail",
+    "moreOnGithub": "Selengkapnya ke GitHub",
+    "moreOnGithubFull": "Selengkapnya lihat kode & dokumentasi di link GitHub",
+    "githubProfileFallback": "Selengkapnya & update di GitHub",
+    "privateRepoBadge": "Privat",
+    "miniDemoLabel": "DEMO ANIMASI",
     "emptyState": "Belum ada proyek untuk kategori ini.",
     "transparencyNote": "Catatan transparansi: Proyek yang masih direncanakan atau berupa konsep diberi label jelas dan tidak ditampilkan sebagai proyek selesai.",
     "detail": {

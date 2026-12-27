@@ -208,7 +208,161 @@ select:focus-visible {
     card-hover-breathe 2.6s ease-in-out 640ms infinite;
 }
 
+/* === Lightweight pure-GPU mini-demo animations for Project Cards & Detail Pages === */
+@keyframes demo-scan-line {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+    opacity: 0.25;
+  }
+  25% {
+    transform: translate3d(0, 22px, 0);
+    opacity: 0.72;
+  }
+  55% {
+    transform: translate3d(0, 44px, 0);
+    opacity: 0.72;
+  }
+  80% {
+    transform: translate3d(0, 66px, 0);
+    opacity: 0.4;
+  }
+}
+
+@keyframes demo-packet-flow {
+  0% {
+    transform: translate3d(-16px, 0, 0) scale(0.75);
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(52px, 0, 0) scale(0.95);
+    opacity: 0;
+  }
+}
+
+@keyframes demo-radar-ring {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes demo-bar-wave {
+  0%,
+  100% {
+    transform: scaleY(0.58);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes demo-algo-swap-a {
+  0%,
+  18%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  42%,
+  68% {
+    transform: translate3d(28px, 0, 0);
+  }
+}
+
+@keyframes demo-algo-swap-b {
+  0%,
+  18%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  42%,
+  68% {
+    transform: translate3d(-28px, 0, 0);
+  }
+}
+
+@keyframes demo-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes demo-scan-sweep-x {
+  0%,
+  100% {
+    transform: translate3d(-10%, 0, 0);
+  }
+  50% {
+    transform: translate3d(110%, 0, 0);
+  }
+}
+
+.demo-scan-line {
+  animation: demo-scan-line 4.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.demo-packet-flow {
+  animation: demo-packet-flow 2.4s linear infinite;
+  will-change: transform, opacity;
+}
+
+.demo-radar-ring {
+  animation: demo-radar-ring 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.demo-bar-wave {
+  transform-origin: bottom;
+  animation: demo-bar-wave 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.demo-algo-swap-a {
+  animation: demo-algo-swap-a 3.4s cubic-bezier(0.42, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+.demo-algo-swap-b {
+  animation: demo-algo-swap-b 3.4s cubic-bezier(0.42, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+.demo-cursor-blink {
+  animation: demo-cursor-blink 1.05s steps(1, end) infinite;
+}
+
+.demo-scan-sweep-x {
+  animation: demo-scan-sweep-x 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .demo-scan-line,
+  .demo-packet-flow,
+  .demo-radar-ring,
+  .demo-bar-wave,
+  .demo-algo-swap-a,
+  .demo-algo-swap-b,
+  .demo-cursor-blink,
+  .demo-scan-sweep-x {
+    animation: none;
+  }
   html {
     scroll-behavior: auto;
   }

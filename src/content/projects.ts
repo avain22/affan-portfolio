@@ -205,7 +205,8 @@ export const projects: ProjectEntry[] = [
       },
     },
     links: {
-      github: null,
+      github: "https://github.com/avain22/concert-photo-sorter-bot",
+      githubPrivate: true,
       liveDemo: null,
     },
   },
@@ -287,7 +288,8 @@ export const projects: ProjectEntry[] = [
       },
     },
     links: {
-      github: null,
+      github: "https://github.com/avain22?tab=repositories",
+      githubIsProfileFallback: true,
       liveDemo: null,
     },
   },
@@ -369,7 +371,8 @@ export const projects: ProjectEntry[] = [
       },
     },
     links: {
-      github: null,
+      github: "https://github.com/avain22?tab=repositories",
+      githubIsProfileFallback: true,
       liveDemo: null,
     },
   },
@@ -447,7 +450,8 @@ export const projects: ProjectEntry[] = [
       },
     },
     links: {
-      github: null,
+      github: "https://github.com/avain22?tab=repositories",
+      githubIsProfileFallback: true,
       liveDemo: null,
     },
   },

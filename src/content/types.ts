@@ -62,6 +62,8 @@ export interface ProjectEntry {
   };
   links: {
     github: string | null;
+    githubIsProfileFallback?: boolean;
+    githubPrivate?: boolean;
     liveDemo: string | null;
   };
 }

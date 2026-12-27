@@ -150,6 +150,11 @@
       "completed": "Completed"
     },
     "viewDetails": "View Details",
+    "moreOnGithub": "More on GitHub",
+    "moreOnGithubFull": "See full source & details on GitHub",
+    "githubProfileFallback": "Follow updates on GitHub",
+    "privateRepoBadge": "Private",
+    "miniDemoLabel": "ANIMATED PREVIEW",
     "emptyState": "No projects match this category yet.",
     "transparencyNote": "Transparency note: Planned and concept initiatives are clearly labeled as such and are not presented as completed deliverables.",
     "detail": {
