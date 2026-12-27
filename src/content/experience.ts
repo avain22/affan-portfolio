@@ -4,111 +4,14 @@ import type { ExperienceEntry } from "./types";
  * ============================================================================
  * EXPERIENCE & ORGANIZATIONAL LEADERSHIP — AFFAN MANGI L
  * ============================================================================
- * Grounded, verifiable roles across HIMAMIRA, 3-person software team
- * collaboration, and HIPMI leadership development at Telkom University.
+ * Ordered intentionally for technical & internship reviewers:
+ * 1. Engineering Teams (Tel-U Pseudocode VS Code Ext + C++ Data Structures Capstone)
+ * 2. HIPMI (Business Ideation & Concept Exploration + Leadership & Entrepreneurship)
+ * 3. HIMAMIRA (Head of Sponsorship Division + Public Relations Member)
  * ============================================================================
  */
 export const experiences: ExperienceEntry[] = [
-  {
-    id: "himamira-sponsorship",
-    organization: "HIMAMIRA · Telkom University",
-    position: {
-      en: "Head of Sponsorship Division",
-      id: "Ketua Divisi Sponsorship",
-    },
-    period: {
-      en: "2026 – Present",
-      id: "2026 – Sekarang",
-    },
-    isPlaceholder: false,
-    summary: {
-      en: "Leading the Sponsorship Division in planning partnership outreach, guiding division members, and aligning sponsorship strategy with organizational program needs.",
-      id: "Memimpin Divisi Sponsorship dalam merencanakan pendekatan mitra, membimbing anggota divisi, dan menyelaraskan strategi sponsorship dengan kebutuhan program kerja organisasi.",
-    },
-    responsibilities: {
-      en: [
-        "Coordinate division workflows, task delegation, and outreach timelines for sponsorship initiatives.",
-        "Oversee sponsorship proposal framing, partner communication, and alignment with event committees.",
-        "Represent the division in internal coordination meetings to ensure clear deliverables and accountability.",
-      ],
-      id: [
-        "Mengkoordinasikan alur kerja divisi, pembagian tugas, serta linimasa pendekatan sponsor.",
-        "Mengawal penyusunan proposal kemitraan, komunikasi dengan calon mitra, dan penyelarasan bersama panitia program.",
-        "Mewakili divisi dalam rapat koordinasi internal untuk menjaga kejelasan target dan akuntabilitas tim.",
-      ],
-    },
-    contributions: {
-      en: [
-        "Structured collaborative workflows between sponsorship outreach and event execution needs.",
-        "Built clear communication habits for presenting value propositions to external partners.",
-      ],
-      id: [
-        "Menyusun alur kerja kolaboratif antara pendekatan sponsor dan kebutuhan pelaksanaan kegiatan.",
-        "Membangun komunikasi yang terstruktur dalam menyampaikan nilai kerja sama kepada mitra eksternal.",
-      ],
-    },
-    achievements: {
-      en: [
-        "Stepped up from division member to division leadership, taking direct ownership of team coordination.",
-        "Strengthened negotiation readiness, stakeholder communication, and strategic planning under deadlines.",
-      ],
-      id: [
-        "Dipercaya berkembang dari anggota menjadi ketua divisi dengan tanggung jawab langsung atas koordinasi tim.",
-        "Mengasah kesiapan negosiasi, komunikasi pemangku kepentingan, dan perencanaan strategis sesuai tenggat waktu.",
-      ],
-    },
-    images: [],
-  },
-  {
-    id: "himamira-humas",
-    organization: "HIMAMIRA · Telkom University",
-    position: {
-      en: "Public Relations Division Member (Humas)",
-      id: "Anggota Divisi Hubungan Masyarakat (Humas)",
-    },
-    period: {
-      en: "Oct 2025 – Present",
-      id: "Okt 2025 – Sekarang",
-    },
-    isPlaceholder: false,
-    summary: {
-      en: "Supporting internal and external organizational communication, stakeholder relations, and public representation across HIMAMIRA programs.",
-      id: "Mendukung komunikasi internal dan eksternal organisasi, hubungan dengan pemangku kepentingan, serta representasi publik dalam program HIMAMIRA.",
-    },
-    responsibilities: {
-      en: [
-        "Assist external outreach, official communication channels, and coordination with fellow student organizations.",
-        "Support information flow and publicity coordination for organizational activities.",
-        "Collaborate with cross-division teammates to keep messaging consistent and approachable.",
-      ],
-      id: [
-        "Membantu komunikasi eksternal, saluran informasi resmi, dan koordinasi bersama organisasi mahasiswa lainnya.",
-        "Mendukung alur informasi serta koordinasi publikasi untuk kegiatan organisasi.",
-        "Berkolaborasi lintas divisi guna menjaga pesan organisasi tetap konsisten dan mudah dipahami.",
-      ],
-    },
-    contributions: {
-      en: [
-        "Helped maintain responsive communication bridges between internal committees and external parties.",
-        "Contributed actively to division planning and day-to-day coordination since October 2025.",
-      ],
-      id: [
-        "Membantu menjaga jembatan komunikasi yang responsif antara kepanitiaan internal dan pihak eksternal.",
-        "Berkontribusi aktif dalam perencanaan divisi dan koordinasi harian sejak Oktober 2025.",
-      ],
-    },
-    achievements: {
-      en: [
-        "Built foundational experience in public-facing communication and organizational teamwork.",
-        "Laid the communication groundwork that supported progression into Sponsorship Division leadership.",
-      ],
-      id: [
-        "Membangun fondasi kuat dalam komunikasi publik dan kerja sama tim di lingkungan organisasi kampus.",
-        "Menjadi bekal komunikasi strategis yang mendukung amanah lanjutan sebagai Ketua Divisi Sponsorship.",
-      ],
-    },
-    images: [],
-  },
+  // === SECTION 1: ENGINEERING TEAMS (TIM TEKNIS) ===
   {
     id: "telu-pseudocode-team",
     organization: "Tel-U Pseudocode (Go Edition)",
@@ -209,6 +112,60 @@ export const experiences: ExperienceEntry[] = [
     },
     images: [],
   },
+
+  // === SECTION 2: HIPMI (IDE BISNIS & LEADERSHIP) ===
+  {
+    id: "hipmi-business-ideation",
+    organization: "HIPMI",
+    position: {
+      en: "Member — Business Ideation & Digital Concept Exploration",
+      id: "Anggota — Perancangan & Eksplorasi Ide Bisnis Digital",
+    },
+    period: {
+      en: "Active Member",
+      id: "Anggota Aktif",
+    },
+    isPlaceholder: false,
+    summary: {
+      en: "Engaging in business ideation sessions to translate everyday operational pain points into structured, technology-enabled business concepts—connecting market problem discovery with practical software feasibility.",
+      id: "Terlibat dalam kegiatan perancangan dan eksplorasi ide bisnis untuk menerjemahkan permasalahan operasional sehari-hari menjadi konsep usaha berbasis teknologi—menghubungkan penemuan masalah pasar dengan kelayakan solusi perangkat lunak.",
+    },
+    responsibilities: {
+      en: [
+        "Formulate clear problem statements, target user segments, and core value propositions during business ideation discussions.",
+        "Sketch lightweight Business Model Canvas (BMC) structures, operational flows, and realistic monetization options for digital service concepts.",
+        "Practice structured concept pitching and iterate on ideas using critical feedback from peers and mentors.",
+      ],
+      id: [
+        "Merumuskan pernyataan masalah (problem statement), segmen target pengguna, serta proporsi nilai (value proposition) dalam diskusi perancangan ide bisnis.",
+        "Menyusun kerangka awal Business Model Canvas (BMC), alur operasional, dan skema monetisasi yang realistis bagi konsep layanan digital.",
+        "Melatih pemaparan konsep (pitching) secara terstruktur serta menyempurnakan ide berdasarkan masukan kritis dari sesama anggota dan mentor.",
+      ],
+    },
+    contributions: {
+      en: [
+        "Brought an Informatics & technical feasibility lens to evaluate how digital tools can streamline real-world workflows.",
+        "Explored practical tech-business concepts aligned with real domain needs—such as automated event photo workflow services and duration-based WiFi access models.",
+      ],
+      id: [
+        "Membawa sudut pandang teknis Informatika untuk menilai kelayakan implementasi digital dalam menyederhanakan alur kerja nyata.",
+        "Mengeksplorasi konsep bisnis teknologi yang selaras dengan kebutuhan lapangan—seperti layanan otomatisasi alur foto acara dan model pengelolaan akses WiFi berdurasi.",
+      ],
+    },
+    achievements: {
+      en: [
+        "Problem-First Validation: developed the discipline to verify real user pain points before designing technical features.",
+        "Business Model Thinking: learned to map value delivery, cost structure, and sustainability alongside engineering architecture.",
+        "Translating Tech to Value: sharpened the ability to communicate software ideas in clear business terms for non-technical audiences.",
+      ],
+      id: [
+        "Validasi Berbasis Masalah: membiasakan verifikasi kebutuhan nyata pengguna sebelum merancang fitur teknis.",
+        "Pola Pikir Model Bisnis: memahami pemetaan nilai, struktur biaya operasional, dan keberlanjutan di samping arsitektur teknis.",
+        "Komunikasi Nilai Produk: mengasah kemampuan menerjemahkan ide perangkat lunak menjadi manfaat bisnis yang mudah dipahami audiens non-teknis.",
+      ],
+    },
+    images: [],
+  },
   {
     id: "hipmi",
     organization: "HIPMI",
@@ -222,39 +179,141 @@ export const experiences: ExperienceEntry[] = [
     },
     isPlaceholder: false,
     summary: {
-      en: "Participating as a member to actively study leadership principles, entrepreneurial mindset, and real-world organizational dynamics beyond technical coursework.",
-      id: "Berpartisipasi sebagai anggota untuk belajar secara langsung mengenai prinsip kepemimpinan, pola pikir kewirausahaan, dan dinamika organisasi nyata di luar perkuliahan teknis.",
+      en: "Participating as an active member to study leadership principles, organizational dynamics, and entrepreneurial networking alongside peers and mentors across disciplines.",
+      id: "Berpartisipasi sebagai anggota aktif untuk mendalami prinsip kepemimpinan, dinamika organisasi, serta jejaring kewirausahaan bersama rekan sejawat dan mentor lintas bidang.",
     },
     responsibilities: {
       en: [
-        "Participate in member forums, leadership learning sessions, and entrepreneurial discussions.",
-        "Engage actively with peers and mentors from diverse academic and business backgrounds.",
+        "Participate in member forums, leadership development sessions, and cross-disciplinary entrepreneurship discussions.",
+        "Engage actively with peers and mentors from diverse academic, organizational, and business backgrounds.",
       ],
       id: [
-        "Mengikuti forum anggota, sesi pembelajaran kepemimpinan, dan diskusi kewirausahaan.",
-        "Berinteraksi aktif bersama rekan sejawat dan mentor dari berbagai latar belakang akademik maupun bisnis.",
+        "Mengikuti forum anggota, sesi pengembangan kepemimpinan, dan diskusi kewirausahaan lintas bidang.",
+        "Berinteraksi aktif bersama rekan sejawat dan mentor dari beragam latar belakang akademik, organisasi, maupun bisnis.",
       ],
     },
     contributions: {
       en: [
-        "Brought a technology and analytical problem-solving perspective into member discussions.",
-        "Supported collaborative peer learning and open exchange of practical ideas.",
+        "Contributed analytical problem-solving perspectives during group leadership and organizational discussions.",
+        "Supported collaborative peer learning and open exchange of practical growth insights.",
       ],
       id: [
-        "Membawa sudut pandang teknologi dan pemecahan masalah analitis dalam diskusi bersama anggota lain.",
-        "Mendukung suasana belajar kolaboratif dan pertukaran ide praktis antaranggotanya.",
+        "Menyumbangkan sudut pandang analitis dan pemecahan masalah dalam diskusi kelompok mengenai kepemimpinan dan organisasi.",
+        "Mendukung suasana belajar kolaboratif serta pertukaran wawasan praktis antaranggota.",
       ],
     },
     achievements: {
       en: [
         "Leadership Foundations: learned how effective leaders set clear direction, listen actively, and align team accountability.",
-        "Entrepreneurial Framing: gained perspective on connecting real user problems with viable value propositions—directly enriching how I design software.",
-        "Communication & Networking: sharpened confidence in structured speaking, relationship-building, and cross-disciplinary collaboration.",
+        "Decision-Making Mindset: strengthened structured thinking when weighing trade-offs in team and organizational settings.",
+        "Communication & Networking: built confidence in structured speaking, relationship-building, and cross-disciplinary collaboration.",
       ],
       id: [
-        "Fondasi Kepemimpinan: mempelajari bagaimana pemimpin yang efektif menentukan arah, mendengarkan secara aktif, dan menjaga akuntabilitas tim.",
-        "Pola Pikir Kewirausahaan: memahami cara menghubungkan masalah nyata pengguna dengan nilai solusi yang relevan—memperkaya sudut pandang saat membangun perangkat lunak.",
-        "Komunikasi & Jejaring: melatih kepercayaan diri dalam berkomunikasi secara terstruktur, membangun relasi profesional, dan berkolaborasi lintas bidang.",
+        "Fondasi Kepemimpinan: mempelajari bagaimana pemimpin yang efektif menetapkan arah jelas, mendengarkan secara aktif, dan menjaga akuntabilitas tim.",
+        "Pola Pikir Pengambilan Keputusan: memperkuat pemikiran terstruktur saat menimbang berbagai opsi dalam dinamika tim dan organisasi.",
+        "Komunikasi & Jejaring: membangun kepercayaan diri dalam berbicara terstruktur, menjalin relasi profesional, dan berkolaborasi lintas bidang.",
+      ],
+    },
+    images: [],
+  },
+
+  // === SECTION 3: HIMAMIRA (ORGANISASI KAMPUS) ===
+  {
+    id: "himamira-sponsorship",
+    organization: "HIMAMIRA · Telkom University",
+    position: {
+      en: "Head of Sponsorship Division",
+      id: "Ketua Divisi Sponsorship",
+    },
+    period: {
+      en: "2026 – Present",
+      id: "2026 – Sekarang",
+    },
+    isPlaceholder: false,
+    summary: {
+      en: "Leading the Sponsorship Division in planning partnership outreach, guiding division members, and aligning sponsorship strategy with organizational program needs.",
+      id: "Memimpin Divisi Sponsorship dalam merencanakan pendekatan mitra, membimbing anggota divisi, dan menyelaraskan strategi sponsorship dengan kebutuhan program kerja organisasi.",
+    },
+    responsibilities: {
+      en: [
+        "Coordinate division workflows, task delegation, and outreach timelines for sponsorship initiatives.",
+        "Oversee sponsorship proposal framing, partner communication, and alignment with event committees.",
+        "Represent the division in internal coordination meetings to ensure clear deliverables and accountability.",
+      ],
+      id: [
+        "Mengkoordinasikan alur kerja divisi, pembagian tugas, serta linimasa pendekatan sponsor.",
+        "Mengawal penyusunan proposal kemitraan, komunikasi dengan calon mitra, dan penyelarasan bersama panitia program.",
+        "Mewakili divisi dalam rapat koordinasi internal untuk menjaga kejelasan target dan akuntabilitas tim.",
+      ],
+    },
+    contributions: {
+      en: [
+        "Structured collaborative workflows between sponsorship outreach and event execution needs.",
+        "Built clear communication habits for presenting value propositions to external partners.",
+      ],
+      id: [
+        "Menyusun alur kerja kolaboratif antara pendekatan sponsor dan kebutuhan pelaksanaan kegiatan.",
+        "Membangun komunikasi yang terstruktur dalam menyampaikan nilai kerja sama kepada mitra eksternal.",
+      ],
+    },
+    achievements: {
+      en: [
+        "Stepped up from division member to division leadership, taking direct ownership of team coordination.",
+        "Strengthened negotiation readiness, stakeholder communication, and strategic planning under deadlines.",
+      ],
+      id: [
+        "Dipercaya berkembang dari anggota menjadi ketua divisi dengan tanggung jawab langsung atas koordinasi tim.",
+        "Mengasah kesiapan negosiasi, komunikasi pemangku kepentingan, dan perencanaan strategis sesuai tenggat waktu.",
+      ],
+    },
+    images: [],
+  },
+  {
+    id: "himamira-humas",
+    organization: "HIMAMIRA · Telkom University",
+    position: {
+      en: "Public Relations Division Member (Humas)",
+      id: "Anggota Divisi Hubungan Masyarakat (Humas)",
+    },
+    period: {
+      en: "Oct 2025 – Present",
+      id: "Okt 2025 – Sekarang",
+    },
+    isPlaceholder: false,
+    summary: {
+      en: "Supporting internal and external organizational communication, stakeholder relations, and public representation across HIMAMIRA programs.",
+      id: "Mendukung komunikasi internal dan eksternal organisasi, hubungan dengan pemangku kepentingan, serta representasi publik dalam program HIMAMIRA.",
+    },
+    responsibilities: {
+      en: [
+        "Assist external outreach, official communication channels, and coordination with fellow student organizations.",
+        "Support information flow and publicity coordination for organizational activities.",
+        "Collaborate with cross-division teammates to keep messaging consistent and approachable.",
+      ],
+      id: [
+        "Membantu komunikasi eksternal, saluran informasi resmi, dan koordinasi bersama organisasi mahasiswa lainnya.",
+        "Mendukung alur informasi serta koordinasi publikasi untuk kegiatan organisasi.",
+        "Berkolaborasi lintas divisi guna menjaga pesan organisasi tetap konsisten dan mudah dipahami.",
+      ],
+    },
+    contributions: {
+      en: [
+        "Helped maintain responsive communication bridges between internal committees and external parties.",
+        "Contributed actively to division planning and day-to-day coordination since October 2025.",
+      ],
+      id: [
+        "Membantu menjaga jembatan komunikasi yang responsif antara kepanitiaan internal dan pihak eksternal.",
+        "Berkontribusi aktif dalam perencanaan divisi dan koordinasi harian sejak Oktober 2025.",
+      ],
+    },
+    achievements: {
+      en: [
+        "Built foundational experience in public-facing communication and organizational teamwork.",
+        "Laid the communication groundwork that supported progression into Sponsorship Division leadership.",
+      ],
+      id: [
+        "Membangun fondasi kuat dalam komunikasi publik dan kerja sama tim di lingkungan organisasi kampus.",
+        "Menjadi bekal komunikasi strategis yang mendukung amanah lanjutan sebagai Ketua Divisi Sponsorship.",
       ],
     },
     images: [],

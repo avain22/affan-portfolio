@@ -140,7 +140,7 @@ export function ExperienceTimeline({ locale, dict }: ExperienceTimelineProps) {
 
   return (
     <div className="mx-auto max-w-6xl px-6 pt-32 pb-24 lg:px-8">
-      {/* Section 1: Organizations — Sticky 3D Card on RIGHT */}
+      {/* Section 1: Engineering Teams (Tim Teknis) — Sticky 3D Card on RIGHT */}
       <ShowcaseSection
         sectionId="experience-top"
         side="right"
@@ -183,16 +183,39 @@ export function ExperienceTimeline({ locale, dict }: ExperienceTimelineProps) {
         </div>
       </ShowcaseSection>
 
-      {/* Section 2: Collaboration & Entrepreneurship — Sticky 3D Card on LEFT */}
+      {/* Section 2: HIPMI (Business Ideation & Leadership) — Sticky 3D Card on LEFT */}
       <div className="mt-20 border-t border-[#38BDF8]/14 pt-16">
-        <ShowcaseSection sectionId="experience-collab" side="left" locale={locale}>
+        <ShowcaseSection sectionId="experience-hipmi" side="left" locale={locale}>
           <div className="relative pl-8 sm:pl-12">
             <div
               aria-hidden="true"
               className="absolute top-3 bottom-3 left-3 w-px bg-gradient-to-b from-[#38BDF8]/70 via-[#3B82F6]/30 to-transparent sm:left-4"
             />
             <ol className="space-y-8">
-              {experiences.slice(2).map((entry, idx) => (
+              {experiences.slice(2, 4).map((entry, idx) => (
+                <ExperienceCardItem
+                  key={entry.id}
+                  entry={entry}
+                  locale={locale}
+                  dict={dict}
+                  delay={idx * 0.06}
+                />
+              ))}
+            </ol>
+          </div>
+        </ShowcaseSection>
+      </div>
+
+      {/* Section 3: HIMAMIRA (Campus Organizational Leadership) — Sticky 3D Card on RIGHT */}
+      <div className="mt-20 border-t border-[#38BDF8]/14 pt-16">
+        <ShowcaseSection sectionId="experience-himamira" side="right" locale={locale}>
+          <div className="relative pl-8 sm:pl-12">
+            <div
+              aria-hidden="true"
+              className="absolute top-3 bottom-3 left-3 w-px bg-gradient-to-b from-[#3B82F6]/80 via-[#38BDF8]/35 to-transparent sm:left-4"
+            />
+            <ol className="space-y-8">
+              {experiences.slice(4).map((entry, idx) => (
                 <ExperienceCardItem
                   key={entry.id}
                   entry={entry}
