@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { ProjectEntry } from "@/content/types";
 import { pickLocale, type Dictionary, type Locale } from "@/i18n/config";
+import { withBasePath } from "@/lib/utils";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 
 interface ProjectCardProps {
@@ -26,7 +27,7 @@ export function ProjectCard({ project, locale, dict }: ProjectCardProps) {
         className="relative block aspect-[16/10] w-full overflow-hidden border-b border-[#38BDF8]/14 bg-[#090D16]"
       >
         <Image
-          src={project.thumbnail}
+          src={withBasePath(project.thumbnail)}
           alt={pickLocale(project.thumbnailAlt, locale)}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"

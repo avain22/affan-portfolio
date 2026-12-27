@@ -3,6 +3,8 @@ import { locales } from "@/i18n/config";
 import { projects } from "@/content/projects";
 import { getSiteUrl } from "@/lib/utils";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
   const staticPaths = ["", "/about", "/projects", "/skills", "/experience", "/journey", "/contact"];

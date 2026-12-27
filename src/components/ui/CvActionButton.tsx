@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Download, FileText, X, ArrowRight } from "lucide-react";
 import { profile } from "@/content/profile";
 import type { Dictionary, Locale } from "@/i18n/config";
-import { isConfiguredValue } from "@/lib/utils";
+import { isConfiguredValue, withBasePath } from "@/lib/utils";
 import { MagneticButton } from "@/components/animations/MagneticButton";
 
 interface CvActionButtonProps {
@@ -38,7 +38,7 @@ export function CvActionButton({
   if (hasCv) {
     return (
       <MagneticButton
-        href={profile.cvUrl!}
+        href={withBasePath(profile.cvUrl!)}
         download
         variant={variant}
         size={size}

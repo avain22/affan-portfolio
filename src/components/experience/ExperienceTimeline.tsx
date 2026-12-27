@@ -3,6 +3,7 @@ import { Briefcase, Calendar, Info } from "lucide-react";
 import { experiences } from "@/content/experience";
 import type { ExperienceEntry } from "@/content/types";
 import { pickLocale, pickLocaleList, type Dictionary, type Locale } from "@/i18n/config";
+import { withBasePath } from "@/lib/utils";
 import { Reveal } from "@/components/animations/Reveal";
 import { SectionHeader } from "@/components/layout/SectionHeader";
 import { ShowcaseSection } from "@/components/layout/ShowcaseSection";
@@ -118,7 +119,7 @@ function ExperienceCardItem({
                   className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#38BDF8]/18 bg-[#090D16]"
                 >
                   <Image
-                    src={img.src}
+                    src={withBasePath(img.src)}
                     alt={pickLocale(img.alt, locale)}
                     fill
                     sizes="(max-width: 768px) 100vw, 45vw"

@@ -4,7 +4,7 @@ import { AlertCircle, ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { GithubIcon } from "@/components/ui/BrandIcons";
 import type { ProjectEntry } from "@/content/types";
 import { pickLocale, pickLocaleList, type Dictionary, type Locale } from "@/i18n/config";
-import { isConfiguredUrl } from "@/lib/utils";
+import { isConfiguredUrl, withBasePath } from "@/lib/utils";
 import { Reveal } from "@/components/animations/Reveal";
 import { MagneticButton } from "@/components/animations/MagneticButton";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -111,7 +111,7 @@ export function ProjectDetailView({
         <Reveal delay={0.08} className="mt-10">
           <div className="relative aspect-[16/9] w-full overflow-hidden rounded-3xl border border-[#38BDF8]/20 bg-[#0F1624]">
             <Image
-              src={project.thumbnail}
+              src={withBasePath(project.thumbnail)}
               alt={pickLocale(project.thumbnailAlt, locale)}
               fill
               priority

@@ -228,8 +228,8 @@
       "successTitle": "Pesan terkirim",
       "successBody": "Terima kasih telah menghubungi. Pesan Anda telah diterima dan saya akan membalasnya secepat mungkin.",
       "sendAnother": "Kirim Pesan Lain",
-      "errorFallbackTitle": "Pengiriman email belum dikonfigurasi",
-      "errorFallbackBody": "API kontak sudah aktif, namun kredensial email (RESEND_API_KEY & CONTACT_TO_EMAIL) belum diatur pada lingkungan ini.",
+      "errorFallbackTitle": "Siap dikirim melalui aplikasi email",
+      "errorFallbackBody": "Pesan Anda sudah tervalidasi dan terisi otomatis. Klik tombol di bawah untuk membukanya di aplikasi email dan mengirim langsung ke affanmangi22@gmail.com.",
       "mailtoButton": "Buka di Aplikasi Email",
       "mailtoUnavailable": "Alamat email langsung belum dikonfigurasi di src/content/profile.ts.",
       "genericError": "Terjadi kendala saat mengirim pesan. Silakan coba beberapa saat lagi."

@@ -3,6 +3,7 @@ import { ArrowRight, Compass, MapPin, Sparkles, Target } from "lucide-react";
 import { profile } from "@/content/profile";
 import { journeyMilestones } from "@/content/journey";
 import { pickLocale, type Dictionary, type Locale } from "@/i18n/config";
+import { withBasePath } from "@/lib/utils";
 import { Reveal } from "@/components/animations/Reveal";
 import { MagneticButton } from "@/components/animations/MagneticButton";
 import { SectionHeader } from "@/components/layout/SectionHeader";
@@ -37,7 +38,7 @@ export function AboutContent({ locale, dict }: AboutContentProps) {
           <div className="surface-card overflow-hidden rounded-3xl">
             <div className="relative aspect-[4/4.3] w-full overflow-hidden bg-[#0F1624]">
               <Image
-                src={profile.profileImage}
+                src={withBasePath(profile.profileImage)}
                 alt={`${profile.fullName} portrait`}
                 fill
                 priority

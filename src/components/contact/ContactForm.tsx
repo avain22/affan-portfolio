@@ -17,7 +17,7 @@ import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 import { profile } from "@/content/profile";
 import { pickLocale, type Dictionary, type Locale } from "@/i18n/config";
 import { contactFormSchema, type ContactFormValues } from "@/lib/validation";
-import { isConfiguredUrl, isConfiguredValue } from "@/lib/utils";
+import { isConfiguredUrl, isConfiguredValue, withBasePath } from "@/lib/utils";
 import { MagneticButton } from "@/components/animations/MagneticButton";
 
 interface ContactFormProps {
@@ -96,8 +96,16 @@ export function ContactForm({ locale, dict }: ContactFormProps) {
   const onSubmit = async (values: ContactFormValues) => {
     setSubmitState({ status: "submitting" });
 
+    if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "true") {
+      setSubmitState({
+        status: "unconfigured",
+        mailtoHref: buildMailtoHref(values),
+      });
+      return;
+    }
+
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch(withBasePath("/api/contact"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -118,7 +126,7 @@ export function ContactForm({ locale, dict }: ContactFormProps) {
         return;
       }
 
-      if (payload.code === "EMAIL_NOT_CONFIGURED") {
+      if (payload.code === "EMAIL_NOT_CONFIGURED" || response.status === 404 || response.status === 405) {
         setSubmitState({
           status: "unconfigured",
           mailtoHref: buildMailtoHref(values),
@@ -132,8 +140,8 @@ export function ContactForm({ locale, dict }: ContactFormProps) {
       });
     } catch {
       setSubmitState({
-        status: "error",
-        message: dict.contact.form.genericError,
+        status: "unconfigured",
+        mailtoHref: buildMailtoHref(values),
       });
     }
   };

@@ -48,21 +48,24 @@ export function Navbar({ locale, dict }: NavbarProps) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileOpen]);
 
+  const normalizedPathname = pathname.replace(/\/+$/, "") || "/";
+
   const isActive = (href: string) => {
-    if (href === `/${locale}`) {
-      return pathname === `/${locale}` || pathname === `/${locale}/`;
+    const normalizedHref = href.replace(/\/+$/, "") || "/";
+    if (normalizedHref === `/${locale}`) {
+      return normalizedPathname === `/${locale}`;
     }
-    if (href === `/${locale}/about` && pathname.startsWith(`/${locale}/journey`)) {
+    if (normalizedHref === `/${locale}/about` && normalizedPathname.startsWith(`/${locale}/journey`)) {
       return true;
     }
-    return pathname === href || pathname.startsWith(`${href}/`);
+    return normalizedPathname === normalizedHref || normalizedPathname.startsWith(`${normalizedHref}/`);
   };
 
   const switchLocale = (targetLocale: Locale) => {
     if (targetLocale === locale) return;
     persistLocalePreference(targetLocale);
 
-    const strippedPath = pathname.replace(/^\/(en|id)(?=\/|$)/, "");
+    const strippedPath = normalizedPathname.replace(/^\/(en|id)(?=\/|$)/, "");
     const destination = `/${targetLocale}${strippedPath || ""}`;
     router.push(destination);
   };

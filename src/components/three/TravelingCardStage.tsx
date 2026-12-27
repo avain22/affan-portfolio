@@ -17,6 +17,7 @@ import {
   type DynamicCardFace,
 } from "@/content/cardDeck";
 import type { Locale } from "@/i18n/config";
+import { withBasePath } from "@/lib/utils";
 
 interface SlotNode {
   sectionId: string;
@@ -324,7 +325,7 @@ function CardFaceVisual({
         <div className="relative z-10 my-3.5 flex flex-1 flex-col justify-between">
           <div className="relative aspect-[4/4.25] w-full overflow-hidden rounded-2xl border border-[#38BDF8]/30 bg-[#090D16]">
             <Image
-              src={profile.profileImage}
+              src={withBasePath(profile.profileImage)}
               alt={`${profile.fullName} portrait`}
               fill
               priority

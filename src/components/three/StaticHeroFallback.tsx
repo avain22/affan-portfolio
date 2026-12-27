@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { profile } from "@/content/profile";
+import { withBasePath } from "@/lib/utils";
 
 export function StaticHeroFallback() {
   return (
@@ -18,7 +19,7 @@ export function StaticHeroFallback() {
 
         <div className="relative mt-2.5 aspect-[4/4.4] w-full overflow-hidden rounded-2xl border border-[#38BDF8]/25 bg-[#090D16]">
           <Image
-            src={profile.profileImage}
+            src={withBasePath(profile.profileImage)}
             alt={`${profile.fullName} portrait`}
             fill
             priority
@@ -33,13 +34,13 @@ export function StaticHeroFallback() {
             {profile.brandMark}
           </p>
           <p className="mt-0.5 text-xs text-[#94A3B8]">
-            Informatics Student · Software &amp; Data
+            Affan Mangi L · Telkom University &apos;25
           </p>
         </div>
 
         <div className="mt-3.5 flex items-center justify-between border-t border-[#94A3B8]/18 pt-2.5 font-mono-tech text-[10px] tracking-[0.14em] uppercase">
           <span className="text-[#38BDF8]">STATUS: OPEN</span>
-          <span className="text-[#F3F6FC]">INDONESIA</span>
+          <span className="text-[#F3F6FC]">BANDUNG, ID</span>
         </div>
       </div>
     </div>

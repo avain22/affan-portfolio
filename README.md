@@ -53,8 +53,7 @@ Copy `.env.example` to `.env.local` (never commit `.env.local` to GitHub):
 | `CONTACT_FROM_EMAIL` | Verified sender address in Resend |
 | `CONTACT_TO_EMAIL` | Destination inbox (`affanmangi22@gmail.com`) |
 
-## Deploy to Vercel
+## Live Website & Deployment
 
-1. Import this repository (`avain22/affan-portfolio`) at [vercel.com/new](https://vercel.com/new).
-2. Add environment variables from `.env.example` under **Project Settings → Environment Variables**.
-3. Deploy — every future `git push` to `main` triggers automatic CI verification and Vercel deployment.
+- **Live (GitHub Pages):** [https://avain22.github.io/affan-portfolio/](https://avain22.github.io/affan-portfolio/) (auto-deployed via `.github/workflows/pages.yml` on every push to `main`).
+- **Optional Full-Stack Deploy (Vercel):** Import `avain22/affan-portfolio` at [vercel.com/new](https://vercel.com/new) and add the environment variables from `.env.example` under **Project Settings → Environment Variables** to enable server-side Resend delivery on `/api/contact`.
