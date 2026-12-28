@@ -711,7 +711,7 @@ export const projects: ProjectEntry[] = [
     },
     links: {
       github: "https://github.com/avain22/sistem-manajemen-wifi-cerdas",
-      liveDemo: null,
+      liveDemo: "https://avain22.github.io/sistem-manajemen-wifi-cerdas/",
     },
   },
   {
