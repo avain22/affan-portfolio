@@ -444,8 +444,10 @@ function AlgorithmVisualizerDemo({ isHero }: { isHero: boolean }) {
     >
       <div className="flex w-full max-w-[560px] flex-col gap-2.5 rounded-xl border border-[#3B82F6]/38 bg-[#0C1426]/95 p-3 shadow-lg sm:p-4">
         <div className="flex items-center justify-between font-mono-tech text-[9px]">
-          <span className="text-[#38BDF8]">C++ // SORT &amp; TREE STEPPER</span>
-          <span className="text-[#93C5FD]">O(n log n)</span>
+          <span className="text-[#38BDF8]">C++17 // STRUKTUR DATA STEPPER</span>
+          <span className="rounded-full bg-emerald-500/20 px-1.5 py-0.5 text-[8px] font-bold text-emerald-300">
+            LIVE · 71 TESTS
+          </span>
         </div>
 
         <div className={cn("flex items-end justify-center gap-2 pt-2", isHero ? "h-40 sm:h-48" : "h-24")}>

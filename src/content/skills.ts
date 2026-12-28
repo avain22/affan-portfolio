@@ -32,6 +32,7 @@ export const skillCategories: SkillCategory[] = [
         relatedProjectSlugs: [
           "waste-image-classification-efficientnet",
           "smart-wifi-management-system",
+          "algorithm-learning-platform",
           "telu-pseudocode-extension",
           "photo-sorter-telegram-bot",
           "affan-personal-portfolio",
@@ -50,10 +51,10 @@ export const skillCategories: SkillCategory[] = [
       {
         id: "cpp",
         name: { en: "C++", id: "C++" },
-        stage: "developing",
+        stage: "practical",
         note: {
-          en: "Applied in pure C++17 pointer-based Multi Linked List (MLL-01), recursive BST, and algorithmic problem solving.",
-          id: "Diterapkan pada proyek C++17 murni berbasis pointer Multi Linked List (MLL-01), BST rekursif, dan pemecahan masalah algoritmik.",
+          en: "Applied in a pure C++17 pointer-based Multi Linked List & recursive BST capstone plus a 71-test C++17 Struktur Data reference library (sorting, searching, SLL, stack, queue, BST, graph).",
+          id: "Diterapkan pada proyek C++17 murni Multi Linked List & BST rekursif serta pustaka referensi C++17 Struktur Data dengan 71 unit test (sorting, searching, SLL, stack, queue, BST, graf).",
         },
         relatedProjectSlugs: ["volunteer-management-cpp", "algorithm-learning-platform"],
       },
@@ -180,7 +181,7 @@ export const skillCategories: SkillCategory[] = [
           en: "Implementing responsive layouts, interactive components, and modern Next.js / TypeScript web pages.",
           id: "Mengimplementasikan tata letak responsif, komponen interaktif, dan halaman web Next.js / TypeScript modern.",
         },
-        relatedProjectSlugs: ["waste-image-classification-efficientnet", "affan-personal-portfolio", "smart-wifi-management-system"],
+        relatedProjectSlugs: ["waste-image-classification-efficientnet", "algorithm-learning-platform", "affan-personal-portfolio", "smart-wifi-management-system"],
       },
       {
         id: "ui-ux",
@@ -200,7 +201,7 @@ export const skillCategories: SkillCategory[] = [
           en: "Typography, spacing, contrast, and minimalist layout systems for modern digital products.",
           id: "Tipografi, ritme ruang, kontras, dan sistem tata letak minimalis untuk produk digital modern.",
         },
-        relatedProjectSlugs: ["waste-image-classification-efficientnet", "affan-personal-portfolio", "smart-wifi-management-system"],
+        relatedProjectSlugs: ["waste-image-classification-efficientnet", "algorithm-learning-platform", "affan-personal-portfolio", "smart-wifi-management-system"],
       },
     ],
   },

@@ -153,7 +153,7 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
     en: {
       eyebrow: "SELECTED WORK // CODE",
       headline: "PROJECTS",
-      subline: "Shipped builds & honest concept stages.",
+      subline: "8 completed builds across web, AI, data & C++.",
       terminalTitle: "latihan.alg → main.go",
       terminalLines: [
         "program TelUPseudo",
@@ -163,16 +163,16 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
       terminalRows: [
         { label: "Waste AI (1st FORTRAN)", badge: "ONNX", tone: "emerald" },
         { label: "Smart WiFi & Olist RCA", badge: "LIVE", tone: "emerald" },
-        { label: "VS Code Ext, Bot & C++", badge: "DONE", tone: "emerald" },
+        { label: "Struktur Data Visualizer", badge: "C++17", tone: "emerald" },
       ],
-      highlights: ["Waste AI (1st FORTRAN '26)", "Smart WiFi & Olist RCA", "VS Code Ext & 3D Web"],
+      highlights: ["Waste AI (1st FORTRAN '26)", "Smart WiFi & Olist RCA", "Struktur Data & C++17 Lab"],
       footerLeft: "8 INITIATIVES",
-      footerRight: "7 SHIPPED",
+      footerRight: "8 SHIPPED",
     },
     idLocale: {
       eyebrow: "INISIATIF PILIHAN // KODE",
       headline: "PROYEK",
-      subline: "7 karya nyata selesai & 1 konsep transparan.",
+      subline: "8 karya nyata selesai di web, AI, data & C++.",
       terminalTitle: "latihan.alg → main.go",
       terminalLines: [
         "program TelUPseudo",
@@ -182,11 +182,11 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
       terminalRows: [
         { label: "Pilah Sampah (Juara 1)", badge: "ONNX", tone: "emerald" },
         { label: "WiFi Cerdas & RCA Olist", badge: "LIVE", tone: "emerald" },
-        { label: "VS Code, Bot & C++ STD", badge: "SELESAI", tone: "emerald" },
+        { label: "Visualizer Struktur Data", badge: "C++17", tone: "emerald" },
       ],
-      highlights: ["Pilah Sampah (Juara 1)", "WiFi Cerdas & RCA Olist", "Ekstensi VS Code & Web 3D"],
+      highlights: ["Pilah Sampah (Juara 1)", "WiFi Cerdas & RCA Olist", "Visualizer Struktur Data C++17"],
       footerLeft: "8 INISIATIF",
-      footerRight: "7 SELESAI",
+      footerRight: "8 SELESAI",
     },
   },
   "home-explore": {
@@ -375,7 +375,7 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
     en: {
       eyebrow: "PROJECTS // CODE BLUEPRINT",
       headline: "SHOWCASE",
-      subline: "Completed builds & transparent concepts.",
+      subline: "8 completed builds with live demos & source.",
       terminalTitle: "telu-pseudocode.alg",
       terminalLines: [
         "program TelUPseudo",
@@ -385,16 +385,16 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
       terminalRows: [
         { label: "Waste AI (1st FORTRAN)", badge: "ONNX", tone: "emerald" },
         { label: "WiFi SaaS, RCA & Tools", badge: "DONE", tone: "emerald" },
-        { label: "1 Upcoming Concept", badge: "PLAN", tone: "sky" },
+        { label: "Struktur Data C++17 Lab", badge: "LIVE", tone: "emerald" },
       ],
-      highlights: ["7 Completed Builds", "1st Place FORTRAN 2026 AI", "1 Roadmap Concept"],
+      highlights: ["8 Completed Builds", "1st Place FORTRAN 2026 AI", "5 Live Web Demos"],
       footerLeft: "8 PROJECTS",
-      footerRight: "7 COMPLETED",
+      footerRight: "8 COMPLETED",
     },
     idLocale: {
       eyebrow: "PROYEK // BLUEPRINT KODE",
       headline: "KATALOG",
-      subline: "7 karya selesai & 1 konsep transparan.",
+      subline: "8 karya selesai dengan demo live & kode sumber.",
       terminalTitle: "telu-pseudocode.alg",
       terminalLines: [
         "program TelUPseudo",
@@ -404,11 +404,11 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
       terminalRows: [
         { label: "Pilah Sampah (Juara 1)", badge: "ONNX", tone: "emerald" },
         { label: "WiFi SaaS, RCA & Bot", badge: "SELESAI", tone: "emerald" },
-        { label: "1 Rencana Konsep", badge: "KONSEP", tone: "sky" },
+        { label: "Visualizer Struktur Data", badge: "LIVE", tone: "emerald" },
       ],
-      highlights: ["7 Karya Selesai", "Juara 1 FORTRAN 2026 AI", "1 Konsep Roadmap"],
+      highlights: ["8 Karya Selesai", "Juara 1 FORTRAN 2026 AI", "5 Demo Web Live"],
       footerLeft: "8 PROYEK",
-      footerRight: "7 SELESAI",
+      footerRight: "8 SELESAI",
     },
   },
   "projects-grid": {
@@ -422,7 +422,7 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
       headline: "DEEP DIVES",
       subline: "Every card opens an 11-part technical breakdown.",
       bentoTiles: [
-        { label: "SHIPPED", value: "7 Working" },
+        { label: "SHIPPED", value: "8 Working" },
         { label: "AWARD", value: "1st FORTRAN" },
         { label: "AI & DATA", value: "ONNX · RCA" },
         { label: "LIVE WEB", value: "GitHub Pages" },
@@ -437,7 +437,7 @@ const staticCardDefs: Record<string, LocalizedCardDef> = {
       headline: "DETAIL",
       subline: "Klik kartu proyek untuk uraian teknis lengkap.",
       bentoTiles: [
-        { label: "RILIS", value: "7 Karya" },
+        { label: "RILIS", value: "8 Karya" },
         { label: "PRESTASI", value: "Juara 1 '26" },
         { label: "AI & DATA", value: "ONNX · RCA" },
         { label: "WEB LIVE", value: "GitHub Pages" },
