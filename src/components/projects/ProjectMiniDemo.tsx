@@ -446,7 +446,7 @@ function AlgorithmVisualizerDemo({ isHero }: { isHero: boolean }) {
         <div className="flex items-center justify-between font-mono-tech text-[9px]">
           <span className="text-[#38BDF8]">C++17 // STRUKTUR DATA STEPPER</span>
           <span className="rounded-full bg-emerald-500/20 px-1.5 py-0.5 text-[8px] font-bold text-emerald-300">
-            LIVE · 71 TESTS
+            LIVE · 108 C++ TESTS
           </span>
         </div>
 

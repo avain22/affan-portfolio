@@ -725,8 +725,8 @@ export const projects: ProjectEntry[] = [
     category: "academic-projects",
     status: "completed",
     shortDescription: {
-      en: "An interactive Algorithm & Data Structure visualizer (Next.js + TypeScript + Tailwind CSS) with deterministic stepping, synchronized C++17 line highlighting, bilingual EN/ID UI, and a strict 71-test C++17 reference library aligned with Telkom University's Data Structures Lab.",
-      id: "Platform visualisasi Struktur Data & Algoritma interaktif (Next.js + TypeScript + Tailwind CSS) dengan stepper deterministik, sinkronisasi highlight baris kode C++17, antarmuka dwibahasa EN/ID, serta pustaka referensi C++17 (71 unit test) selaras Modul Praktikum Struktur Data Telkom University.",
+      en: "Complete interactive Data Structures & Algorithms visualizer (Next.js + TypeScript + Tailwind CSS) covering the entire Telkom University CDK2AAB4 syllabus—Pointer/ADT, SLL, DLL, CLL, Multi Linked List (MLL), Stack, Queue, Priority Queue, BST (4-case Delete + Level-Order), Graph (BFS/DFS/Topological Sort + Matrices), and Sorting/Searching—backed by 11 strict C++17 headers and 108 automated unit tests.",
+      id: "Platform visualisasi Struktur Data & Algoritma interaktif lengkap (Next.js + TypeScript + Tailwind CSS) mencakup seluruh silabus CDK2AAB4 Telkom University—Pointer/ADT, SLL, DLL, CLL, Multi Linked List (MLL), Stack, Queue, Priority Queue, BST (Delete 4 kasus + Level-Order), Graph (BFS/DFS/Topological Sort + Matriks), dan Sorting/Searching—didukung 11 header C++17 ketat dan 108 unit test otomatis.",
     },
     technologies: [
       "Next.js",
@@ -743,8 +743,8 @@ export const projects: ProjectEntry[] = [
     },
     details: {
       overview: {
-        en: "An interactive Computer Science learning platform engineered for S1 Informatics coursework at Telkom University—combining a static-exported Next.js/React visualizer with a strict header-only C++17 reference library aligned with Modul Praktikum Struktur Data (IF REG 2627-1). Students can step forward and backward deterministically through Sorting, Searching, Singly Linked List, Stack, Queue, Binary Search Tree, and Graph (BFS/DFS) operations while watching real-time comparison/swap counters and synchronized C++17 code highlighting.",
-        id: "Platform pembelajaran Ilmu Komputer interaktif yang dirancang selaras dengan Modul Praktikum Struktur Data S1 Informatika Universitas Telkom (IF REG 2627-1)—memadukan web visualizer Next.js/React static export dengan pustaka referensi C++17 header-only yang ketat. Mahasiswa dapat menelusuri eksekusi Sorting, Searching, Singly Linked List, Stack, Queue, Binary Search Tree, dan Graph (BFS/DFS) secara deterministik maju-mundur lengkap dengan counter perbandingan/swap real-time dan highlight baris kode C++17 tersinkronisasi.",
+        en: "A complete interactive Computer Science learning platform covering the entire CDK2AAB4 Data Structures lecture slides (Slide 01–08) and Lab Modules (Modul 1–14) at Telkom University—combining a static-exported Next.js/React visualizer with 11 strict header-only C++17 implementations. Learners can step forward and backward deterministically through Pointer & ADT, Singly/Doubly/Circular/Multi Linked Lists (1-N & M-N), Stack, Queue, Min-Priority Queue, Binary Search Tree (4-case Delete + DFS/BFS Traversals), Graph (BFS/DFS/Topological Sort + Adjacency/Incidence Matrices), and Sorting/Searching while watching real-time metrics and synchronized C++17 code highlighting.",
+        id: "Platform pembelajaran Ilmu Komputer interaktif yang mencakup keseluruhan Slide Perkuliahan CDK2AAB4 (Slide 01–08) dan Modul Praktikum Struktur Data (Modul 1–14) Universitas Telkom—memadukan web visualizer Next.js/React static export dengan 11 implementasi pustaka referensi C++17 header-only. Mahasiswa dapat menelusuri Pointer & ADT, Singly/Doubly/Circular/Multi Linked List (1-N & M-N), Stack, Queue, Min-Priority Queue, Binary Search Tree (Delete 4-Kasus + Traversal DFS/BFS), Graph (BFS/DFS/Topological Sort + Matriks Adjacency/Incidence), dan Sorting/Searching secara deterministik lengkap dengan highlight kode C++17 tersinkronisasi.",
       },
       problemStatement: {
         en: "Fundamental topics like sorting partitions, binary search elimination, pointer manipulation in linked lists/stacks/queues, recursive BST traversals, and graph frontier structures are typically taught via static slides—making it harder for learners to connect C++ code lines directly to runtime memory and complexity behavior.",
@@ -752,16 +752,16 @@ export const projects: ProjectEntry[] = [
       },
       objectives: {
         en: [
-          "Build 4 complete interactive modules: Sorting (Bubble, Insertion, Selection, Merge, Quick), Searching (Linear, Binary), Data Structures (Singly Linked List, Stack, Queue, BST Insert/Search/In/Pre/Post-Order), and Graph Traversal (BFS & DFS with live Queue/Stack frontier).",
+          "Cover 100% of Telkom University's CDK2AAB4 syllabus across 6 interactive tabs: Pointer & ADT (Slide 01), Linked Lists & Multi Linked List (SLL, DLL, CLL, MLL 1-N/M-N — Slides 02, 03, 06), Stack/Queue/Priority Queue (Slides 04–05), BST with 4-case Delete & Level-Order BFS (Slide 07), Graph BFS/DFS/Topological Sort + Matrices (Slide 08), and 5 Sorting + 2 Searching algorithms.",
           "Provide deterministic playback controls (Play, Pause, Step Forward/Backward, scrubber slider, Reset, 0.25x–4x speed, keyboard shortcuts) synced line-by-line with syntax-highlighted C++17 code.",
           "Include Big-O complexity cards (Best/Average/Worst Time & Space), bilingual EN/ID switching, and Dark/Light themes in a static export ready for GitHub Pages.",
-          "Ship a standalone C++17 reference library (`cpp/`) compiling cleanly under `g++ -Wall -Wextra -Wpedantic -std=c++17` with automated unit tests and GitHub Actions CI/CD.",
+          "Ship a complete 11-header C++17 reference library (`cpp/`) compiling cleanly under `g++ -Wall -Wextra -Wpedantic -std=c++17` with 108 automated unit tests and GitHub Actions CI/CD.",
         ],
         id: [
-          "Membangun 4 modul interaktif lengkap: Sorting (Bubble, Insertion, Selection, Merge, Quick), Searching (Linear, Binary), Struktur Data (Singly Linked List, Stack, Queue, BST Insert/Search/In/Pre/Post-Order), dan Graph Traversal (BFS & DFS dengan inspektor Queue/Stack real-time).",
+          "Mencakup 100% silabus CDK2AAB4 Telkom University pada 6 tab interaktif: Pointer & ADT (Slide 01), Linked List & Multi Linked List (SLL, DLL, CLL, MLL 1-N/M-N — Slide 02, 03, 06), Stack/Queue/Priority Queue (Slide 04–05), BST dengan Delete 4 kasus & Level-Order BFS (Slide 07), Graph BFS/DFS/Topological Sort + Matriks (Slide 08), serta 5 Sorting + 2 Searching.",
           "Menyediakan kontrol stepper deterministik (Play, Pause, Step Maju/Mundur, scrubber slider, Reset, kecepatan 0.25x–4x, shortcut keyboard) yang tersinkronisasi baris demi baris dengan kode C++17.",
           "Menyertakan kartu analisis kompleksitas Big-O (Best/Average/Worst Time & Space), mode dwibahasa EN/ID, serta Mode Gelap/Terang pada ekspor statis siap GitHub Pages.",
-          "Menyediakan pustaka referensi C++17 mandiri (`cpp/`) yang lulus kompilasi ketat `g++ -Wall -Wextra -Wpedantic -std=c++17` beserta unit test otomatis dan CI/CD GitHub Actions.",
+          "Menyediakan 11 header pustaka referensi C++17 mandiri (`cpp/`) yang lulus kompilasi ketat `g++ -Wall -Wextra -Wpedantic -std=c++17` beserta 108 unit test otomatis dan CI/CD GitHub Actions.",
         ],
       },
       proposedSolution: {
@@ -770,33 +770,33 @@ export const projects: ProjectEntry[] = [
       },
       technicalApproach: {
         en: [
-          "Pure Deterministic Trace Engines (`src/engines/*`): Every algorithm and structure mutation emits an immutable step array recording exact indices, pointer states, BST/Graph snapshots, cumulative comparisons/swaps, bilingual step messages, and 1-indexed C++ active lines.",
-          "Synchronized UI & Playback (`src/hooks/useStepper.ts`, `src/components/CodePanel.tsx`): Keyboard-accessible playback engine (`Space`, `←`, `→`, `R`) coupled with a lightweight C++17 syntax highlighter and responsive SVG canvases for BST and Graph (including Tel-U Modul 14 A–H preset).",
-          "Strict C++17 Reference Library (`cpp/include/*`): 7 clean header-only RAII implementations (`sorting.hpp`, `searching.hpp`, `linked_list.hpp`, `stack.hpp`, `queue.hpp`, `bst.hpp`, `graph.hpp`) verified by a zero-dependency C++17 test runner (`cpp/tests/test_all.cpp`).",
-          "Dual CI/CD Pipelines (`.github/workflows/ci.yml`, `deploy-pages.yml`): Automatically runs TypeScript strict checks, Vitest engine tests, Next.js static export (`NEXT_PUBLIC_BASE_PATH=/struktur-data`), `g++ -Wall -Wextra -Wpedantic -std=c++17` compilation/tests, and GitHub Pages deployment.",
+          "Pure Deterministic Trace Engines (`src/engines/*`): Every algorithm and structure operation emits an immutable step array recording RAM addresses, pointer re-links, 2D MLL parent-child states, BST/Graph snapshots, indegree maps, cumulative metrics, bilingual narratives, and 1-indexed C++17 active lines.",
+          "Full-Syllabus Interactive Canvases (`src/components/visualizers/*`): Bespoke visualizers for RAM Pointer/ADT lab, SLL/DLL/CLL/MLL (1-N Pegawai→Anak & M-N Mahasiswa→MK with cascade parent deletion), Stack/Queue/Priority Queue, BST (4-case Delete + Level-Order BFS), Graph (BFS/DFS/Kahn Topological Sort + live Adjacency/Incidence Matrices), and Sorting/Searching.",
+          "Strict 11-Header C++17 Reference Library (`cpp/include/*`): RAII implementations for `pointer_adt`, `sorting`, `searching`, `linked_list`, `doubly_linked_list`, `circular_linked_list`, `multi_linked_list`, `stack`, `queue`, `priority_queue`, `bst`, and `graph` verified by `cpp/tests/test_all.cpp`.",
+          "Dual CI/CD Pipelines (`.github/workflows/ci.yml`, `deploy-pages.yml`): Automatically runs TypeScript strict checks, Vitest engine suites, Next.js static export (`NEXT_PUBLIC_BASE_PATH=/struktur-data`), `g++ -Wall -Wextra -Wpedantic -std=c++17` compilation/tests, and GitHub Pages deployment.",
         ],
         id: [
-          "Trace Engine Deterministik Murni (`src/engines/*`): Setiap algoritma dan operasi struktur data menghasilkan array langkah immutable berisi indeks, status pointer, snapshot BST/Graf, total perbandingan/swap, narasi dwibahasa, serta nomor baris kode C++ aktif.",
-          "Antarmuka & Playback Tersinkronisasi (`src/hooks/useStepper.ts`, `src/components/CodePanel.tsx`): Pengendali stepper dengan shortcut keyboard (`Space`, `←`, `→`, `R`), syntax highlighter C++17 ringan, dan kanvas SVG responsif untuk BST serta Graf (termasuk preset Modul 14 Tel-U A–H).",
-          "Pustaka Referensi C++17 Ketat (`cpp/include/*`): 7 implementasi header-only RAII bersih (`sorting.hpp`, `searching.hpp`, `linked_list.hpp`, `stack.hpp`, `queue.hpp`, `bst.hpp`, `graph.hpp`) yang diuji runner unit test mandiri (`cpp/tests/test_all.cpp`).",
+          "Trace Engine Deterministik Murni (`src/engines/*`): Setiap algoritma dan operasi struktur data menghasilkan array langkah immutable berisi alamat RAM, tautan pointer, state 2D MLL induk-anak, snapshot BST/Graf, peta indegree, metrik kumulatif, narasi dwibahasa, serta nomor baris kode C++17 aktif.",
+          "Kanvas Interaktif Silabus Penuh (`src/components/visualizers/*`): Visualizer khusus untuk lab Pointer/ADT RAM, SLL/DLL/CLL/MLL (1-N Pegawai→Anak & M-N Mahasiswa→MK dengan hapus induk cascade), Stack/Queue/Priority Queue, BST (Delete 4-Kasus + Level-Order BFS), Graph (BFS/DFS/Topological Sort Kahn + Matriks Adjacency/Incidence live), dan Sorting/Searching.",
+          "Pustaka Referensi 11 Header C++17 Ketat (`cpp/include/*`): Implementasi RAII untuk `pointer_adt`, `sorting`, `searching`, `linked_list`, `doubly_linked_list`, `circular_linked_list`, `multi_linked_list`, `stack`, `queue`, `priority_queue`, `bst`, dan `graph` yang diuji oleh `cpp/tests/test_all.cpp`.",
           "Pipeline CI/CD Ganda (`.github/workflows/ci.yml`, `deploy-pages.yml`): Menjalankan typecheck TypeScript, unit test Vitest, build static export Next.js (`NEXT_PUBLIC_BASE_PATH=/struktur-data`), kompilasi/uji `g++ -Wall -Wextra -Wpedantic -std=c++17`, serta deploy otomatis ke GitHub Pages.",
         ],
       },
       implementation: {
-        en: "Completed end-to-end and published publicly on GitHub (`avain22/struktur-data`) with a live interactive demo hosted on GitHub Pages (`avain22.github.io/struktur-data/`). Both the web build/test suite and the C++17 compilation/test suite run green on GitHub Actions.",
-        id: "Selesai dibangun secara menyeluruh dan dipublikasikan terbuka di GitHub (`avain22/struktur-data`) dengan Live Demo interaktif di GitHub Pages (`avain22.github.io/struktur-data/`). Baik build/pengujian web maupun kompilasi/uji C++17 berjalan hijau otomatis di GitHub Actions.",
+        en: "Completed end-to-end and published publicly on GitHub (`avain22/struktur-data`) with a live interactive demo hosted on GitHub Pages (`avain22.github.io/struktur-data/`). Both the web build/test suite and the 108-test C++17 suite run green on GitHub Actions.",
+        id: "Selesai dibangun secara menyeluruh dan dipublikasikan terbuka di GitHub (`avain22/struktur-data`) dengan Live Demo interaktif di GitHub Pages (`avain22.github.io/struktur-data/`). Baik build/pengujian web maupun 108 uji C++17 berjalan hijau otomatis di GitHub Actions.",
       },
       results: {
         en: [
-          "Passed 71/71 automated C++17 unit tests across Sorting, Searching, Singly Linked List, Stack, Queue, BST, and Graph with 0 compiler warnings under `g++ -Wall -Wextra -Wpedantic -std=c++17`.",
-          "Passed 11/11 Vitest trace-engine suites verifying determinism, sorted outputs, valid C++ line bounds, BST Modul 12 metrics, and exact Tel-U Modul 14 BFS/DFS traversal orders.",
-          "Shipped a fast static export (131 kB First Load JS) live on GitHub Pages with 4 interactive DSA modules, bilingual EN/ID UI, and Dark/Light themes.",
+          "Passed 108/108 automated C++17 unit tests across Pointer/ADT, SLL, DLL, CLL, MLL (cascade delete), Stack, Queue, Priority Queue, BST (4-case Delete + Level-Order), Graph (BFS, DFS, Topological Sort + Cycle Detection + Matrices), Sorting, and Searching with 0 warnings under `g++ -Wall -Wextra -Wpedantic -std=c++17`.",
+          "Passed 14/14 Vitest trace-engine suites verifying determinism, memory pointer swaps, DLL backward traversal, MLL cascade delete, BST In-Order Successor deletion, and Slide 08_4 Topological Sort.",
+          "Shipped a complete 6-module Next.js static export live on GitHub Pages with bilingual EN/ID UI, Dark/Light themes, and synchronized C++17 code panel.",
           "Verified automated CI (Web + C++17) and continuous GitHub Pages deployment on every push to `main`.",
         ],
         id: [
-          "Lulus 71/71 unit test C++17 otomatis mencakup Sorting, Searching, Singly Linked List, Stack, Queue, BST, dan Graph dengan 0 warning di bawah `g++ -Wall -Wextra -Wpedantic -std=c++17`.",
-          "Lulus 11/11 test suite Vitest yang memverifikasi determinisme trace, hasil pengurutan, validitas baris highlight C++, metrik BST Modul 12, serta urutan BFS/DFS Modul 14 Tel-U.",
-          "Merilis static export ringan (131 kB First Load JS) live di GitHub Pages dengan 4 modul interaktif, antarmuka dwibahasa EN/ID, dan Mode Gelap/Terang.",
+          "Lulus 108/108 unit test C++17 otomatis mencakup Pointer/ADT, SLL, DLL, CLL, MLL (hapus cascade), Stack, Queue, Priority Queue, BST (Delete 4 kasus + Level-Order), Graph (BFS, DFS, Topological Sort + Deteksi Siklus + Matriks), Sorting, dan Searching dengan 0 warning di bawah `g++ -Wall -Wextra -Wpedantic -std=c++17`.",
+          "Lulus 14/14 test suite Vitest yang memverifikasi determinisme, swap pointer RAM, penelusuran mundur DLL, hapus induk cascade MLL, delete In-Order Successor BST, serta Topological Sort Slide 08_4.",
+          "Merilis static export Next.js 6 modul lengkap live di GitHub Pages dengan antarmuka dwibahasa EN/ID, Mode Gelap/Terang, dan panel kode C++17 tersinkronisasi.",
           "Memverifikasi CI otomatis (Web + C++17) serta deployment GitHub Pages berkelanjutan pada setiap push ke `main`.",
         ],
       },

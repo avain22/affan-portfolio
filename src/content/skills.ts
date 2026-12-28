@@ -53,8 +53,8 @@ export const skillCategories: SkillCategory[] = [
         name: { en: "C++", id: "C++" },
         stage: "practical",
         note: {
-          en: "Applied in a pure C++17 pointer-based Multi Linked List & recursive BST capstone plus a 71-test C++17 Struktur Data reference library (sorting, searching, SLL, stack, queue, BST, graph).",
-          id: "Diterapkan pada proyek C++17 murni Multi Linked List & BST rekursif serta pustaka referensi C++17 Struktur Data dengan 71 unit test (sorting, searching, SLL, stack, queue, BST, graf).",
+          en: "Applied in a pure C++17 pointer-based Multi Linked List & recursive BST capstone plus a 108-test C++17 Struktur Data reference library covering Pointer/ADT, SLL, DLL, CLL, MLL, Stack, Queue, Priority Queue, BST, Graph & Topological Sort.",
+          id: "Diterapkan pada proyek C++17 murni Multi Linked List & BST rekursif serta pustaka referensi C++17 Struktur Data dengan 108 unit test mencakup Pointer/ADT, SLL, DLL, CLL, MLL, Stack, Queue, Priority Queue, BST, Graph & Topological Sort.",
         },
         relatedProjectSlugs: ["volunteer-management-cpp", "algorithm-learning-platform"],
       },
