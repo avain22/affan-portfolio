@@ -121,14 +121,34 @@ export const skillCategories: SkillCategory[] = [
     id: "data-analysis",
     code: "03",
     title: {
-      en: "Data Analysis",
-      id: "Analisis Data",
+      en: "Data Analysis & Applied AI",
+      id: "Analisis Data & AI Terapan",
     },
     description: {
-      en: "Turning raw numbers into structured observations using statistical reasoning and analytical tools.",
-      id: "Mengubah angka mentah menjadi pengamatan terstruktur menggunakan penalaran statistik dan alat analitis.",
+      en: "Turning raw data and images into validated insights and browser-ready models using statistical reasoning and deep learning.",
+      id: "Mengubah data mentah dan citra menjadi wawasan tervalidasi serta model siap pakai lewat penalaran statistik dan deep learning.",
     },
     items: [
+      {
+        id: "pytorch-cv",
+        name: { en: "PyTorch, Computer Vision & ONNX", id: "PyTorch, Computer Vision & ONNX" },
+        stage: "practical",
+        note: {
+          en: "Two-stage EfficientNet-B0 transfer learning, leakage-free dataset auditing, TTA, and live client-side ONNX Runtime Web deployment (1st Place FORTRAN 2026).",
+          id: "Transfer learning EfficientNet-B0 dua tahap, audit dataset anti-bocor, TTA, serta deploy ONNX Runtime Web langsung di browser (Juara 1 FORTRAN 2026).",
+        },
+        relatedProjectSlugs: ["waste-image-classification-efficientnet"],
+      },
+      {
+        id: "statistics",
+        name: { en: "Statistics", id: "Statistika" },
+        stage: "practical",
+        note: {
+          en: "Applied Welch's t-test, Mann-Whitney U, Pearson/Spearman correlations, Chi-Square tests, RFM, and volume-vs-price decomposition on 99.4K real e-commerce orders.",
+          id: "Menerapkan Welch's t-test, Mann-Whitney U, korelasi Pearson/Spearman, uji Chi-Square, RFM, dan dekomposisi volume vs harga pada 99,4 ribu pesanan nyata.",
+        },
+        relatedProjectSlugs: ["sales-data-analysis"],
+      },
       {
         id: "r-lang",
         name: { en: "R", id: "R" },
@@ -146,16 +166,6 @@ export const skillCategories: SkillCategory[] = [
         note: {
           en: "Data cleaning, structured tables, formulas, and clear reporting layouts.",
           id: "Pembersihan data, tabel terstruktur, formula, serta tata letak pelaporan yang rapi.",
-        },
-        relatedProjectSlugs: ["sales-data-analysis"],
-      },
-      {
-        id: "statistics",
-        name: { en: "Statistics", id: "Statistika" },
-        stage: "developing",
-        note: {
-          en: "Applied Welch's t-test, Mann-Whitney U, Pearson/Spearman correlations, Chi-Square tests, RFM, and volume-vs-price decomposition on real e-commerce data.",
-          id: "Menerapkan Welch's t-test, Mann-Whitney U, korelasi Pearson/Spearman, uji Chi-Square, RFM, dan dekomposisi volume vs harga pada data e-commerce nyata.",
         },
         relatedProjectSlugs: ["sales-data-analysis"],
       },
@@ -191,7 +201,7 @@ export const skillCategories: SkillCategory[] = [
           en: "Structuring intuitive user flows, progressive disclosure in interactive menus, and clear information hierarchy.",
           id: "Menyusun alur pengguna yang intuitif, progressive disclosure pada menu interaktif, dan hierarki informasi yang jelas.",
         },
-        relatedProjectSlugs: ["affan-personal-portfolio", "photo-sorter-telegram-bot", "telu-pseudocode-extension"],
+        relatedProjectSlugs: ["affan-personal-portfolio", "algorithm-learning-platform", "photo-sorter-telegram-bot", "telu-pseudocode-extension"],
       },
       {
         id: "web-design",
@@ -235,7 +245,7 @@ export const skillCategories: SkillCategory[] = [
           en: "Solving real constraints—such as zero-disk cloud photo sorting and syntax-grammar edge cases—methodically.",
           id: "Menyelesaikan kendala nyata—seperti sortir foto cloud tanpa disk lokal dan kasus tepi syntax grammar—secara metodis.",
         },
-        relatedProjectSlugs: ["volunteer-management-cpp", "photo-sorter-telegram-bot", "telu-pseudocode-extension", "smart-wifi-management-system"],
+        relatedProjectSlugs: ["waste-image-classification-efficientnet", "smart-wifi-management-system", "volunteer-management-cpp", "photo-sorter-telegram-bot", "telu-pseudocode-extension"],
       },
       {
         id: "communication",

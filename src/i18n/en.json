@@ -14,7 +14,7 @@
       },
       "projects": {
         "title": "Projects | Affan Mangi L",
-        "description": "Explore Affan Mangi L's completed software builds, collaborative developer tools, automation bots, and planned technical initiatives."
+        "description": "Explore Affan Mangi L's 8 completed builds across AI/computer vision, multi-tenant SaaS, data analytics, developer tools, and C++17 systems."
       },
       "skills": {
         "title": "Skills | Affan Mangi L",
@@ -65,8 +65,8 @@
   "home": {
     "positioningLabel": "Personal Positioning",
     "featuredProjectsEyebrow": "Selected Initiatives",
-    "featuredProjectsTitle": "Working Builds & Concepts",
-    "featuredProjectsSubtitle": "Real shipped tools—from a 3-person VS Code extension to a zero-disk Google Drive Telegram bot—paired transparently with upcoming concepts.",
+    "featuredProjectsTitle": "Working Builds & Case Studies",
+    "featuredProjectsSubtitle": "8 completed engineering & analytical builds—from a 1st Place FORTRAN 2026 EfficientNet-B0 AI classifier and Multi-Tenant Smart WiFi SaaS to Olist RCA, C++17 visualizers, VS Code tooling, and cloud bots.",
     "viewAllProjects": "View All Projects",
     "pillarsEyebrow": "Core Focus",
     "pillarsTitle": "How I Approach Technology",
@@ -103,26 +103,26 @@
     "eyebrow": "About Me",
     "title": "Curiosity-Driven, Solution-Oriented.",
     "paragraphs": [
-      "I'm Affan Mangi L, an Informatics student at Telkom University (Class of 2025) in Bandung with a strong interest in technology, analytical thinking, and software development.",
-      "I enjoy exploring how technology can solve real-world problems, improve efficiency, and create meaningful opportunities—from building collaborative developer tools to automating workflows.",
-      "My journey is driven by curiosity, continuous learning, and the desire to turn ideas into practical solutions."
+      "I'm Affan Mangi L, an Informatics student at Telkom University (Class of 2025) in Bandung with a strong interest in software engineering, analytical thinking, and practical AI/data systems.",
+      "I enjoy turning real problems into working software—ranging from a 1st Place (TOP 1 Mini Paper) FORTRAN 2026 EfficientNet-B0 waste classifier running in-browser via ONNX to multi-tenant SaaS backends, e-commerce root cause analytics, C++17 data structure visualizers, collaborative VS Code extensions, and zero-disk cloud automation bots.",
+      "My journey is driven by curiosity, continuous learning, organizational leadership, and the discipline to build solutions that are measurable and genuinely useful."
     ],
     "philosophyLabel": "Personal Philosophy",
     "philosophyQuote": "Learn continuously. Think critically. Build something meaningful.",
     "backgroundTitle": "Academic Background",
-    "backgroundBody": "Currently pursuing Informatics at Telkom University (Class of 2025) in Bandung, focusing on programming fundamentals, structured problem-solving, databases, and software systems. Beyond coursework, I contribute to student leadership at HIMAMIRA (Public Relations & Head of Sponsorship Division), learn leadership and entrepreneurial thinking in HIPMI, and collaborate on practical software projects.",
+    "backgroundBody": "Currently pursuing Informatics at Telkom University (Class of 2025) in Bandung—awarded 1st Place (TOP 1 Mini Paper, DSIS track) at FORTRAN 2026—while focusing on software systems, data structures, databases, and applied analytics. Beyond coursework, I lead HIMAMIRA's Sponsorship Division (after serving in Public Relations), explore digital business ideation & leadership in HIPMI, and ship collaborative engineering projects.",
     "interestsTitle": "Professional Interests",
     "interests": [
-      "Software Development, Developer Tooling & Automation",
-      "Backend Systems, APIs & Cloud Workflows",
-      "Data Analytics & Structured Decision-Making",
-      "Algorithms, Logic & Problem Solving"
+      "Full-Stack & Backend Systems, APIs & Cloud Workflows",
+      "Applied AI, Computer Vision (ONNX) & Developer Tooling",
+      "Data Analytics, Statistical Testing & Decision-Making",
+      "Algorithms, Data Structures & Problem Solving"
     ],
     "focusTitle": "Current Focus",
     "focusItems": [
-      "Strengthening engineering foundations in Golang, TypeScript/JavaScript, Python, C++, and SQL.",
-      "Shipping well-structured software projects and turning planned concepts into working systems.",
-      "Practicing disciplined teamwork: clean Git workflows, pull-request reviews, and clear documentation.",
+      "Deepening engineering craft across TypeScript/Next.js/NestJS, Python, C++17, Golang, and PostgreSQL/SQL.",
+      "Shipping well-tested, reproducible software and analytical systems with live web demos and automated CI/CD.",
+      "Practicing disciplined teamwork: clean Git workflows, pull-request reviews, and clear technical documentation.",
       "Seeking internship, mentorship, and collaborative technology opportunities."
     ],
     "journeyCtaTitle": "Development Journey",
@@ -137,8 +137,8 @@
   },
   "projects": {
     "eyebrow": "Projects & Case Studies",
-    "title": "From Concepts to Working Systems.",
-    "subtitle": "Every entry below transparently states its actual development stage—no inflated metrics or misrepresented prototypes.",
+    "title": "8 Working Systems & Case Studies.",
+    "subtitle": "Every project below is a verified, completed build backed by real source code, tests, and live web demos where available—with zero inflated claims.",
     "filters": {
       "all": "All",
       "software-development": "Software Development",
@@ -160,7 +160,7 @@
     "privateRepoBadge": "Private",
     "miniDemoLabel": "ANIMATED PREVIEW",
     "emptyState": "No projects match this category yet.",
-    "transparencyNote": "Transparency note: Planned and concept initiatives are clearly labeled as such and are not presented as completed deliverables.",
+    "transparencyNote": "Transparency note: All 8 showcased entries are completed builds (7 public GitHub repositories, 5 live interactive web demos, and 1 private operational automation repository clearly marked Private).",
     "detail": {
       "backToProjects": "Back to Projects",
       "statusLabel": "Current Stage",
@@ -216,7 +216,7 @@
     "subtitle": "A timeline of intentional steps—moving from foundational curiosity toward building meaningful technology.",
     "backToAbout": "Back to About",
     "nextStepTitle": "What's Next?",
-    "nextStepBody": "Turning concepts into production-grade software, deepening analytical skills, and collaborating with teams that care about impact.",
+    "nextStepBody": "Scaling production-grade software, deepening applied AI and analytical engineering, and collaborating with teams that care about measurable impact.",
     "nextStepCta": "Start a Conversation"
   },
   "contact": {

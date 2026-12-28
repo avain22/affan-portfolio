@@ -14,7 +14,7 @@
       },
       "projects": {
         "title": "Proyek | Affan Mangi L",
-        "description": "Jelajahi karya perangkat lunak nyata, alat bantu developer kolaboratif, bot otomatisasi, serta konsep proyek Affan Mangi L."
+        "description": "Jelajahi 8 karya nyata selesai milik Affan Mangi L di bidang AI/computer vision, SaaS multi-tenant, analisis data, alat bantu developer, dan sistem C++17."
       },
       "skills": {
         "title": "Keahlian | Affan Mangi L",
@@ -65,8 +65,8 @@
   "home": {
     "positioningLabel": "Posisi Profesional",
     "featuredProjectsEyebrow": "Inisiatif Pilihan",
-    "featuredProjectsTitle": "Karya Nyata & Konsep Terstruktur",
-    "featuredProjectsSubtitle": "Karya perangkat lunak yang benar-benar dibangun—mulai dari ekstensi VS Code tim 3 orang hingga bot Telegram sortir Google Drive—dipadukan secara transparan dengan konsep berikutnya.",
+    "featuredProjectsTitle": "Karya Nyata & Studi Kasus",
+    "featuredProjectsSubtitle": "8 karya rekayasa & analitis selesai—mulai dari AI Klasifikasi Sampah EfficientNet-B0 Juara 1 FORTRAN 2026 dan SaaS Smart WiFi Multi-Tenant hingga RCA Olist, visualizer C++17, ekstensi VS Code, dan bot cloud.",
     "viewAllProjects": "Lihat Semua Proyek",
     "pillarsEyebrow": "Fokus Utama",
     "pillarsTitle": "Cara Saya Memandang Teknologi",
@@ -103,26 +103,26 @@
     "eyebrow": "Tentang Saya",
     "title": "Didorong Rasa Ingin Tahu, Berorientasi Solusi.",
     "paragraphs": [
-      "Saya Affan Mangi L, mahasiswa Informatika Telkom University (Angkatan 2025) di Bandung yang memiliki ketertarikan kuat pada teknologi, pemikiran analitis, dan pengembangan perangkat lunak.",
-      "Saya senang mengeksplorasi bagaimana teknologi dapat menyelesaikan permasalahan nyata, meningkatkan efisiensi, dan menciptakan peluang bermanfaat—mulai dari membangun alat bantu developer bersama tim hingga mengotomatisasi alur kerja.",
-      "Perjalanan saya didorong oleh rasa ingin tahu, pembelajaran berkelanjutan, dan keinginan untuk mengubah ide menjadi solusi nyata."
+      "Saya Affan Mangi L, mahasiswa Informatika Telkom University (Angkatan 2025) di Bandung dengan minat kuat pada rekayasa perangkat lunak, pemikiran analitis, serta sistem AI dan data yang aplikatif.",
+      "Saya senang mengubah permasalahan nyata menjadi perangkat lunak yang benar-benar bekerja—mulai dari sistem klasifikasi citra sampah EfficientNet-B0 (Juara 1 TOP 1 Mini Paper FORTRAN 2026) yang berjalan langsung di browser lewat ONNX, backend SaaS multi-tenant, analisis akar masalah e-commerce, visualizer struktur data C++17, ekstensi VS Code kolaboratif, hingga bot otomatisasi cloud tanpa disk lokal.",
+      "Perjalanan saya didorong oleh rasa ingin tahu, pembelajaran berkelanjutan, pengalaman kepemimpinan organisasi, serta disiplin membangun solusi yang terukur dan berdampak nyata."
     ],
     "philosophyLabel": "Filosofi Pribadi",
     "philosophyQuote": "Belajar terus-menerus. Berpikir kritis. Bangun sesuatu yang bermakna.",
     "backgroundTitle": "Latar Belakang Akademik",
-    "backgroundBody": "Saat ini menempuh studi Informatika di Telkom University (Angkatan 2025), Bandung, dengan fokus pada dasar pemrograman, pemecahan masalah terstruktur, basis data, dan sistem perangkat lunak. Di luar perkuliahan, saya aktif berkontribusi di HIMAMIRA (Anggota Divisi Humas & Ketua Divisi Sponsorship), memperdalam kepemimpinan serta wawasan kewirausahaan di HIPMI, dan membangun proyek perangkat lunak secara kolaboratif.",
+    "backgroundBody": "Saat ini menempuh studi Informatika di Telkom University (Angkatan 2025), Bandung—meraih Juara 1 (TOP 1 Mini Paper, Bidang DSIS) pada FORTRAN 2026—dengan fokus pada sistem perangkat lunak, struktur data, basis data, dan analitik terapan. Di luar perkuliahan, saya memimpin Divisi Sponsorship HIMAMIRA (setelah sebelumnya di Divisi Humas), mengeksplorasi ide bisnis digital & kepemimpinan di HIPMI, serta membangun berbagai proyek rekayasa kolaboratif.",
     "interestsTitle": "Minat Profesional",
     "interests": [
-      "Pengembangan Perangkat Lunak, Developer Tooling & Otomatisasi",
-      "Sistem Backend, Integrasi API & Alur Kerja Cloud",
-      "Analisis Data & Pengambilan Keputusan Berbasis Data",
-      "Algoritma, Logika & Pemecahan Masalah"
+      "Sistem Full-Stack & Backend, API & Alur Kerja Cloud",
+      "AI Terapan, Computer Vision (ONNX) & Developer Tooling",
+      "Analisis Data, Pengujian Statistik & Pengambilan Keputusan",
+      "Algoritma, Struktur Data & Pemecahan Masalah"
     ],
     "focusTitle": "Fokus Saat Ini",
     "focusItems": [
-      "Memperkuat fondasi rekayasa pada Golang, TypeScript/JavaScript, Python, C++, dan SQL.",
-      "Membangun proyek perangkat lunak yang rapi serta mewujudkan konsep menjadi sistem nyata.",
-      "Membiasakan kerja tim yang disiplin: alur Git, ulasan pull request, dan dokumentasi yang jelas.",
+      "Memperdalam rekayasa pada TypeScript/Next.js/NestJS, Python, C++17, Golang, serta PostgreSQL/SQL.",
+      "Merilis sistem perangkat lunak dan analitis yang teruji, reproducible, dilengkapi demo web live dan CI/CD otomatis.",
+      "Membiasakan kerja tim yang disiplin: alur Git, ulasan pull request, dan dokumentasi teknis yang jernih.",
       "Terbuka untuk peluang magang, mentoring, dan kolaborasi proyek teknologi."
     ],
     "journeyCtaTitle": "Perjalanan Pengembangan",
@@ -137,8 +137,8 @@
   },
   "projects": {
     "eyebrow": "Proyek & Studi Kasus",
-    "title": "Dari Konsep Menuju Sistem Nyata.",
-    "subtitle": "Setiap proyek di bawah ini mencantumkan tahap pengembangan sebenarnya secara jujur—tanpa klaim berlebihan atau hasil buatan.",
+    "title": "8 Sistem Nyata & Studi Kasus.",
+    "subtitle": "Seluruh proyek di bawah ini merupakan karya selesai yang terverifikasi—didukung kode sumber asli, pengujian otomatis, dan demo web langsung tanpa klaim berlebihan.",
     "filters": {
       "all": "Semua",
       "software-development": "Pengembangan Perangkat Lunak",
@@ -160,7 +160,7 @@
     "privateRepoBadge": "Privat",
     "miniDemoLabel": "DEMO ANIMASI",
     "emptyState": "Belum ada proyek untuk kategori ini.",
-    "transparencyNote": "Catatan transparansi: Proyek yang masih direncanakan atau berupa konsep diberi label jelas dan tidak ditampilkan sebagai proyek selesai.",
+    "transparencyNote": "Catatan transparansi: Seluruh 8 proyek yang tampil telah selesai dibangun (7 repositori GitHub publik, 5 demo web interaktif live, dan 1 repositori bot operasional privat yang ditandai jelas sebagai Privat).",
     "detail": {
       "backToProjects": "Kembali ke Proyek",
       "statusLabel": "Tahap Saat Ini",
@@ -216,7 +216,7 @@
     "subtitle": "Linimasa langkah terarah—bergerak dari rasa ingin tahu dasar menuju pembangunan solusi teknologi yang bermakna.",
     "backToAbout": "Kembali ke Tentang",
     "nextStepTitle": "Langkah Selanjutnya?",
-    "nextStepBody": "Mewujudkan konsep menjadi perangkat lunak siap pakai, memperdalam kemampuan analitis, dan berkolaborasi dengan tim yang mengutamakan dampak.",
+    "nextStepBody": "Mengembangkan perangkat lunak siap produksi, memperdalam rekayasa AI dan analitik terapan, serta berkolaborasi bersama tim yang mengutamakan dampak terukur.",
     "nextStepCta": "Mulai Percakapan"
   },
   "contact": {

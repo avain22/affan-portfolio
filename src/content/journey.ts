@@ -45,35 +45,35 @@ export const journeyMilestones: JourneyMilestone[] = [
     id: "2026-software-development",
     year: "2026",
     phase: {
-      en: "Phase 03 — Shipping Real Tools",
-      id: "Fase 03 — Membangun Karya Nyata",
+      en: "Phase 03 — Shipping Real Systems",
+      id: "Fase 03 — Merilis Sistem Nyata",
     },
     title: {
-      en: "Building Collaborative Developer Tools & Cloud Automation",
-      id: "Membangun Alat Developer Kolaboratif & Otomatisasi Cloud",
+      en: "Full-Stack SaaS, Developer Tools, Cloud Bots & C++17 Systems",
+      id: "SaaS Full-Stack, Developer Tools, Bot Cloud & Sistem C++17",
     },
     description: {
-      en: "Transitioned from coursework exercises to real shipped software—co-building the Tel-U Pseudocode VS Code extension in a 3-person team and engineering a zero-disk Telegram + Google Drive photo sorter bot—while stepping up as Head of Sponsorship Division at HIMAMIRA.",
-      id: "Beranjak dari latihan kuliah menuju karya perangkat lunak nyata—turut membangun ekstensi VS Code Tel-U Pseudocode dalam tim 3 orang dan merancang bot Telegram sortir foto langsung di Google Drive—sekaligus mengemban amanah Ketua Divisi Sponsorship HIMAMIRA.",
+      en: "Shipped end-to-end production software: Multi-Tenant Smart WiFi SaaS (Next.js + NestJS + PostgreSQL + MikroTik), Struktur Data C++17 Interactive Visualizer (71 unit tests), C++ MLL/BST Volunteer System, Tel-U Pseudocode VS Code extension, and a zero-disk Telegram + Google Drive photo sorter bot—while leading HIMAMIRA Sponsorship Division.",
+      id: "Merilis berbagai sistem perangkat lunak end-to-end: Multi-Tenant Smart WiFi SaaS (Next.js + NestJS + PostgreSQL + MikroTik), Visualizer Interaktif Struktur Data C++17 (71 unit test), Sistem Relawan C++ MLL/BST, ekstensi VS Code Tel-U Pseudocode, dan bot Telegram sortir foto langsung di Google Drive—sekaligus memimpin Divisi Sponsorship HIMAMIRA.",
     },
-    focusTags: ["VS Code Extension", "Node.js & grammY", "HIMAMIRA Sponsorship"],
+    focusTags: ["Next.js & NestJS", "C++17 & DSA", "VS Code & Bots", "HIMAMIRA Sponsorship"],
   },
   {
     id: "2026-data-analytics",
     year: "2026",
     phase: {
-      en: "Phase 04 — Analytical Depth",
-      id: "Fase 04 — Kedalaman Analitis",
+      en: "Phase 04 — Applied AI & Data Depth",
+      id: "Fase 04 — AI Terapan & Kedalaman Data",
     },
     title: {
-      en: "Exploring Data Analytics and Analytical Thinking",
-      id: "Mengeksplorasi Analisis Data dan Pemikiran Analitis",
+      en: "1st Place FORTRAN 2026 Computer Vision & E-Commerce RCA",
+      id: "Juara 1 FORTRAN 2026 Computer Vision & RCA E-Commerce",
     },
     description: {
-      en: "Combined software thinking with quantitative curiosity—studying Python, SQL, R, Excel, and statistics to uncover clear insights from structured data.",
-      id: "Memadukan pola pikir perangkat lunak dengan rasa ingin tahu kuantitatif—mempelajari Python, SQL, R, Excel, dan statistika untuk menggali wawasan dari data terstruktur.",
+      en: "Won 1st Place (TOP 1 Mini Paper, DSIS track) at FORTRAN 2026 with a two-stage EfficientNet-B0 waste classifier deployed live in-browser via ONNX Runtime Web (98.5% 4-bin accuracy), and delivered an end-to-end statistical Root Cause Analysis on 99,441 Olist Brazilian e-commerce orders.",
+      id: "Meraih Juara 1 (TOP 1 Mini Paper, Bidang DSIS) pada FORTRAN 2026 lewat klasifikasi citra sampah EfficientNet-B0 dua tahap yang berjalan live di browser via ONNX Runtime Web (akurasi 4 tempat sampah 98,5%), serta menuntaskan Root Cause Analysis statistik terhadap 99.441 pesanan e-commerce Olist Brasil.",
     },
-    focusTags: ["Python", "SQL", "R", "Statistics"],
+    focusTags: ["1st Place FORTRAN '26", "PyTorch & ONNX", "Python & SciPy", "Root Cause Analysis"],
   },
   {
     id: "2026-onward-impact",
@@ -83,13 +83,13 @@ export const journeyMilestones: JourneyMilestone[] = [
       id: "Fase 05 — Membangun Dampak",
     },
     title: {
-      en: "Scaling Projects and Developing Professional Capabilities",
-      id: "Mengembangkan Proyek & Kapabilitas Profesional",
+      en: "Scaling Production Engineering & Industry Readiness",
+      id: "Memperkuat Rekayasa Produksi & Kesiapan Industri",
     },
     description: {
-      en: "Turning planned concepts into reliable software and analytical projects while strengthening engineering discipline, leadership, and readiness for industry internships.",
-      id: "Mewujudkan konsep menjadi proyek perangkat lunak dan analitis yang andal sambil memperkuat disiplin rekayasa, kepemimpinan, serta kesiapan untuk peluang magang industri.",
+      en: "With 8 completed builds and 5 live interactive web demos published on GitHub, I am focused on deepening backend reliability, applied AI systems, leadership, and contributing directly through industry internships.",
+      id: "Dengan 8 karya selesai dan 5 demo web interaktif live di GitHub, fokus saya kini adalah memperdalam keandalan backend, sistem AI terapan, kepemimpinan, serta berkontribusi nyata melalui peluang magang industri.",
     },
-    focusTags: ["Software Engineering", "Real Projects", "Internship Ready"],
+    focusTags: ["8 Shipped Builds", "5 Live Demos", "Internship Ready"],
   },
 ];
