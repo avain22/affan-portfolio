@@ -443,6 +443,7 @@ export function MobilePageCard({
 
   const [hiddenDuringTransit, setHiddenDuringTransit] = useState(false);
   const [revealed, setRevealed] = useState(featured);
+  const [inView, setInView] = useState(featured);
   const [flipped, setFlipped] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, scale: 1 });
@@ -470,6 +471,7 @@ export function MobilePageCard({
         const entry = entries[0];
         if (!entry) return;
         inViewRef.current = entry.isIntersecting;
+        setInView(entry.isIntersecting);
         if (entry.isIntersecting) {
           setRevealed(true);
         }
@@ -583,6 +585,7 @@ export function MobilePageCard({
       ref={rootRef}
       data-mobile-card-slot={sectionId}
       data-revealed={revealed ? "true" : "false"}
+      data-inview={inView ? "true" : "false"}
       role="button"
       tabIndex={0}
       aria-pressed={flipped}

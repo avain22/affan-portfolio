@@ -95,14 +95,33 @@ export interface LearningFocusItem {
 export interface ExperienceEntry {
   id: string;
   organization: string;
+  organizationUrl?: string | null;
+  logo?: string | null;
+  badgeCode: string;
   position: LocalizedText;
   period: LocalizedText;
   isPlaceholder: boolean;
   summary: LocalizedText;
+  impactHighlights: LocalizedList;
   responsibilities: LocalizedList;
   contributions: LocalizedList;
   achievements: LocalizedList;
   images: { src: string; alt: LocalizedText }[];
+}
+
+export interface AchievementCertificate {
+  id: string;
+  badge: LocalizedText;
+  title: LocalizedText;
+  issuer: LocalizedText;
+  period: string;
+  highlightMetric: LocalizedText;
+  summary: LocalizedText;
+  certificateImage?: string | null;
+  proofUrl?: string | null;
+  proofLabel?: LocalizedText;
+  secondaryUrl?: string | null;
+  secondaryLabel?: LocalizedText;
 }
 
 export interface JourneyMilestone {

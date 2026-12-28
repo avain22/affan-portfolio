@@ -219,16 +219,15 @@ html[data-theme="light"] .signature-card-halo {
     linear-gradient(
       125deg,
       rgba(255, 255, 255, 0) 24%,
-      rgba(125, 211, 252, 0.28) 42%,
-      rgba(196, 181, 253, 0.24) 50%,
-      rgba(255, 255, 255, 0.65) 56%,
+      rgba(125, 211, 252, 0.24) 42%,
+      rgba(196, 181, 253, 0.2) 50%,
+      rgba(255, 255, 255, 0.52) 56%,
       rgba(255, 255, 255, 0) 70%
     ),
-    radial-gradient(rgba(37, 99, 235, 0.14) 0.85px, transparent 0.85px);
+    radial-gradient(rgba(37, 99, 235, 0.13) 0.85px, transparent 0.85px);
   background-size:
-    220% 220%,
+    140% 140%,
     14px 14px;
-  animation: holo-foil-drift 7.5s ease-in-out infinite;
 }
 
 html[data-theme="light"] .signature-card-foil {
@@ -355,7 +354,7 @@ html[data-theme="light"] :where(main, footer, [role="dialog"]) :where(.bg-\[\#09
   background-color: #f8fafd;
 }
 
-html[data-theme="light"] :where(main, footer, [role="dialog"]) :where(.bg-\[\#0F1624\], .bg-\[\#101727\], .bg-\[\#101727\]\/85, .bg-\[\#101727\]\/80, .bg-\[\#0B1221\]):not([data-signature-card] *):not([data-project-demo] *) {
+html[data-theme="light"] :where(main, footer, [role="dialog"]) :where(.bg-\[\#0F1624\], .bg-\[\#101727\], .bg-\[\#101727\]\/85, .bg-\[\#101727\]\/80, .bg-\[\#0B1221\], .bg-\[\#0B1221\]\/85, .bg-\[\#0B1221\]\/80):not([data-signature-card] *):not([data-project-demo] *) {
   background-color: #ffffff;
 }
 
@@ -363,7 +362,7 @@ html[data-theme="light"] :where(main, footer, [role="dialog"]) :where(.bg-\[\#13
   background-color: #eaf1fb;
 }
 
-html[data-theme="light"] :where(main, footer, [role="dialog"]) .text-emerald-200:not([data-signature-card] *):not([data-project-demo] *) {
+html[data-theme="light"] :where(main, footer, [role="dialog"]) :where(.text-emerald-200, .text-emerald-300):not([data-signature-card] *):not([data-project-demo] *) {
   color: #047857;
 }
 
@@ -517,15 +516,20 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb {
   pointer-events: none;
   background: linear-gradient(
     115deg,
-    transparent 24%,
-    rgba(56, 189, 248, 0.24) 44%,
-    rgba(255, 255, 255, 0.5) 50%,
-    rgba(99, 102, 241, 0.22) 56%,
-    transparent 76%
+    transparent 26%,
+    rgba(56, 189, 248, 0.14) 44%,
+    rgba(255, 255, 255, 0.32) 50%,
+    rgba(99, 102, 241, 0.14) 56%,
+    transparent 74%
   );
-  mix-blend-mode: overlay;
   animation: mobile-glare-idle 5.4s ease-in-out infinite;
   will-change: transform, opacity;
+}
+
+/* Pause GPU animations automatically when a mobile 3D card is off-screen (0% idle GPU/CPU) */
+[data-inview="false"] .animate-mobile-float-3d,
+[data-inview="false"] .mobile-holo-glare {
+  animation-play-state: paused !important;
 }
 
 .mobile-card-reveal {

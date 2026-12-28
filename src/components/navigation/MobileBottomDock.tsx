@@ -219,8 +219,8 @@ export function MobileBottomDock({ locale, dict }: MobileBottomDockProps) {
         className={cn(
           "pointer-events-auto relative mx-auto grid h-[50px] max-w-[332px] grid-cols-6 items-center overflow-hidden rounded-full border px-1 transition-colors duration-200",
           isLight
-            ? "border-[#CBD5E1] bg-gradient-to-b from-white/98 to-[#F1F5FD]/98 shadow-[0_14px_30px_-12px_rgba(15,23,42,0.22)]"
-            : "border-[#94A3B8]/26 bg-gradient-to-b from-[#10182A]/97 to-[#090E1A]/98 shadow-[0_14px_30px_-12px_rgba(0,0,0,0.92)]",
+            ? "border-[#CBD5E1] bg-white shadow-[0_14px_30px_-10px_rgba(15,23,42,0.22)]"
+            : "border-[#94A3B8]/26 bg-gradient-to-b from-[#10182A]/98 to-[#090E1A]/99 shadow-[0_14px_30px_-12px_rgba(0,0,0,0.92)]",
         )}
       >
         {/* Pure GPU opacity/transform merge layers */}

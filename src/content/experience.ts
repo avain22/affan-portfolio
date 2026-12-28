@@ -8,6 +8,9 @@ import type { ExperienceEntry } from "./types";
  * 1. Engineering Teams (Tel-U Pseudocode VS Code Ext + C++ Data Structures Capstone)
  * 2. HIPMI (Business Ideation & Concept Exploration + Leadership & Entrepreneurship)
  * 3. HIMAMIRA (Head of Sponsorship Division + Public Relations Member)
+ *
+ * To add official organization logos & social links later, drop PNG/SVG files into
+ * `public/images/orgs/` and update `logo` and `organizationUrl` below.
  * ============================================================================
  */
 export const experiences: ExperienceEntry[] = [
@@ -15,6 +18,9 @@ export const experiences: ExperienceEntry[] = [
   {
     id: "telu-pseudocode-team",
     organization: "Tel-U Pseudocode (Go Edition)",
+    organizationUrl: "https://github.com/wildanpanjii/pseudotelyu",
+    logo: null,
+    badgeCode: "VSC",
     position: {
       en: "Grammar & Declarative Language Contributor (3-Person Team)",
       id: "Kontributor Grammar & Bahasa Deklaratif (Tim 3 Orang)",
@@ -25,8 +31,12 @@ export const experiences: ExperienceEntry[] = [
     },
     isPlaceholder: false,
     summary: {
-      en: "Collaborated in a 3-developer Informatics team at Telkom University to design, test, and ship a VS Code extension supporting Tel-U algorithmic notation (.alg) and Go conversion.",
-      id: "Berkolaborasi dalam tim pengembang 3 orang di Informatika Telkom University untuk merancang, menguji, dan merilis ekstensi VS Code bagi notasi algoritmik Tel-U (.alg) dan konversi ke Go.",
+      en: "Co-built a VS Code extension for Telkom University algorithmic notation (.alg) and Go conversion in a 3-developer team.",
+      id: "Turut membangun ekstensi VS Code untuk notasi algoritmik Telkom University (.alg) dan konversi ke Go bersama tim 3 orang.",
+    },
+    impactHighlights: {
+      en: ["Shipped Release v1.0.0", "4 Merged PRs (#1, #3, #6, #9)", "TextMate Grammar & Snippets"],
+      id: ["Rilis Versi v1.0.0", "4 PR Di-Merge (#1, #3, #6, #9)", "TextMate Grammar & Snippets"],
     },
     responsibilities: {
       en: [
@@ -63,6 +73,9 @@ export const experiences: ExperienceEntry[] = [
   {
     id: "tubes-std-capstone",
     organization: "Data Structures Capstone (Group dikici) · Telkom University",
+    organizationUrl: "https://github.com/nrj123k/tubes-std-relawan-kegiatan-sosial",
+    logo: null,
+    badgeCode: "C++",
     position: {
       en: "Application Features, Validation & Integration Developer (3-Person Team)",
       id: "Pengembang Fitur Aplikasi, Validasi & Integrasi (Tim 3 Orang)",
@@ -73,8 +86,12 @@ export const experiences: ExperienceEntry[] = [
     },
     isPlaceholder: false,
     summary: {
-      en: "Collaborated in a 3-student Informatics team (Class IF-49-REG10) building a pure C++17 Social Volunteer Management System that integrates Multi Linked List (MLL-01) and Recursive Binary Search Tree (BST) with zero STL containers and zero break statements.",
-      id: "Berkolaborasi dalam tim 3 mahasiswa Informatika (Kelas IF-49-REG10) membangun Sistem Manajemen Kegiatan Relawan Sosial berbasis C++17 murni yang mengintegrasikan Multi Linked List (MLL-01) dan Binary Search Tree (BST) Rekursif tanpa STL dan tanpa pernyataan break.",
+      en: "Built the features, calendar/leap-year validation, and break-free menu integration for a pure C++17 MLL-01 & BST volunteer system.",
+      id: "Membangun fitur aplikasi, validasi kalender/kabisat, dan integrasi menu tanpa break pada sistem relawan C++17 MLL-01 & BST.",
+    },
+    impactHighlights: {
+      en: ["19/19 Integration Tests Pass", "0 Warnings (-Wall -Wextra)", "Zero STL · Zero break"],
+      id: ["19/19 Uji Integrasi Lulus", "0 Warning (-Wall -Wextra)", "Tanpa STL · Tanpa break"],
     },
     responsibilities: {
       en: [
@@ -117,6 +134,9 @@ export const experiences: ExperienceEntry[] = [
   {
     id: "hipmi-business-ideation",
     organization: "HIPMI",
+    organizationUrl: null,
+    logo: null,
+    badgeCode: "HIPMI",
     position: {
       en: "Member — Business Ideation & Digital Concept Exploration",
       id: "Anggota — Perancangan & Eksplorasi Ide Bisnis Digital",
@@ -127,8 +147,12 @@ export const experiences: ExperienceEntry[] = [
     },
     isPlaceholder: false,
     summary: {
-      en: "Engaging in business ideation sessions to translate everyday operational pain points into structured, technology-enabled business concepts—connecting market problem discovery with practical software feasibility.",
-      id: "Terlibat dalam kegiatan perancangan dan eksplorasi ide bisnis untuk menerjemahkan permasalahan operasional sehari-hari menjadi konsep usaha berbasis teknologi—menghubungkan penemuan masalah pasar dengan kelayakan solusi perangkat lunak.",
+      en: "Translating everyday operational problems into structured tech-enabled business models, BMC frameworks, and pitch concepts.",
+      id: "Menerjemahkan masalah operasional nyata menjadi konsep bisnis berbasis teknologi, kerangka BMC, dan latihan pitching.",
+    },
+    impactHighlights: {
+      en: ["Business Model Canvas (BMC)", "Tech-to-Business Pitching", "Problem-First Validation"],
+      id: ["Business Model Canvas (BMC)", "Pitching Solusi Digital", "Validasi Masalah Nyata"],
     },
     responsibilities: {
       en: [
@@ -169,6 +193,9 @@ export const experiences: ExperienceEntry[] = [
   {
     id: "hipmi",
     organization: "HIPMI",
+    organizationUrl: null,
+    logo: null,
+    badgeCode: "HIPMI",
     position: {
       en: "Member — Leadership & Entrepreneurship Development",
       id: "Anggota — Pembelajaran Kepemimpinan & Kewirausahaan",
@@ -179,8 +206,12 @@ export const experiences: ExperienceEntry[] = [
     },
     isPlaceholder: false,
     summary: {
-      en: "Participating as an active member to study leadership principles, organizational dynamics, and entrepreneurial networking alongside peers and mentors across disciplines.",
-      id: "Berpartisipasi sebagai anggota aktif untuk mendalami prinsip kepemimpinan, dinamika organisasi, serta jejaring kewirausahaan bersama rekan sejawat dan mentor lintas bidang.",
+      en: "Studying leadership foundations, decision-making mindset, and cross-disciplinary networking with peers and mentors.",
+      id: "Mendalami fondasi kepemimpinan, pola pikir pengambilan keputusan, serta jejaring kewirausahaan lintas bidang.",
+    },
+    impactHighlights: {
+      en: ["Leadership Forums", "Cross-Field Networking", "Structured Decision-Making"],
+      id: ["Forum Kepemimpinan", "Jejaring Lintas Bidang", "Pengambilan Keputusan"],
     },
     responsibilities: {
       en: [
@@ -221,6 +252,9 @@ export const experiences: ExperienceEntry[] = [
   {
     id: "himamira-sponsorship",
     organization: "HIMAMIRA · Telkom University",
+    organizationUrl: null,
+    logo: null,
+    badgeCode: "HIM",
     position: {
       en: "Head of Sponsorship Division",
       id: "Ketua Divisi Sponsorship",
@@ -231,8 +265,12 @@ export const experiences: ExperienceEntry[] = [
     },
     isPlaceholder: false,
     summary: {
-      en: "Leading the Sponsorship Division in planning partnership outreach, guiding division members, and aligning sponsorship strategy with organizational program needs.",
-      id: "Memimpin Divisi Sponsorship dalam merencanakan pendekatan mitra, membimbing anggota divisi, dan menyelaraskan strategi sponsorship dengan kebutuhan program kerja organisasi.",
+      en: "Leading sponsorship strategy, partner outreach, proposal framing, and division workflow alignment across HIMAMIRA programs.",
+      id: "Memimpin strategi sponsorship, pendekatan mitra, penyusunan proposal, dan koordinasi divisi dalam program kerja HIMAMIRA.",
+    },
+    impactHighlights: {
+      en: ["Division Leadership", "Partner Outreach & Proposals", "Cross-Committee Alignment"],
+      id: ["Kepemimpinan Divisi", "Pendekatan Mitra & Proposal", "Koordinasi Lintas Panitia"],
     },
     responsibilities: {
       en: [
@@ -271,6 +309,9 @@ export const experiences: ExperienceEntry[] = [
   {
     id: "himamira-humas",
     organization: "HIMAMIRA · Telkom University",
+    organizationUrl: null,
+    logo: null,
+    badgeCode: "HIM",
     position: {
       en: "Public Relations Division Member (Humas)",
       id: "Anggota Divisi Hubungan Masyarakat (Humas)",
@@ -281,8 +322,12 @@ export const experiences: ExperienceEntry[] = [
     },
     isPlaceholder: false,
     summary: {
-      en: "Supporting internal and external organizational communication, stakeholder relations, and public representation across HIMAMIRA programs.",
-      id: "Mendukung komunikasi internal dan eksternal organisasi, hubungan dengan pemangku kepentingan, serta representasi publik dalam program HIMAMIRA.",
+      en: "Managing external communication channels, inter-organization relations, and publicity coordination for HIMAMIRA.",
+      id: "Menangani saluran komunikasi eksternal, hubungan antarorganisasi, serta koordinasi publikasi program HIMAMIRA.",
+    },
+    impactHighlights: {
+      en: ["External Communication", "Stakeholder Coordination", "Promoted to Sponsorship Lead"],
+      id: ["Komunikasi Eksternal", "Koordinasi Mitra & Publik", "Berlanjut ke Ketua Sponsor"],
     },
     responsibilities: {
       en: [

@@ -330,11 +330,11 @@ export function Navbar({ locale, dict }: NavbarProps) {
           "relative mx-auto flex h-16 max-w-6xl items-center justify-between overflow-hidden rounded-full border px-3.5 transition-colors duration-200 sm:px-5 lg:px-7",
           isLight
             ? scrolled
-              ? "border-[#CBD5E1] bg-white/96 shadow-[0_12px_30px_-16px_rgba(15,23,42,0.18)]"
-              : "border-[#CBD5E1]/90 bg-white/92 shadow-[0_8px_24px_-16px_rgba(15,23,42,0.12)]"
+              ? "border-[#CBD5E1] bg-white shadow-[0_12px_28px_-14px_rgba(15,23,42,0.2)]"
+              : "border-[#CBD5E1]/95 bg-white/98 shadow-[0_8px_22px_-14px_rgba(15,23,42,0.14)]"
             : scrolled
-              ? "border-[#94A3B8]/26 bg-[#0B111F]/96 shadow-[0_12px_30px_-16px_rgba(3,7,18,0.9)]"
-              : "border-[#94A3B8]/22 bg-[#0E1525]/92",
+              ? "border-[#94A3B8]/26 bg-[#0B111F]/97 shadow-[0_12px_30px_-16px_rgba(3,7,18,0.9)]"
+              : "border-[#94A3B8]/22 bg-[#0E1525]/94",
         )}
       >
         {/* Pre-painted cyan rim + liquid sweep + dock radial spot (pure GPU transform/opacity) */}
