@@ -65,14 +65,28 @@ export function MobileCardTransitionOverlay() {
         return;
       }
 
-      const slotEl = document.querySelector<HTMLElement>("[data-mobile-card-slot]");
+      const slots = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-mobile-card-slot]"),
+      );
+      const vh = window.innerHeight;
+      const vw = window.innerWidth;
+      let slotEl: HTMLElement | null = slots[0] ?? null;
+      let bestDist = Number.POSITIVE_INFINITY;
+      for (const candidate of slots) {
+        const rect = candidate.getBoundingClientRect();
+        if (rect.bottom > 20 && rect.top < vh - 40) {
+          const dist = Math.abs((rect.top + rect.bottom) * 0.5 - vh * 0.45);
+          if (dist < bestDist) {
+            bestDist = dist;
+            slotEl = candidate;
+          }
+        }
+      }
       const sectionId = slotEl?.dataset.mobileCardSlot ?? null;
       const face = resolveCardFace(sectionId, window.location.pathname, locale);
 
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      let width = Math.min(440, vw - 48);
-      let height = 224;
+      let width = Math.min(340, vw - 48);
+      let height = 240;
       let startX = (vw - width) * 0.5;
       let startY = Math.max(96, vh * 0.28);
 
@@ -291,7 +305,11 @@ export function MobileCardTransitionOverlay() {
         }}
         className="absolute top-0 left-0 rounded-[10px]"
       >
-        <MobileCompactCardSurface face={flyingFace} />
+        <MobileCompactCardSurface
+          face={flyingFace}
+          featured={flyingFace.variant === "portrait"}
+          locale={locale}
+        />
         <div
           ref={veilRef}
           style={{ opacity: 0, willChange: "opacity" }}

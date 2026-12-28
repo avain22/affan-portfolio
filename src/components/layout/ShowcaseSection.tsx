@@ -40,9 +40,12 @@ export function ShowcaseSection({
       {side === "left" && <CardAnchorSlot sectionId={sectionId} side="left" />}
 
       <div className="min-w-0">
-        {initialVisible && (
-          <MobilePageCard sectionId={sectionId} locale={locale} className="mb-8" />
-        )}
+        <MobilePageCard
+          sectionId={sectionId}
+          locale={locale}
+          featured={Boolean(initialVisible)}
+          className="mb-8"
+        />
         {children}
       </div>
 
