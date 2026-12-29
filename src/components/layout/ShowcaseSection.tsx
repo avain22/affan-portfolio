@@ -37,7 +37,9 @@ export function ShowcaseSection({
         className,
       )}
     >
-      {side === "left" && <CardAnchorSlot sectionId={sectionId} side="left" />}
+      {side === "left" && (
+        <CardAnchorSlot sectionId={sectionId} side="left" locale={locale} />
+      )}
 
       <div className="min-w-0">
         <MobilePageCard
@@ -49,7 +51,9 @@ export function ShowcaseSection({
         {children}
       </div>
 
-      {side === "right" && <CardAnchorSlot sectionId={sectionId} side="right" />}
+      {side === "right" && (
+        <CardAnchorSlot sectionId={sectionId} side="right" locale={locale} />
+      )}
     </div>
   );
 }
