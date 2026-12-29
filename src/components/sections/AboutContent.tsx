@@ -38,8 +38,8 @@ export function AboutContent({ locale, dict }: AboutContentProps) {
                 key={index}
                 className={
                   index === 0
-                    ? "text-lg font-medium text-[#F3F6FC] sm:text-xl"
-                    : "text-[#94A3B8]"
+                    ? "text-lg font-medium text-[#EDF2F7] sm:text-xl"
+                    : "text-[#96A8BC]"
                 }
               >
                 {paragraph}
@@ -51,27 +51,27 @@ export function AboutContent({ locale, dict }: AboutContentProps) {
           <Reveal delay={0.12}>
             <div className="surface-card grid gap-4 rounded-2xl p-6 text-xs sm:grid-cols-3">
               <div>
-                <p className="font-mono-tech tracking-[0.16em] text-[#94A3B8] uppercase">
+                <p className="font-mono-tech tracking-[0.16em] text-[#96A8BC] uppercase">
                   {dict.about.profileCard.focusLabel}
                 </p>
-                <p className="mt-1.5 text-sm font-medium text-[#F3F6FC]">
+                <p className="mt-1.5 text-sm font-medium text-[#EDF2F7]">
                   {dict.about.profileCard.disciplineValue}
                 </p>
               </div>
               <div>
-                <p className="font-mono-tech tracking-[0.16em] text-[#94A3B8] uppercase">
+                <p className="font-mono-tech tracking-[0.16em] text-[#96A8BC] uppercase">
                   {dict.about.profileCard.locationLabel}
                 </p>
-                <p className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-medium text-[#F3F6FC]">
-                  <MapPin className="h-3.5 w-3.5 text-[#3B82F6]" aria-hidden="true" />
+                <p className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-medium text-[#EDF2F7]">
+                  <MapPin className="h-3.5 w-3.5 text-[#8FAECA]" aria-hidden="true" />
                   <span>{pickLocale(profile.location, locale)}</span>
                 </p>
               </div>
               <div>
-                <p className="font-mono-tech tracking-[0.16em] text-[#94A3B8] uppercase">
+                <p className="font-mono-tech tracking-[0.16em] text-[#96A8BC] uppercase">
                   {dict.about.profileCard.statusLabel}
                 </p>
-                <p className="mt-1.5 text-sm font-medium text-[#38BDF8]">
+                <p className="mt-1.5 text-sm font-medium text-[#B8CDE0]">
                   {pickLocale(profile.availability.label, locale)}
                 </p>
               </div>
@@ -80,11 +80,11 @@ export function AboutContent({ locale, dict }: AboutContentProps) {
 
           {/* Personal philosophy statement */}
           <Reveal delay={0.15}>
-            <blockquote className="glass-panel rounded-2xl border border-[#3B82F6]/35 p-7">
-              <p className="font-mono-tech text-[11px] tracking-[0.2em] text-[#38BDF8] uppercase">
+            <blockquote className="glass-panel rounded-2xl border border-[#B8CDE0]/24 p-7">
+              <p className="font-mono-tech text-[11px] tracking-[0.2em] text-[#8FAECA] uppercase">
                 {dict.about.philosophyLabel}
               </p>
-              <p className="font-display mt-3 text-xl font-semibold tracking-tight text-[#F3F6FC] sm:text-2xl">
+              <p className="font-display mt-3 text-xl font-semibold tracking-tight text-[#EDF2F7] sm:text-2xl">
                 &ldquo;{dict.about.philosophyQuote}&rdquo;
               </p>
             </blockquote>
@@ -93,10 +93,10 @@ export function AboutContent({ locale, dict }: AboutContentProps) {
           {/* Academic Background */}
           <Reveal delay={0.18}>
             <div className="surface-card rounded-2xl p-7">
-              <h2 className="font-display text-xl font-semibold text-[#F3F6FC]">
+              <h2 className="font-display text-xl font-semibold text-[#EDF2F7]">
                 {dict.about.backgroundTitle}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-[#96A8BC] sm:text-base">
                 {dict.about.backgroundBody}
               </p>
             </div>
@@ -113,16 +113,16 @@ export function AboutContent({ locale, dict }: AboutContentProps) {
       </ShowcaseSection>
 
       {/* Section 2: Interests + Current Focus — Sticky 3D Card on LEFT */}
-      <div className="mt-24 border-t border-[#38BDF8]/14 pt-20">
+      <div className="mt-24 border-t border-[#B8CDE0]/14 pt-20">
         <ShowcaseSection sectionId="about-focus" side="left" locale={locale}>
           <div className="grid gap-6 md:grid-cols-2">
             <Reveal>
               <div className="surface-card h-full rounded-2xl p-7 lg:p-8">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#3B82F6]/35 bg-[#3B82F6]/14 text-[#38BDF8]">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#B8CDE0]/24 bg-[#35577D]/35 text-[#B8CDE0]">
                     <Compass className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <h2 className="font-display text-xl font-semibold text-[#F3F6FC]">
+                  <h2 className="font-display text-xl font-semibold text-[#EDF2F7]">
                     {dict.about.interestsTitle}
                   </h2>
                 </div>
@@ -130,9 +130,9 @@ export function AboutContent({ locale, dict }: AboutContentProps) {
                   {dict.about.interests.map((interest) => (
                     <li
                       key={interest}
-                      className="flex items-start gap-3 text-sm leading-relaxed text-[#94A3B8] sm:text-base"
+                      className="flex items-start gap-3 text-sm leading-relaxed text-[#96A8BC] sm:text-base"
                     >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#3B82F6]" aria-hidden="true" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8FAECA]" aria-hidden="true" />
                       <span>{interest}</span>
                     </li>
                   ))}
@@ -143,10 +143,10 @@ export function AboutContent({ locale, dict }: AboutContentProps) {
             <Reveal delay={0.08}>
               <div className="surface-card h-full rounded-2xl p-7 lg:p-8">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#3B82F6]/35 bg-[#3B82F6]/14 text-[#38BDF8]">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#B8CDE0]/24 bg-[#35577D]/35 text-[#B8CDE0]">
                     <Target className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <h2 className="font-display text-xl font-semibold text-[#F3F6FC]">
+                  <h2 className="font-display text-xl font-semibold text-[#EDF2F7]">
                     {dict.about.focusTitle}
                   </h2>
                 </div>
@@ -154,9 +154,9 @@ export function AboutContent({ locale, dict }: AboutContentProps) {
                   {dict.about.focusItems.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-3 text-sm leading-relaxed text-[#94A3B8] sm:text-base"
+                      className="flex items-start gap-3 text-sm leading-relaxed text-[#96A8BC] sm:text-base"
                     >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#38BDF8]" aria-hidden="true" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8FAECA]" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -168,18 +168,18 @@ export function AboutContent({ locale, dict }: AboutContentProps) {
       </div>
 
       {/* Section 3: Journey Preview — Sticky 3D Card on RIGHT */}
-      <section className="mt-24 border-t border-[#38BDF8]/14 pt-20">
+      <section className="mt-24 border-t border-[#B8CDE0]/14 pt-20">
         <ShowcaseSection sectionId="about-journey" side="right" locale={locale}>
           <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono-tech inline-flex items-center gap-2 text-xs tracking-[0.2em] text-[#38BDF8] uppercase">
+              <p className="font-mono-tech inline-flex items-center gap-2 text-xs tracking-[0.2em] text-[#8FAECA] uppercase">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>2025 — 2026 ONWARD</span>
               </p>
-              <h2 className="font-display mt-3 text-2xl font-bold text-[#F3F6FC] sm:text-3xl">
+              <h2 className="font-display mt-3 text-2xl font-bold text-[#EDF2F7] sm:text-3xl">
                 {dict.about.journeyCtaTitle}
               </h2>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#94A3B8]">
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#96A8BC]">
                 {dict.about.journeyCtaDesc}
               </p>
             </div>
@@ -189,22 +189,22 @@ export function AboutContent({ locale, dict }: AboutContentProps) {
             </MagneticButton>
           </Reveal>
 
-          <div className="mt-10 flex flex-col gap-4 border-l border-[#3B82F6]/50 pl-6">
+          <div className="mt-10 flex flex-col gap-4 border-l border-[#35577D] pl-6">
             {journeyMilestones.map((milestone, idx) => (
               <Reveal key={milestone.id} delay={idx * 0.05}>
                 <article className="surface-card rounded-2xl p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono-tech text-xs font-semibold tracking-[0.18em] text-[#38BDF8]">
+                    <span className="font-mono-tech text-xs font-semibold tracking-[0.18em] text-[#B8CDE0]">
                       {milestone.year}
                     </span>
-                    <span className="font-mono-tech text-[11px] tracking-[0.14em] text-[#94A3B8] uppercase">
+                    <span className="font-mono-tech text-[11px] tracking-[0.14em] text-[#96A8BC] uppercase">
                       {pickLocale(milestone.phase, locale)}
                     </span>
                   </div>
-                  <h3 className="font-display mt-2 text-lg font-semibold text-[#F3F6FC]">
+                  <h3 className="font-display mt-2 text-lg font-semibold text-[#EDF2F7]">
                     {pickLocale(milestone.title, locale)}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#96A8BC]">
                     {pickLocale(milestone.description, locale)}
                   </p>
                 </article>

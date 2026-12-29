@@ -219,16 +219,16 @@ export function MobileBottomDock({ locale, dict }: MobileBottomDockProps) {
         className={cn(
           "pointer-events-auto relative mx-auto grid h-[50px] max-w-[332px] grid-cols-6 items-center overflow-hidden rounded-full border px-1 transition-colors duration-200",
           isLight
-            ? "border-[#CBD5E1] bg-white shadow-[0_14px_30px_-10px_rgba(15,23,42,0.22)]"
-            : "border-[#94A3B8]/26 bg-gradient-to-b from-[#10182A]/98 to-[#090E1A]/99 shadow-[0_14px_30px_-12px_rgba(0,0,0,0.92)]",
+            ? "border-[#141E30]/16 bg-white shadow-[0_14px_30px_-10px_rgba(20,30,48,0.2)]"
+            : "border-[#B8CDE0]/24 bg-gradient-to-r from-[#141E30] via-[#1E314A] to-[#294362] shadow-[0_16px_32px_-12px_rgba(5,9,16,0.88)]",
         )}
       >
-        {/* Pure GPU opacity/transform merge layers */}
+        {/* Subtle matte satin merge layers (zero neon) */}
         <div
           ref={mergeRimRef}
           aria-hidden="true"
           style={{ opacity: 0, willChange: "opacity" }}
-          className="pointer-events-none absolute inset-0 rounded-full border border-[#7DD3FC]/90 bg-[radial-gradient(circle_at_50%_50%,rgba(56,189,248,0.22)_0%,rgba(59,130,246,0.05)_68%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 rounded-full border border-[#B8CDE0]/65 bg-[radial-gradient(circle_at_50%_50%,rgba(143,174,202,0.18)_0%,rgba(53,87,125,0.06)_68%,transparent_100%)]"
         />
         <div
           ref={energySweepRef}
@@ -237,7 +237,7 @@ export function MobileBottomDock({ locale, dict }: MobileBottomDockProps) {
             opacity: 0,
             willChange: "transform, opacity",
             background:
-              "linear-gradient(90deg, rgba(59,130,246,0) 0%, rgba(59,130,246,0.35) 32%, rgba(186,230,253,0.78) 50%, rgba(59,130,246,0.35) 68%, rgba(59,130,246,0) 100%)",
+              "linear-gradient(90deg, rgba(53,87,125,0) 0%, rgba(143,174,202,0.26) 34%, rgba(220,232,244,0.48) 50%, rgba(143,174,202,0.26) 66%, rgba(53,87,125,0) 100%)",
           }}
           className="pointer-events-none absolute inset-0"
         />
@@ -252,7 +252,7 @@ export function MobileBottomDock({ locale, dict }: MobileBottomDockProps) {
             left: "0px",
             willChange: "transform, opacity",
             background:
-              "radial-gradient(ellipse at center, rgba(125,211,252,0.76) 0%, rgba(59,130,246,0.28) 44%, rgba(59,130,246,0) 74%)",
+              "radial-gradient(ellipse at center, rgba(184,205,224,0.5) 0%, rgba(53,87,125,0.22) 44%, rgba(20,30,48,0) 74%)",
           }}
           className="pointer-events-none absolute"
         />
@@ -270,11 +270,11 @@ export function MobileBottomDock({ locale, dict }: MobileBottomDockProps) {
                 "relative z-10 flex h-10 flex-col items-center justify-center gap-0.5 rounded-full transition-colors",
                 active
                   ? isLight
-                    ? "text-[#1D4ED8] font-semibold"
-                    : "text-[#F3F6FC]"
+                    ? "text-[#141E30] font-semibold"
+                    : "text-[#EDF2F7] font-semibold"
                   : isLight
-                    ? "text-[#475569] hover:text-[#0B1221]"
-                    : "text-[#94A3B8] hover:text-[#F3F6FC]",
+                    ? "text-[#4E6178] hover:text-[#141E30]"
+                    : "text-[#A3B6CA] hover:text-[#EDF2F7]",
               )}
             >
               {active && (
@@ -284,8 +284,8 @@ export function MobileBottomDock({ locale, dict }: MobileBottomDockProps) {
                   className={cn(
                     "absolute inset-x-0.5 inset-y-0.5 -z-10 rounded-full border",
                     isLight
-                      ? "border-[#2563EB]/32 bg-[#DBEAFE]/85"
-                      : "border-[#38BDF8]/48 bg-[#3B82F6]/22",
+                      ? "border-[#35577D]/28 bg-[#E4ECF4]"
+                      : "border-[#B8CDE0]/32 bg-[#35577D]/65",
                   )}
                 />
               )}
@@ -294,8 +294,8 @@ export function MobileBottomDock({ locale, dict }: MobileBottomDockProps) {
                   "h-3.5 w-3.5",
                   active
                     ? isLight
-                      ? "text-[#2563EB]"
-                      : "text-[#38BDF8]"
+                      ? "text-[#35577D]"
+                      : "text-[#DCE6F2]"
                     : "text-current",
                 )}
                 aria-hidden="true"

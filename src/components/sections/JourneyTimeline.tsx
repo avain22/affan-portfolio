@@ -25,7 +25,7 @@ export function JourneyTimeline({ locale, dict }: JourneyTimelineProps) {
     <div className="relative pl-8 sm:pl-12">
       <div
         aria-hidden="true"
-        className="absolute top-2 bottom-2 left-3 w-px bg-gradient-to-b from-[#3B82F6] via-[#38BDF8]/50 to-transparent sm:left-4"
+        className="absolute top-2 bottom-2 left-3 w-px bg-gradient-to-b from-[#35577D] via-[#8FAECA]/45 to-transparent sm:left-4"
       />
       <ol className="space-y-8">
         {items.map((milestone, index) => (
@@ -43,26 +43,26 @@ export function JourneyTimeline({ locale, dict }: JourneyTimelineProps) {
           >
             <span
               aria-hidden="true"
-              className="absolute top-6 -left-[1.68rem] flex h-5 w-5 items-center justify-center rounded-full border border-[#93C5FD]/70 bg-[#090D16] shadow-[0_0_20px_rgba(59,130,246,0.65)] sm:-left-[2.45rem]"
+              className="absolute top-6 -left-[1.68rem] flex h-5 w-5 items-center justify-center rounded-full border border-[#B8CDE0]/45 bg-[#141E30] sm:-left-[2.45rem]"
             >
-              <span className="h-2 w-2 rounded-full bg-[#3B82F6]" />
+              <span className="h-2 w-2 rounded-full bg-[#8FAECA]" />
             </span>
 
             <article className="surface-card rounded-2xl p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="font-mono-tech rounded-full border border-[#3B82F6]/40 bg-[#3B82F6]/15 px-3 py-1 text-xs font-semibold tracking-[0.18em] text-[#93C5FD]">
+                <span className="font-mono-tech rounded-full border border-[#B8CDE0]/28 bg-[#35577D]/45 px-3 py-1 text-xs font-semibold tracking-[0.18em] text-[#DCE6F2]">
                   {milestone.year}
                 </span>
-                <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[#94A3B8] uppercase">
+                <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[#96A8BC] uppercase">
                   {pickLocale(milestone.phase, locale)}
                 </span>
               </div>
 
-              <h2 className="font-display mt-5 text-xl font-bold tracking-tight text-[#F3F6FC] sm:text-2xl">
+              <h2 className="font-display mt-5 text-xl font-bold tracking-tight text-[#EDF2F7] sm:text-2xl">
                 {pickLocale(milestone.title, locale)}
               </h2>
 
-              <p className="mt-3 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-[#96A8BC] sm:text-base">
                 {pickLocale(milestone.description, locale)}
               </p>
 
@@ -70,7 +70,7 @@ export function JourneyTimeline({ locale, dict }: JourneyTimelineProps) {
                 {milestone.focusTags.map((tag) => (
                   <span
                     key={tag}
-                    className="font-mono-tech rounded-md border border-[#38BDF8]/18 bg-[#131B2E]/85 px-2.5 py-1 text-[11px] text-[#93C5FD]/90"
+                    className="font-mono-tech rounded-md border border-[#B8CDE0]/20 bg-[#21334E]/85 px-2.5 py-1 text-[11px] text-[#B8CDE0]"
                   >
                     {tag}
                   </span>
@@ -94,7 +94,7 @@ export function JourneyTimeline({ locale, dict }: JourneyTimelineProps) {
       >
         <Link
           href={`/${locale}/about`}
-          className="font-mono-tech mb-8 inline-flex items-center gap-2 text-xs tracking-[0.16em] text-[#94A3B8] uppercase transition-colors hover:text-[#93C5FD]"
+          className="font-mono-tech mb-8 inline-flex items-center gap-2 text-xs tracking-[0.16em] text-[#96A8BC] uppercase transition-colors hover:text-[#B8CDE0]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{dict.journey.backToAbout}</span>
@@ -110,24 +110,24 @@ export function JourneyTimeline({ locale, dict }: JourneyTimelineProps) {
       </ShowcaseSection>
 
       {/* Phase 2026 — Sticky 3D Card on LEFT */}
-      <div className="mt-20 border-t border-[#38BDF8]/14 pt-16">
+      <div className="mt-20 border-t border-[#B8CDE0]/14 pt-16">
         <ShowcaseSection sectionId="journey-2026" side="left" locale={locale}>
           {renderTimeline(phase2026)}
         </ShowcaseSection>
       </div>
 
       {/* Phase 2026 ONWARD — Sticky 3D Card on RIGHT */}
-      <div className="mt-20 border-t border-[#38BDF8]/14 pt-16">
+      <div className="mt-20 border-t border-[#B8CDE0]/14 pt-16">
         <ShowcaseSection sectionId="journey-onward" side="right" locale={locale}>
           {renderTimeline(phaseOnward)}
 
           <div className="mt-14">
             <div className="glass-panel rounded-3xl p-8 sm:flex sm:items-center sm:justify-between sm:gap-8 lg:p-10">
               <div className="max-w-xl">
-                <h2 className="font-display text-2xl font-bold text-[#F3F6FC]">
+                <h2 className="font-display text-2xl font-bold text-[#EDF2F7]">
                   {dict.journey.nextStepTitle}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+                <p className="mt-2 text-sm leading-relaxed text-[#96A8BC] sm:text-base">
                   {dict.journey.nextStepBody}
                 </p>
               </div>

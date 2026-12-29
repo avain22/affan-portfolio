@@ -66,7 +66,7 @@ export function MobileCompactCardSurface({
         if (isPortraitTall) {
           return (
             <div className="mobile-3d-z2 my-2 flex flex-1 flex-col justify-between">
-              <div className="relative h-[182px] w-full overflow-hidden rounded-[8px] border border-[#0F172A]/25 bg-[#090D16] shadow-[0_14px_26px_rgba(2,6,23,0.38)]">
+              <div className="relative h-[182px] w-full overflow-hidden rounded-[8px] border border-[#141E30]/25 bg-[#141E30] shadow-[0_14px_26px_rgba(6,10,18,0.38)]">
                 <Image
                   src={withBasePath(profile.profileImage)}
                   alt={`${profile.fullName} portrait`}
@@ -76,10 +76,10 @@ export function MobileCompactCardSurface({
                   sizes="240px"
                   className="scale-[1.1] object-cover object-[50%_42%]"
                 />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#090D16]/85 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#141E30]/85 to-transparent" />
                 {face.statusBadge && (
-                  <span className="font-mono-tech absolute bottom-2 left-2 inline-flex items-center gap-1.5 rounded-[4px] border border-[#38BDF8]/55 bg-[#090D16]/94 px-2 py-0.5 text-[8.5px] font-bold tracking-[0.12em] text-[#E0F2FE]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
+                  <span className="font-mono-tech absolute bottom-2 left-2 inline-flex items-center gap-1.5 rounded-[4px] border border-[#B8CDE0]/35 bg-[#141E30]/94 px-2 py-0.5 text-[8.5px] font-bold tracking-[0.12em] text-[#EDF2F7]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#8FAECA]" />
                     {face.statusBadge}
                   </span>
                 )}
@@ -99,7 +99,7 @@ export function MobileCompactCardSurface({
 
         return (
           <div className="mobile-3d-z2 my-2.5 grid grid-cols-[92px_minmax(0,1fr)] items-center gap-3">
-            <div className="relative h-[112px] w-[92px] overflow-hidden rounded-[7px] border border-[#0F172A]/22 bg-[#090D16] shadow-[0_10px_20px_rgba(2,6,23,0.3)]">
+            <div className="relative h-[112px] w-[92px] overflow-hidden rounded-[7px] border border-[#141E30]/22 bg-[#141E30] shadow-[0_10px_20px_rgba(6,10,18,0.3)]">
               <Image
                 src={withBasePath(profile.profileImage)}
                 alt={`${profile.fullName} portrait`}
@@ -109,7 +109,7 @@ export function MobileCompactCardSurface({
                 sizes="92px"
                 className="scale-[1.12] object-cover object-[50%_44%]"
               />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#090D16]/80 to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#141E30]/80 to-transparent" />
             </div>
 
             <div className="min-w-0">
@@ -121,7 +121,7 @@ export function MobileCompactCardSurface({
               </p>
               {face.statusBadge && (
                 <span className="signature-badge font-mono-tech mt-2 inline-flex items-center gap-1.5 rounded-[4px] px-2 py-0.5 text-[9px] font-bold tracking-[0.12em]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#8FAECA]" />
                   {face.statusBadge}
                 </span>
               )}
@@ -158,7 +158,7 @@ export function MobileCompactCardSurface({
               </div>
             )}
             {face.quoteText && (
-              <div className="rounded-[6px] border-l-[3px] border-[#2563EB] bg-[#0B1324] px-2.5 py-1.5 text-[10px] leading-relaxed text-[#E2E8F0] italic">
+              <div className="rounded-[6px] border-l-[3px] border-[#35577D] bg-[#141E30] px-2.5 py-1.5 text-[10px] leading-relaxed text-[#DCE6F2] italic">
                 &ldquo;{face.quoteText}&rdquo;
               </div>
             )}
@@ -168,13 +168,13 @@ export function MobileCompactCardSurface({
       case "terminal":
         return (
           <div className="mobile-3d-z2 my-2.5 space-y-2">
-            <div className="overflow-hidden rounded-[7px] border border-[#38BDF8]/30 bg-[#080F1E] px-2.5 py-2 font-mono-tech text-[9.5px] leading-relaxed text-[#E2E8F0] shadow-[0_8px_18px_rgba(2,6,23,0.35)]">
-              <p className="mb-1 truncate text-[8.5px] font-bold text-[#38BDF8]">
+            <div className="overflow-hidden rounded-[7px] border border-[#B8CDE0]/22 bg-[#141E30] px-2.5 py-2 font-mono-tech text-[9.5px] leading-relaxed text-[#EDF2F7] shadow-[0_8px_18px_rgba(6,10,18,0.35)]">
+              <p className="mb-1 truncate text-[8.5px] font-bold text-[#8FAECA]">
                 {face.terminalTitle ?? "code.alg"}
               </p>
               {(face.terminalLines ?? face.highlights).slice(0, 3).map((line) => (
                 <p key={line} className="truncate">
-                  <span className="text-[#38BDF8]">› </span>
+                  <span className="text-[#8FAECA]">› </span>
                   {line}
                 </p>
               ))}
@@ -241,7 +241,7 @@ export function MobileCompactCardSurface({
                           key={seg}
                           className={
                             seg <= meter.level
-                              ? "h-1.5 w-3 rounded-[2px] bg-gradient-to-r from-[#1D4ED8] to-[#38BDF8]"
+                              ? "h-1.5 w-3 rounded-[2px] bg-gradient-to-r from-[#141E30] to-[#35577D]"
                               : "h-1.5 w-3 rounded-[2px] bg-[#64748B]/25"
                           }
                         />
@@ -260,12 +260,12 @@ export function MobileCompactCardSurface({
             <p className="signature-ink font-display text-lg leading-tight font-bold">
               {face.headline}
             </p>
-            <div className="relative ml-1.5 space-y-2 border-l-2 border-[#2563EB] pl-3">
+            <div className="relative ml-1.5 space-y-2 border-l-2 border-[#35577D] pl-3">
               {(face.timelineNodes ?? []).slice(0, 3).map((node) => (
                 <div key={`${node.period}-${node.title}`} className="relative">
                   <span
                     aria-hidden="true"
-                    className="absolute top-1 -left-[1.08rem] h-2 w-2 rotate-45 rounded-[2px] border border-white bg-[#2563EB]"
+                    className="absolute top-1 -left-[1.08rem] h-2 w-2 rotate-45 rounded-[2px] border border-white bg-[#35577D]"
                   />
                   <p className="signature-accent font-mono-tech text-[8.5px] font-bold tracking-[0.14em] uppercase">
                     {node.period}
@@ -282,18 +282,18 @@ export function MobileCompactCardSurface({
       case "pass":
         return (
           <div className="mobile-3d-z2 my-2.5 grid grid-cols-[56px_minmax(0,1fr)] items-center gap-2.5">
-            <div className="flex h-14 w-14 items-center justify-center rounded-[7px] border border-[#2563EB] bg-[#09101E] shadow-[0_8px_18px_rgba(37,99,235,0.3)]">
+            <div className="flex h-14 w-14 items-center justify-center rounded-[7px] border border-[#35577D] bg-[#141E30] shadow-[0_8px_18px_rgba(6,10,18,0.3)]">
               <span className="font-display text-2xl font-bold text-white">
-                A<span className="text-[#38BDF8]">.</span>
+                A<span className="text-[#8FAECA]">.</span>
               </span>
             </div>
             <div className="min-w-0 space-y-1.5">
               {(face.channelRows ?? []).slice(0, 3).map((ch) => (
                 <div
                   key={ch.label}
-                  className="font-mono-tech flex items-center justify-between gap-2 rounded-[5px] bg-[#0B1324] px-2.5 py-1 text-[9.5px] text-[#F1F5F9]"
+                  className="font-mono-tech flex items-center justify-between gap-2 rounded-[5px] bg-[#141E30] px-2.5 py-1 text-[9.5px] text-[#EDF2F7]"
                 >
-                  <span className="font-semibold text-[#38BDF8]">{ch.label}</span>
+                  <span className="font-semibold text-[#8FAECA]">{ch.label}</span>
                   <span className="truncate">{ch.value}</span>
                 </div>
               ))}
@@ -380,7 +380,7 @@ function MobileCardBackSurface({
         backfaceVisibility: "hidden",
         WebkitBackfaceVisibility: "hidden",
       }}
-      className={`absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[10px] border border-[#38BDF8]/55 bg-gradient-to-br from-[#0B1221] via-[#101E3B] to-[#172D5E] py-4 pr-4 pl-8 text-[#F4F7FC] shadow-[0_24px_46px_rgba(2,6,23,0.62)] ${
+      className={`absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[10px] border border-[#B8CDE0]/35 bg-gradient-to-br from-[#141E30] via-[#223752] to-[#35577D] py-4 pr-4 pl-8 text-[#EDF2F7] shadow-[0_22px_42px_rgba(6,10,18,0.6)] ${
         isPortraitTall ? "h-[364px] sm:h-[388px]" : ""
       }`}
     >
@@ -393,42 +393,42 @@ function MobileCardBackSurface({
         </span>
       </div>
 
-      <div className="relative z-10 flex items-center justify-between font-mono-tech text-[9px] font-bold tracking-[0.14em] text-[#38BDF8] uppercase">
+      <div className="relative z-10 flex items-center justify-between font-mono-tech text-[9px] font-bold tracking-[0.14em] text-[#B8CDE0] uppercase">
         <span>{locale === "id" ? "SISI BELAKANG // 3D" : "BACK // COLLECTOR"}</span>
-        <span className="rounded-[4px] border border-[#38BDF8]/40 bg-[#38BDF8]/12 px-2 py-0.5">
+        <span className="rounded-[4px] border border-[#B8CDE0]/30 bg-[#141E30]/45 px-2 py-0.5">
           180°
         </span>
       </div>
 
       <div className="relative z-10 my-auto flex flex-col items-center text-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#38BDF8]/55 bg-[#38BDF8]/12 shadow-[0_0_26px_rgba(56,189,248,0.38)]">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#B8CDE0]/35 bg-[#141E30]/55">
           <span className="font-display text-3xl font-black text-white">
-            A<span className="text-[#38BDF8]">.</span>
+            A<span className="text-[#8FAECA]">.</span>
           </span>
         </div>
         <p className="font-display mt-2.5 text-base font-bold text-white">
           {profile.fullName}
         </p>
-        <p className="font-mono-tech mt-0.5 text-[9.5px] tracking-[0.08em] text-[#93C5FD]">
+        <p className="font-mono-tech mt-0.5 text-[9.5px] tracking-[0.08em] text-[#B8CDE0]">
           Telkom University · Informatics &apos;25
         </p>
 
         <div className="mt-3 flex flex-wrap justify-center gap-1.5 font-mono-tech text-[8.5px] font-bold">
-          <span className="rounded-[4px] border border-[#38BDF8]/35 bg-[#38BDF8]/14 px-2 py-0.5 text-[#BAE6FD]">
+          <span className="rounded-[4px] border border-[#B8CDE0]/28 bg-[#141E30]/45 px-2 py-0.5 text-[#DCE6F2]">
             {locale === "id" ? "Juara 1 FORTRAN '26" : "1st FORTRAN '26"}
           </span>
-          <span className="rounded-[4px] border border-[#38BDF8]/35 bg-[#38BDF8]/14 px-2 py-0.5 text-[#BAE6FD]">
+          <span className="rounded-[4px] border border-[#B8CDE0]/28 bg-[#141E30]/45 px-2 py-0.5 text-[#DCE6F2]">
             {locale === "id" ? "8 Proyek Selesai" : "8 Completed"}
           </span>
-          <span className="rounded-[4px] border border-[#38BDF8]/35 bg-[#38BDF8]/14 px-2 py-0.5 text-[#BAE6FD]">
+          <span className="rounded-[4px] border border-[#B8CDE0]/28 bg-[#141E30]/45 px-2 py-0.5 text-[#DCE6F2]">
             5 Live Demos
           </span>
         </div>
       </div>
 
-      <div className="relative z-10 flex items-center justify-between border-t border-[#38BDF8]/25 pt-2 font-mono-tech text-[8.5px] font-bold tracking-[0.12em] uppercase">
-        <span className="text-[#38BDF8]">BANDUNG, ID</span>
-        <span className="text-[#E2E8F0]">
+      <div className="relative z-10 flex items-center justify-between border-t border-[#B8CDE0]/22 pt-2 font-mono-tech text-[8.5px] font-bold tracking-[0.12em] uppercase">
+        <span className="text-[#B8CDE0]">BANDUNG, ID</span>
+        <span className="text-[#EDF2F7]">
           {locale === "id" ? "TAP KEMBALI ↻" : "TAP FRONT ↻"}
         </span>
       </div>

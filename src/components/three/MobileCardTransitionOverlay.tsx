@@ -313,7 +313,7 @@ export function MobileCardTransitionOverlay() {
         <div
           ref={veilRef}
           style={{ opacity: 0, willChange: "opacity" }}
-          className="pointer-events-none absolute inset-0 rounded-[10px] bg-gradient-to-br from-[#3B82F6] to-[#38BDF8]"
+          className="pointer-events-none absolute inset-0 rounded-[10px] bg-gradient-to-br from-[#141E30] via-[#243B55] to-[#35577D]"
         />
       </div>
     </div>

@@ -61,12 +61,20 @@ export function ProjectsShowcase({ locale, dict }: ProjectsShowcaseProps) {
                 className={cn(
                   "font-mono-tech relative inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs tracking-[0.12em] uppercase transition-colors",
                   selected
-                    ? "border-[#3B82F6]/65 bg-[#3B82F6]/20 text-[#F3F6FC] shadow-[0_0_20px_-6px_rgba(59,130,246,0.5)]"
-                    : "border-[#38BDF8]/20 bg-[#101727] text-[#94A3B8] hover:border-[#3B82F6]/45 hover:text-[#F3F6FC]",
+                    ? "border-[#B8CDE0]/40 bg-[#35577D] text-[#EDF2F7] shadow-[0_8px_18px_-10px_rgba(6,10,18,0.75)]"
+                    : "border-[#B8CDE0]/20 bg-[#18253A] text-[#96A8BC] hover:border-[#8FAECA]/50 hover:text-[#EDF2F7]",
                 )}
               >
-                <span>{label}</span>
-                <span className="rounded-full bg-[#090D16] px-1.5 py-0.5 text-[10px] text-[#93C5FD]">
+                <span data-keep-light-text={selected ? "true" : undefined}>{label}</span>
+                <span
+                  data-keep-light-text={selected ? "true" : undefined}
+                  className={cn(
+                    "rounded-full px-1.5 py-0.5 text-[10px]",
+                    selected
+                      ? "bg-[#141E30]/60 text-[#DCE6F2]"
+                      : "bg-[#141E30] text-[#B8CDE0]",
+                  )}
+                >
                   {count}
                 </span>
               </button>
@@ -74,14 +82,14 @@ export function ProjectsShowcase({ locale, dict }: ProjectsShowcaseProps) {
           })}
         </div>
 
-        <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#38BDF8]/18 bg-[#101727] px-5 py-3.5 text-xs leading-relaxed text-[#94A3B8]">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
+        <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#B8CDE0]/18 bg-[#18253A] px-5 py-3.5 text-xs leading-relaxed text-[#96A8BC]">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#8FAECA]" aria-hidden="true" />
           <p>{dict.projects.transparencyNote}</p>
         </div>
       </ShowcaseSection>
 
       {/* Section 2: Projects Grid — Sticky 3D Card on LEFT */}
-      <div className="mt-20 border-t border-[#38BDF8]/14 pt-16">
+      <div className="mt-20 border-t border-[#B8CDE0]/14 pt-16">
         <ShowcaseSection sectionId="projects-grid" side="left" locale={locale}>
           <div className="grid gap-6 md:grid-cols-2">
             {filteredProjects.map((project) => (
@@ -92,7 +100,7 @@ export function ProjectsShowcase({ locale, dict }: ProjectsShowcaseProps) {
           </div>
 
           {filteredProjects.length === 0 && (
-            <div className="surface-card rounded-2xl p-12 text-center text-sm text-[#94A3B8]">
+            <div className="surface-card rounded-2xl p-12 text-center text-sm text-[#96A8BC]">
               {dict.projects.emptyState}
             </div>
           )}

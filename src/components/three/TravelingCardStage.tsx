@@ -984,7 +984,7 @@ export function TravelingCardStage() {
           willChange: "transform",
           contain: "layout style",
         }}
-        className="absolute top-0 left-0 cursor-pointer rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38BDF8]"
+        className="absolute top-0 left-0 cursor-pointer rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8FAECA]"
       >
         <div
           ref={depthRef}
@@ -1031,7 +1031,7 @@ export function TravelingCardStage() {
                   {/* Thin metallic core layer for realistic edge thickness mid-flip */}
                   <div
                     style={{ transform: "translateZ(0px)" }}
-                    className="absolute inset-0 rounded-[10px] border border-[#38BDF8]/45 bg-[#CBD5E1]"
+                    className="absolute inset-0 rounded-[10px] border border-[#8FAECA]/40 bg-[#96A8BC]"
                   />
 
                   {/* Front Face (0deg, 360deg, 720deg...) */}
@@ -1052,7 +1052,7 @@ export function TravelingCardStage() {
                   />
                 </div>
 
-                {/* Pure GPU opacity-only cobalt-cyan merge veil */}
+                {/* Pure GPU opacity-only Navy Mirage satin merge veil */}
                 <div
                   ref={energyVeilRef}
                   aria-hidden="true"
@@ -1061,7 +1061,7 @@ export function TravelingCardStage() {
                     transform: "translateZ(6px)",
                     willChange: "opacity",
                   }}
-                  className="pointer-events-none absolute inset-0 rounded-[10px] bg-gradient-to-br from-[#3B82F6] to-[#38BDF8]"
+                  className="pointer-events-none absolute inset-0 rounded-[10px] bg-gradient-to-br from-[#141E30] via-[#243B55] to-[#35577D]"
                 />
               </div>
             </div>

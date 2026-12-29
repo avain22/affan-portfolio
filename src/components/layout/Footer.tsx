@@ -28,29 +28,29 @@ export function Footer({ locale, dict }: FooterProps) {
   const hasEmail = isConfiguredValue(profile.email);
 
   return (
-    <footer className="border-t border-[#38BDF8]/16 bg-[#090D16]">
+    <footer className="border-t border-[#B8CDE0]/14 bg-[#101929]">
       <div className="mx-auto max-w-6xl px-6 pt-14 pb-24 lg:px-8 lg:pb-14">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand column */}
           <div className="md:col-span-5">
             <Link
               href={`/${locale}`}
-              className="font-display inline-flex items-center gap-0.5 text-xl font-bold tracking-[0.14em] text-[#F3F6FC]"
+              className="font-display inline-flex items-center gap-0.5 text-xl font-bold tracking-[0.14em] text-[#EDF2F7]"
             >
               <span>{profile.displayName}</span>
-              <span className="text-[#3B82F6]">.</span>
+              <span className="text-[#8FAECA]">.</span>
             </Link>
-            <p className="font-mono-tech mt-3 text-xs tracking-[0.16em] text-[#38BDF8] uppercase">
+            <p className="font-mono-tech mt-3 text-xs tracking-[0.16em] text-[#8FAECA] uppercase">
               {pickLocale(profile.tagline, locale)}
             </p>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#94A3B8]">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#96A8BC]">
               {pickLocale(profile.positioning, locale)}
             </p>
           </div>
 
           {/* Navigation column */}
           <div className="md:col-span-4">
-            <h2 className="font-mono-tech text-xs font-medium tracking-[0.18em] text-[#F3F6FC] uppercase">
+            <h2 className="font-mono-tech text-xs font-medium tracking-[0.18em] text-[#EDF2F7] uppercase">
               {dict.footer.navigation}
             </h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
@@ -58,7 +58,7 @@ export function Footer({ locale, dict }: FooterProps) {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-[#94A3B8] transition-colors hover:text-[#93C5FD]"
+                    className="text-[#96A8BC] transition-colors hover:text-[#B8CDE0]"
                   >
                     {link.label}
                   </Link>
@@ -69,7 +69,7 @@ export function Footer({ locale, dict }: FooterProps) {
 
           {/* Connect column */}
           <div className="md:col-span-3">
-            <h2 className="font-mono-tech text-xs font-medium tracking-[0.18em] text-[#F3F6FC] uppercase">
+            <h2 className="font-mono-tech text-xs font-medium tracking-[0.18em] text-[#EDF2F7] uppercase">
               {dict.footer.connect}
             </h2>
             <div className="mt-4 flex flex-col gap-2.5 text-sm">
@@ -78,18 +78,18 @@ export function Footer({ locale, dict }: FooterProps) {
                   href={profile.githubUrl!}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 text-[#94A3B8] transition-colors hover:text-[#F3F6FC]"
+                  className="inline-flex items-center gap-2.5 text-[#96A8BC] transition-colors hover:text-[#EDF2F7]"
                 >
-                  <GithubIcon className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
+                  <GithubIcon className="h-4 w-4 text-[#8FAECA]" aria-hidden="true" />
                   <span>GitHub</span>
                   <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
                 </a>
               ) : (
                 <Link
                   href={`/${locale}/contact`}
-                  className="inline-flex items-center gap-2.5 text-[#94A3B8] transition-colors hover:text-[#F3F6FC]"
+                  className="inline-flex items-center gap-2.5 text-[#96A8BC] transition-colors hover:text-[#EDF2F7]"
                 >
-                  <GithubIcon className="h-4 w-4 text-[#94A3B8]/70" aria-hidden="true" />
+                  <GithubIcon className="h-4 w-4 text-[#96A8BC]/70" aria-hidden="true" />
                   <span>GitHub</span>
                 </Link>
               )}
@@ -99,18 +99,18 @@ export function Footer({ locale, dict }: FooterProps) {
                   href={profile.linkedinUrl!}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 text-[#94A3B8] transition-colors hover:text-[#F3F6FC]"
+                  className="inline-flex items-center gap-2.5 text-[#96A8BC] transition-colors hover:text-[#EDF2F7]"
                 >
-                  <LinkedinIcon className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
+                  <LinkedinIcon className="h-4 w-4 text-[#8FAECA]" aria-hidden="true" />
                   <span>LinkedIn</span>
                   <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
                 </a>
               ) : (
                 <Link
                   href={`/${locale}/contact`}
-                  className="inline-flex items-center gap-2.5 text-[#94A3B8] transition-colors hover:text-[#F3F6FC]"
+                  className="inline-flex items-center gap-2.5 text-[#96A8BC] transition-colors hover:text-[#EDF2F7]"
                 >
-                  <LinkedinIcon className="h-4 w-4 text-[#94A3B8]/70" aria-hidden="true" />
+                  <LinkedinIcon className="h-4 w-4 text-[#96A8BC]/70" aria-hidden="true" />
                   <span>LinkedIn</span>
                 </Link>
               )}
@@ -118,17 +118,17 @@ export function Footer({ locale, dict }: FooterProps) {
               {hasEmail ? (
                 <a
                   href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-2.5 text-[#94A3B8] transition-colors hover:text-[#F3F6FC]"
+                  className="inline-flex items-center gap-2.5 text-[#96A8BC] transition-colors hover:text-[#EDF2F7]"
                 >
-                  <Mail className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
+                  <Mail className="h-4 w-4 text-[#8FAECA]" aria-hidden="true" />
                   <span>{profile.email}</span>
                 </a>
               ) : (
                 <Link
                   href={`/${locale}/contact`}
-                  className="inline-flex items-center gap-2.5 text-[#94A3B8] transition-colors hover:text-[#F3F6FC]"
+                  className="inline-flex items-center gap-2.5 text-[#96A8BC] transition-colors hover:text-[#EDF2F7]"
                 >
-                  <Mail className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
+                  <Mail className="h-4 w-4 text-[#8FAECA]" aria-hidden="true" />
                   <span>{dict.nav.contact}</span>
                 </Link>
               )}
@@ -136,11 +136,11 @@ export function Footer({ locale, dict }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-[#38BDF8]/14 pt-6 text-xs text-[#94A3B8] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-[#B8CDE0]/14 pt-6 text-xs text-[#96A8BC] sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {profile.displayName}. {dict.footer.rights}
           </p>
-          <p className="font-mono-tech text-[11px] tracking-wide text-[#94A3B8]/80">
+          <p className="font-mono-tech text-[11px] tracking-wide text-[#96A8BC]/80">
             {dict.footer.builtWith}
           </p>
         </div>

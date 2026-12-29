@@ -38,11 +38,11 @@ type MagneticButtonProps = MagneticButtonLinkProps | MagneticButtonActionProps;
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-gradient-to-r from-[#2563EB] to-[#3B82F6] text-[#F3F6FC] border border-[#93C5FD]/30 shadow-[0_10px_28px_-10px_rgba(59,130,246,0.65)] hover:from-[#3B82F6] hover:to-[#38BDF8] hover:shadow-[0_14px_34px_-8px_rgba(56,189,248,0.55)]",
+    "bg-gradient-to-r from-[#233853] to-[#35577D] text-[#EDF2F7] border border-[#B8CDE0]/30 shadow-[0_12px_26px_-12px_rgba(6,10,18,0.75)] hover:from-[#2C4768] hover:to-[#416894] hover:border-[#B8CDE0]/50",
   secondary:
-    "bg-[#101727] text-[#F3F6FC] border border-[#94A3B8]/24 hover:border-[#38BDF8]/65 hover:bg-[#162036]",
+    "bg-[#18253A] text-[#EDF2F7] border border-[#B8CDE0]/22 hover:border-[#8FAECA]/55 hover:bg-[#21334E]",
   ghost:
-    "bg-transparent text-[#94A3B8] border border-transparent hover:text-[#F3F6FC] hover:border-[#94A3B8]/25 hover:bg-[#101727]",
+    "bg-transparent text-[#96A8BC] border border-transparent hover:text-[#EDF2F7] hover:border-[#B8CDE0]/22 hover:bg-[#18253A]",
 };
 
 const sizeClasses: Record<Size, string> = {

@@ -19,7 +19,7 @@ function renderVariantBody(face: DynamicCardFace) {
     case "portrait":
       return (
         <div className="relative z-10 my-3 flex flex-1 flex-col justify-between">
-          <div className="relative aspect-[4/4.25] w-full overflow-hidden rounded-[6px] border border-[#0F172A]/18 bg-[#090D16]">
+          <div className="relative aspect-[4/4.25] w-full overflow-hidden rounded-[6px] border border-[#141E30]/18 bg-[#141E30]">
             <Image
               src={withBasePath(profile.profileImage)}
               alt={`${profile.fullName} portrait`}
@@ -29,10 +29,10 @@ function renderVariantBody(face: DynamicCardFace) {
               sizes="300px"
               className="scale-[1.12] object-cover object-[50%_44%]"
             />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#090D16]/85 to-transparent" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#141E30]/85 to-transparent" />
             {face.statusBadge && (
-              <span className="font-mono-tech absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-[4px] border border-[#38BDF8]/50 bg-[#090D16]/90 px-2 py-0.5 text-[9.5px] font-semibold tracking-[0.12em] text-[#E0F2FE]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
+              <span className="font-mono-tech absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-[4px] border border-[#B8CDE0]/35 bg-[#141E30]/92 px-2 py-0.5 text-[9.5px] font-semibold tracking-[0.12em] text-[#EDF2F7]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#8FAECA]" />
                 {face.statusBadge}
               </span>
             )}
@@ -80,7 +80,7 @@ function renderVariantBody(face: DynamicCardFace) {
           )}
 
           {face.quoteText && (
-            <div className="mt-3 rounded-[6px] border-l-[3px] border-[#2563EB] bg-[#0B1324] px-3 py-2.5 text-[11.5px] leading-relaxed text-[#E2E8F0] italic">
+            <div className="mt-3 rounded-[6px] border-l-[3px] border-[#35577D] bg-[#141E30] px-3 py-2.5 text-[11.5px] leading-relaxed text-[#DCE6F2] italic">
               &ldquo;{face.quoteText}&rdquo;
             </div>
           )}
@@ -99,19 +99,19 @@ function renderVariantBody(face: DynamicCardFace) {
             </p>
           </div>
 
-          <div className="mt-2.5 overflow-hidden rounded-[6px] border border-[#0F172A]/25 bg-[#09101E]">
-            <div className="flex items-center justify-between bg-[#142038] px-2.5 py-1.5 font-mono-tech text-[9.5px] text-[#93C5FD]">
+          <div className="mt-2.5 overflow-hidden rounded-[6px] border border-[#141E30]/25 bg-[#141E30]">
+            <div className="flex items-center justify-between bg-[#1F314A] px-2.5 py-1.5 font-mono-tech text-[9.5px] text-[#B8CDE0]">
               <span className="flex items-center gap-1">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#3B82F6]" />
-                <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
-                <span className="h-1.5 w-1.5 rounded-full bg-[#94A3B8]/40" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#35577D]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#8FAECA]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#96A8BC]/40" />
               </span>
               <span className="truncate">{face.terminalTitle ?? "code.alg"}</span>
             </div>
-            <div className="space-y-1 px-2.5 py-2 font-mono-tech text-[10.5px] leading-relaxed text-[#E2E8F0]">
+            <div className="space-y-1 px-2.5 py-2 font-mono-tech text-[10.5px] leading-relaxed text-[#EDF2F7]">
               {(face.terminalLines ?? face.highlights).slice(0, 3).map((line) => (
                 <p key={line} className="truncate">
-                  <span className="text-[#38BDF8]">› </span>
+                  <span className="text-[#8FAECA]">› </span>
                   {line}
                 </p>
               ))}
@@ -129,8 +129,8 @@ function renderVariantBody(face: DynamicCardFace) {
                   <span
                     className={
                       row.tone === "emerald"
-                        ? "font-mono-tech shrink-0 rounded-[4px] bg-emerald-600 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-white"
-                        : "font-mono-tech shrink-0 rounded-[4px] bg-[#1D4ED8] px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-white"
+                        ? "font-mono-tech shrink-0 rounded-[4px] bg-[#2D6A54] px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-white"
+                        : "font-mono-tech shrink-0 rounded-[4px] bg-[#35577D] px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-white"
                     }
                   >
                     {row.badge}
@@ -181,7 +181,7 @@ function renderVariantBody(face: DynamicCardFace) {
                         key={seg}
                         className={
                           seg <= meter.level
-                            ? "h-1.5 w-3.5 rounded-[2px] bg-gradient-to-r from-[#1D4ED8] to-[#38BDF8]"
+                            ? "h-1.5 w-3.5 rounded-[2px] bg-gradient-to-r from-[#141E30] to-[#35577D]"
                             : "h-1.5 w-3.5 rounded-[2px] bg-[#64748B]/25"
                         }
                       />
@@ -206,12 +206,12 @@ function renderVariantBody(face: DynamicCardFace) {
             </p>
           </div>
 
-          <div className="relative mt-3 ml-1.5 space-y-3 border-l-2 border-[#2563EB] pl-3.5">
+          <div className="relative mt-3 ml-1.5 space-y-3 border-l-2 border-[#35577D] pl-3.5">
             {(face.timelineNodes ?? []).slice(0, 3).map((node) => (
               <div key={`${node.period}-${node.title}`} className="relative">
                 <span
                   aria-hidden="true"
-                  className="absolute top-1.5 -left-[1.22rem] h-2.5 w-2.5 rotate-45 rounded-[2px] border border-white bg-[#2563EB]"
+                  className="absolute top-1.5 -left-[1.22rem] h-2.5 w-2.5 rotate-45 rounded-[2px] border border-white bg-[#35577D]"
                 />
                 <p className="signature-accent font-mono-tech text-[9.5px] font-bold tracking-[0.14em] uppercase">
                   {node.period}
@@ -230,9 +230,9 @@ function renderVariantBody(face: DynamicCardFace) {
       return (
         <div className="relative z-10 my-3.5 flex flex-1 flex-col items-center justify-between text-center">
           <div className="flex flex-col items-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-[7px] border border-[#2563EB] bg-[#09101E]">
+            <div className="flex h-14 w-14 items-center justify-center rounded-[7px] border border-[#35577D] bg-[#141E30]">
               <span className="font-display text-3xl font-bold text-white">
-                A<span className="text-[#38BDF8]">.</span>
+                A<span className="text-[#8FAECA]">.</span>
               </span>
             </div>
             <h3 className="signature-ink font-display mt-3 text-[1.45rem] leading-tight font-bold tracking-tight">
@@ -247,9 +247,9 @@ function renderVariantBody(face: DynamicCardFace) {
             {(face.channelRows ?? []).slice(0, 3).map((ch) => (
               <div
                 key={ch.label}
-                className="font-mono-tech flex items-center justify-between gap-2 rounded-[5px] bg-[#0B1324] px-2.5 py-2 text-[10.5px] text-[#F1F5F9]"
+                className="font-mono-tech flex items-center justify-between gap-2 rounded-[5px] bg-[#141E30] px-2.5 py-2 text-[10.5px] text-[#EDF2F7]"
               >
-                <span className="font-semibold tracking-[0.12em] text-[#38BDF8]">
+                <span className="font-semibold tracking-[0.12em] text-[#8FAECA]">
                   {ch.label}
                 </span>
                 <span className="truncate">{ch.value}</span>
@@ -300,7 +300,7 @@ export function CardFaceVisual({
         <div
           aria-hidden="true"
           style={{ opacity: hovered ? 1 : 0 }}
-          className="pointer-events-none absolute inset-0 rounded-[10px] border-2 border-[#38BDF8]/80 transition-opacity duration-200"
+          className="pointer-events-none absolute inset-0 rounded-[10px] border-2 border-[#8FAECA]/70 transition-opacity duration-200"
         />
 
         <div
@@ -315,9 +315,9 @@ export function CardFaceVisual({
         </p>
 
         <div className="relative z-10 flex flex-col items-center">
-          <div className="flex h-24 w-24 items-center justify-center rounded-[8px] border border-[#2563EB] bg-[#09101E] shadow-lg">
+          <div className="flex h-24 w-24 items-center justify-center rounded-[8px] border border-[#35577D] bg-[#141E30] shadow-lg">
             <span className="font-display text-4xl font-bold text-white">
-              A<span className="text-[#38BDF8]">.</span>
+              A<span className="text-[#8FAECA]">.</span>
             </span>
           </div>
           <p className="signature-ink font-display mt-5 text-xl font-bold">
@@ -361,14 +361,14 @@ export function CardFaceVisual({
         </span>
       </div>
 
-      {/* Opacity-only pre-painted hover border glow */}
+      {/* Opacity-only pre-painted matte steel hover border */}
       <div
         aria-hidden="true"
         style={{ opacity: hovered ? 1 : 0 }}
-        className="pointer-events-none absolute inset-0 rounded-[10px] border-2 border-[#38BDF8]/80 transition-opacity duration-200"
+        className="pointer-events-none absolute inset-0 rounded-[10px] border-2 border-[#8FAECA]/70 transition-opacity duration-200"
       />
 
-      {/* Dynamic cursor-tracking specular prismatic glare (GPU translate3d, 0 repaints) */}
+      {/* Dynamic cursor-tracking satin specular glare (GPU translate3d, 0 repaints) */}
       <div
         ref={glareRef}
         aria-hidden="true"
@@ -379,7 +379,7 @@ export function CardFaceVisual({
       {/* Top accent bar + step badge */}
       <div className="relative z-10">
         <div className="flex items-center justify-between gap-2">
-          <span className="h-[3.5px] w-14 rounded-[2px] bg-gradient-to-r from-[#1D4ED8] to-[#38BDF8]" />
+          <span className="h-[3.5px] w-14 rounded-[2px] bg-gradient-to-r from-[#141E30] to-[#35577D]" />
           <span className="signature-badge font-mono-tech rounded-[4px] px-2.5 py-0.5 text-[10px] font-bold tracking-[0.14em]">
             {face.step}
           </span>

@@ -74,10 +74,10 @@ export function HomeHighlightsSection({ locale, dict }: HomeHighlightsSectionPro
                     key={metric.label}
                     className="surface-card rounded-2xl p-4 sm:p-5"
                   >
-                    <p className="font-display text-xl font-bold tracking-tight text-[#38BDF8] sm:text-2xl">
+                    <p className="font-display text-xl font-bold tracking-tight text-[#B8CDE0] sm:text-2xl">
                       {metric.value}
                     </p>
-                    <p className="mt-1.5 text-xs leading-snug text-[#94A3B8]">
+                    <p className="mt-1.5 text-xs leading-snug text-[#96A8BC]">
                       {metric.label}
                     </p>
                   </div>
@@ -89,14 +89,14 @@ export function HomeHighlightsSection({ locale, dict }: HomeHighlightsSectionPro
             <div className="mt-10">
               <Reveal>
                 <div className="flex items-center gap-2">
-                  <Award className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
-                  <p className="font-mono-tech text-xs tracking-[0.2em] text-[#38BDF8] uppercase">
+                  <Award className="h-4 w-4 text-[#8FAECA]" aria-hidden="true" />
+                  <p className="font-mono-tech text-xs tracking-[0.2em] text-[#8FAECA] uppercase">
                     {locale === "id"
                       ? "Prestasi, Sertifikat & Bukti Karya"
                       : "Achievements, Certificates & Proof"}
                   </p>
                 </div>
-                <h2 className="font-display mt-2.5 text-2xl font-bold tracking-tight text-[#F3F6FC] sm:text-3xl">
+                <h2 className="font-display mt-2.5 text-2xl font-bold tracking-tight text-[#EDF2F7] sm:text-3xl">
                   {locale === "id"
                     ? "Hasil Nyata yang Bisa Langsung Diuji."
                     : "Verified Results You Can Test Live."}
@@ -114,27 +114,27 @@ export function HomeHighlightsSection({ locale, dict }: HomeHighlightsSectionPro
                         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-mono-tech rounded-full border border-[#38BDF8]/30 bg-[#3B82F6]/15 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.14em] text-[#38BDF8] uppercase">
+                              <span className="font-mono-tech rounded-full border border-[#B8CDE0]/26 bg-[#35577D]/40 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.14em] text-[#DCE6F2] uppercase">
                                 {pickLocale(item.badge, locale)}
                               </span>
-                              <span className="font-mono-tech text-[11px] text-[#94A3B8]">
+                              <span className="font-mono-tech text-[11px] text-[#96A8BC]">
                                 {item.period}
                               </span>
                             </div>
 
-                            <h3 className="font-display mt-2 text-base font-bold text-[#F3F6FC] sm:text-lg">
+                            <h3 className="font-display mt-2 text-base font-bold text-[#EDF2F7] sm:text-lg">
                               {pickLocale(item.title, locale)}
                             </h3>
-                            <p className="font-mono-tech mt-1 text-[11px] text-[#93C5FD]">
+                            <p className="font-mono-tech mt-1 text-[11px] text-[#B8CDE0]">
                               {pickLocale(item.highlightMetric, locale)}
                             </p>
-                            <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
+                            <p className="mt-2 text-sm leading-relaxed text-[#96A8BC]">
                               {pickLocale(item.summary, locale)}
                             </p>
                           </div>
 
                           {item.certificateImage && (
-                            <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-xl border border-[#38BDF8]/25 bg-[#090D16] sm:w-36">
+                            <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-xl border border-[#B8CDE0]/22 bg-[#141E30] sm:w-36">
                               <Image
                                 src={withBasePath(item.certificateImage)}
                                 alt={pickLocale(item.title, locale)}
@@ -147,13 +147,13 @@ export function HomeHighlightsSection({ locale, dict }: HomeHighlightsSectionPro
                         </div>
 
                         {(hasProof || hasSecondary) && (
-                          <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-[#38BDF8]/12 pt-3.5">
+                          <div className="mt-4 flex flex-wrap items-center gap-2.5 border-t border-[#B8CDE0]/14 pt-3.5">
                             {hasProof && (
                               <a
                                 href={item.proofUrl!}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/12 px-3 py-1 text-[10.5px] font-semibold text-emerald-300 transition-colors hover:border-emerald-400/70 hover:bg-emerald-500/20"
+                                className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[#8EC5AE]/35 bg-[#2D6A54]/22 px-3 py-1 text-[10.5px] font-semibold text-[#96C7B2] transition-colors hover:border-[#8EC5AE]/65 hover:bg-[#2D6A54]/35"
                               >
                                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
                                 <span>
@@ -169,7 +169,7 @@ export function HomeHighlightsSection({ locale, dict }: HomeHighlightsSectionPro
                                 href={item.secondaryUrl!}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="font-mono-tech inline-flex items-center gap-1 text-[11px] font-medium text-[#93C5FD] transition-colors hover:text-[#F3F6FC]"
+                                className="font-mono-tech inline-flex items-center gap-1 text-[11px] font-medium text-[#B8CDE0] transition-colors hover:text-[#EDF2F7]"
                               >
                                 <span>
                                   {item.secondaryLabel
@@ -192,15 +192,15 @@ export function HomeHighlightsSection({ locale, dict }: HomeHighlightsSectionPro
       </section>
 
       {/* Section 3: Selected Work — Sticky 3D Card on RIGHT */}
-      <section className="border-t border-[#38BDF8]/12 py-20 lg:py-24">
+      <section className="border-t border-[#B8CDE0]/14 py-20 lg:py-24">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
           <ShowcaseSection sectionId="home-projects" side="right" locale={locale}>
             <Reveal className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
               <div className="max-w-xl">
-                <p className="font-mono-tech text-xs tracking-[0.22em] text-[#38BDF8] uppercase">
+                <p className="font-mono-tech text-xs tracking-[0.22em] text-[#8FAECA] uppercase">
                   {dict.home.featuredProjectsEyebrow}
                 </p>
-                <h2 className="font-display mt-2.5 text-3xl font-bold tracking-tight text-[#F3F6FC] sm:text-4xl">
+                <h2 className="font-display mt-2.5 text-3xl font-bold tracking-tight text-[#EDF2F7] sm:text-4xl">
                   {dict.home.featuredProjectsTitle}
                 </h2>
               </div>
@@ -222,14 +222,14 @@ export function HomeHighlightsSection({ locale, dict }: HomeHighlightsSectionPro
       </section>
 
       {/* Section 4: Explore Further — Sticky 3D Card on LEFT */}
-      <section className="border-t border-[#38BDF8]/12 py-20 lg:py-24">
+      <section className="border-t border-[#B8CDE0]/14 py-20 lg:py-24">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
           <ShowcaseSection sectionId="home-explore" side="left" locale={locale}>
             <Reveal>
-              <p className="font-mono-tech text-xs tracking-[0.22em] text-[#38BDF8] uppercase">
+              <p className="font-mono-tech text-xs tracking-[0.22em] text-[#8FAECA] uppercase">
                 {dict.home.quickLinksEyebrow}
               </p>
-              <h2 className="font-display mt-2.5 text-2xl font-bold tracking-tight text-[#F3F6FC] sm:text-3xl">
+              <h2 className="font-display mt-2.5 text-2xl font-bold tracking-tight text-[#EDF2F7] sm:text-3xl">
                 {dict.home.quickLinksTitle}
               </h2>
             </Reveal>
@@ -242,19 +242,19 @@ export function HomeHighlightsSection({ locale, dict }: HomeHighlightsSectionPro
                     className="surface-card group flex h-full flex-col justify-between rounded-2xl p-5 sm:p-6"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono-tech text-xs tracking-[0.2em] text-[#38BDF8]">
+                      <span className="font-mono-tech text-xs tracking-[0.2em] text-[#8FAECA]">
                         {item.index}
                       </span>
                       <ArrowUpRight
-                        className="h-4 w-4 text-[#94A3B8] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#3B82F6]"
+                        className="h-4 w-4 text-[#96A8BC] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#B8CDE0]"
                         aria-hidden="true"
                       />
                     </div>
                     <div className="mt-6">
-                      <h3 className="font-display text-lg font-semibold text-[#F3F6FC]">
+                      <h3 className="font-display text-lg font-semibold text-[#EDF2F7]">
                         {item.title}
                       </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#94A3B8]">
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#96A8BC]">
                         {item.desc}
                       </p>
                     </div>
@@ -267,7 +267,7 @@ export function HomeHighlightsSection({ locale, dict }: HomeHighlightsSectionPro
       </section>
 
       {/* Section 5: Final Contact CTA — Sticky 3D Card on RIGHT */}
-      <section className="border-t border-[#38BDF8]/12 py-20 lg:py-24">
+      <section className="border-t border-[#B8CDE0]/14 py-20 lg:py-24">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
           <ShowcaseSection sectionId="home-contact" side="right" locale={locale}>
             <Reveal>
@@ -275,14 +275,14 @@ export function HomeHighlightsSection({ locale, dict }: HomeHighlightsSectionPro
                 className="glass-panel relative overflow-hidden rounded-3xl px-7 py-10 sm:px-11 lg:py-14"
                 style={{
                   backgroundImage:
-                    "radial-gradient(circle at 92% 15%, rgba(59,130,246,0.2) 0%, rgba(14,21,36,0) 50%)",
+                    "radial-gradient(circle at 92% 15%, rgba(53,87,125,0.28) 0%, rgba(20,30,48,0) 54%)",
                 }}
               >
                 <div className="relative max-w-2xl">
-                  <p className="font-mono-tech text-xs tracking-[0.22em] text-[#38BDF8] uppercase">
+                  <p className="font-mono-tech text-xs tracking-[0.22em] text-[#8FAECA] uppercase">
                     {dict.home.ctaEyebrow}
                   </p>
-                  <h2 className="font-display mt-3 text-2xl font-bold tracking-tight text-[#F3F6FC] sm:text-3xl lg:text-4xl">
+                  <h2 className="font-display mt-3 text-2xl font-bold tracking-tight text-[#EDF2F7] sm:text-3xl lg:text-4xl">
                     {dict.home.ctaTitle}
                   </h2>
                   <div className="mt-7">

@@ -66,21 +66,21 @@ export function CvActionButton({
           role="dialog"
           aria-modal="true"
           aria-labelledby="cv-dialog-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#090D16]/82 px-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0E1624]/82 px-4 backdrop-blur-md"
           onClick={() => setModalOpen(false)}
         >
           <div
-            className="w-full max-w-md rounded-2xl border border-[#38BDF8]/25 bg-[#0F1624] p-6 shadow-2xl"
+            className="w-full max-w-md rounded-2xl border border-[#B8CDE0]/22 bg-[#182438] p-6 shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="font-mono-tech text-[11px] tracking-[0.2em] text-[#38BDF8] uppercase">
+                <p className="font-mono-tech text-[11px] tracking-[0.2em] text-[#8FAECA] uppercase">
                   DOCUMENT // CV
                 </p>
                 <h2
                   id="cv-dialog-title"
-                  className="font-display mt-1 text-xl font-semibold text-[#F3F6FC]"
+                  className="font-display mt-1 text-xl font-semibold text-[#EDF2F7]"
                 >
                   {dict.cvModal.title}
                 </h2>
@@ -89,13 +89,13 @@ export function CvActionButton({
                 type="button"
                 onClick={() => setModalOpen(false)}
                 aria-label={dict.cvModal.close}
-                className="rounded-lg p-1.5 text-[#94A3B8] transition-colors hover:bg-[#1A243B] hover:text-[#F3F6FC]"
+                className="rounded-lg p-1.5 text-[#96A8BC] transition-colors hover:bg-[#243855] hover:text-[#EDF2F7]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <p className="mt-4 text-sm leading-relaxed text-[#94A3B8]">
+            <p className="mt-4 text-sm leading-relaxed text-[#96A8BC]">
               {dict.cvModal.pendingMessage}
             </p>
 
@@ -103,14 +103,15 @@ export function CvActionButton({
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-full border border-[#38BDF8]/25 px-4 py-2 text-xs font-medium text-[#94A3B8] transition-colors hover:border-[#38BDF8]/55 hover:text-[#F3F6FC]"
+                className="rounded-full border border-[#B8CDE0]/24 px-4 py-2 text-xs font-medium text-[#96A8BC] transition-colors hover:border-[#8FAECA]/60 hover:text-[#EDF2F7]"
               >
                 {dict.cvModal.close}
               </button>
               <Link
                 href={`/${locale}/contact?topic=cv`}
                 onClick={() => setModalOpen(false)}
-                className="inline-flex items-center gap-2 rounded-full bg-[#3B82F6] px-4 py-2 text-xs font-medium text-[#F3F6FC] transition-colors hover:bg-[#2563EB]"
+                data-keep-light-text="true"
+                className="inline-flex items-center gap-2 rounded-full bg-[#35577D] px-4 py-2 text-xs font-medium text-[#EDF2F7] transition-colors hover:bg-[#416894]"
               >
                 <span>{dict.cvModal.goToContact}</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

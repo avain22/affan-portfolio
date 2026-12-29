@@ -9,24 +9,24 @@ interface StatusBadgeProps {
 
 const statusStyles: Record<ProjectStatus, { badge: string; dot: string }> = {
   planned: {
-    badge: "border-[#38BDF8]/30 bg-[#131B2E] text-[#93C5FD]",
-    dot: "bg-[#38BDF8]",
+    badge: "border-[#B8CDE0]/28 bg-[#21334E] text-[#B8CDE0]",
+    dot: "bg-[#8FAECA]",
   },
   concept: {
-    badge: "border-[#94A3B8]/30 bg-[#131B2E] text-[#94A3B8]",
-    dot: "bg-[#94A3B8]",
+    badge: "border-[#96A8BC]/28 bg-[#21334E] text-[#96A8BC]",
+    dot: "bg-[#96A8BC]",
   },
   "in-progress": {
-    badge: "border-[#3B82F6]/50 bg-[#3B82F6]/20 text-[#F3F6FC]",
-    dot: "bg-[#3B82F6]",
+    badge: "border-[#8FAECA]/45 bg-[#35577D]/40 text-[#EDF2F7]",
+    dot: "bg-[#8FAECA]",
   },
   "previous-experience": {
-    badge: "border-amber-300/35 bg-amber-400/12 text-amber-200",
+    badge: "border-amber-300/30 bg-amber-400/10 text-amber-200",
     dot: "bg-amber-300",
   },
   completed: {
-    badge: "border-emerald-400/35 bg-emerald-400/12 text-emerald-200",
-    dot: "bg-emerald-400",
+    badge: "border-[#8EC5AE]/35 bg-[#2D6A54]/25 text-[#96C7B2]",
+    dot: "bg-[#8EC5AE]",
   },
 };
 

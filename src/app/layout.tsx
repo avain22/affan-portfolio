@@ -37,8 +37,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#090D16" },
-    { media: "(prefers-color-scheme: light)", color: "#F4F7FC" },
+    { media: "(prefers-color-scheme: dark)", color: "#141E30" },
+    { media: "(prefers-color-scheme: light)", color: "#F2F5F8" },
   ],
   colorScheme: "dark light",
 };
@@ -68,7 +68,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="antialiased selection:bg-[#3B82F6]/30">
+      <body className="antialiased selection:bg-[#35577D]/45">
         {children}
       </body>
     </html>

@@ -40,17 +40,17 @@ function ExperienceCardItem({
       <li className="relative">
         <span
           aria-hidden="true"
-          className="absolute top-7 -left-[1.68rem] flex h-5 w-5 items-center justify-center rounded-full border border-[#3B82F6]/65 bg-[#090D16] shadow-[0_0_16px_rgba(59,130,246,0.5)] sm:-left-[2.45rem]"
+          className="absolute top-7 -left-[1.68rem] flex h-5 w-5 items-center justify-center rounded-full border border-[#B8CDE0]/45 bg-[#141E30] sm:-left-[2.45rem]"
         >
-          <span className="h-2 w-2 rounded-full bg-[#93C5FD]" />
+          <span className="h-2 w-2 rounded-full bg-[#8FAECA]" />
         </span>
 
         <article className="surface-card rounded-3xl p-5 sm:p-7">
           {/* Compact scannable header: Logo/Badge + Org Link + Position + Period */}
-          <div className="flex flex-col justify-between gap-4 border-b border-[#38BDF8]/14 pb-5 sm:flex-row sm:items-start">
+          <div className="flex flex-col justify-between gap-4 border-b border-[#B8CDE0]/14 pb-5 sm:flex-row sm:items-start">
             <div className="flex items-start gap-3.5">
               {/* Organization Logo or Crisp Monogram Emblem */}
-              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#38BDF8]/28 bg-[#0B1221] shadow-sm">
+              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#B8CDE0]/24 bg-[#141E30] shadow-sm">
                 {entry.logo ? (
                   <Image
                     src={withBasePath(entry.logo)}
@@ -60,7 +60,7 @@ function ExperienceCardItem({
                     className="object-contain p-1.5"
                   />
                 ) : (
-                  <span className="font-mono-tech text-[10px] font-bold tracking-[0.08em] text-[#38BDF8]">
+                  <span className="font-mono-tech text-[10px] font-bold tracking-[0.08em] text-[#B8CDE0]">
                     {entry.badgeCode}
                   </span>
                 )}
@@ -73,13 +73,13 @@ function ExperienceCardItem({
                       href={entry.organizationUrl!}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono-tech inline-flex items-center gap-1 text-xs font-medium tracking-[0.12em] text-[#38BDF8] uppercase transition-colors hover:text-[#93C5FD]"
+                      className="font-mono-tech inline-flex items-center gap-1 text-xs font-medium tracking-[0.12em] text-[#8FAECA] uppercase transition-colors hover:text-[#B8CDE0]"
                     >
                       <span>{entry.organization}</span>
                       <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     </a>
                   ) : (
-                    <span className="font-mono-tech text-xs font-medium tracking-[0.12em] text-[#38BDF8] uppercase">
+                    <span className="font-mono-tech text-xs font-medium tracking-[0.12em] text-[#8FAECA] uppercase">
                       {entry.organization}
                     </span>
                   )}
@@ -91,20 +91,20 @@ function ExperienceCardItem({
                   )}
                 </div>
 
-                <h2 className="font-display mt-1.5 text-lg font-bold text-[#F3F6FC] sm:text-xl">
+                <h2 className="font-display mt-1.5 text-lg font-bold text-[#EDF2F7] sm:text-xl">
                   {pickLocale(entry.position, locale)}
                 </h2>
               </div>
             </div>
 
-            <div className="font-mono-tech inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#38BDF8]/20 bg-[#131B2E]/85 px-3 py-1 text-[11px] text-[#94A3B8]">
-              <Calendar className="h-3.5 w-3.5 text-[#3B82F6]" aria-hidden="true" />
+            <div className="font-mono-tech inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#B8CDE0]/20 bg-[#21334E]/85 px-3 py-1 text-[11px] text-[#96A8BC]">
+              <Calendar className="h-3.5 w-3.5 text-[#8FAECA]" aria-hidden="true" />
               <span>{pickLocale(entry.period, locale)}</span>
             </div>
           </div>
 
           {/* Concise 1-sentence summary */}
-          <p className="mt-4 text-sm leading-relaxed text-[#F3F6FC]/85">
+          <p className="mt-4 text-sm leading-relaxed text-[#EDF2F7]/85">
             {pickLocale(entry.summary, locale)}
           </p>
 
@@ -114,7 +114,7 @@ function ExperienceCardItem({
               {highlights.map((chip) => (
                 <span
                   key={chip}
-                  className="font-mono-tech rounded-lg border border-[#38BDF8]/22 bg-[#131B2E]/80 px-2.5 py-1 text-[11px] font-medium text-[#93C5FD]"
+                  className="font-mono-tech rounded-lg border border-[#B8CDE0]/20 bg-[#21334E]/80 px-2.5 py-1 text-[11px] font-medium text-[#B8CDE0]"
                 >
                   {chip}
                 </span>
@@ -123,12 +123,12 @@ function ExperienceCardItem({
           )}
 
           {/* Expandable Details Toggle — keeps initial screen crisp & clutter-free */}
-          <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#38BDF8]/12 pt-4">
+          <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#B8CDE0]/14 pt-4">
             <button
               type="button"
               onClick={() => setExpanded((prev) => !prev)}
               aria-expanded={expanded}
-              className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/28 bg-[#0B1221]/85 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.1em] text-[#93C5FD] uppercase transition-colors hover:border-[#3B82F6] hover:text-[#F3F6FC]"
+              className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#B8CDE0]/24 bg-[#141E30]/85 px-3.5 py-1.5 text-[11px] font-medium tracking-[0.1em] text-[#B8CDE0] uppercase transition-colors hover:border-[#8FAECA] hover:text-[#EDF2F7]"
             >
               <span>
                 {expanded
@@ -152,7 +152,7 @@ function ExperienceCardItem({
                 href={entry.organizationUrl!}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono-tech inline-flex items-center gap-1 text-[11px] text-[#94A3B8] transition-colors hover:text-[#38BDF8]"
+                className="font-mono-tech inline-flex items-center gap-1 text-[11px] text-[#96A8BC] transition-colors hover:text-[#B8CDE0]"
               >
                 <span>{locale === "id" ? "Tautan Bukti" : "Verify Link"}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -161,16 +161,16 @@ function ExperienceCardItem({
           </div>
 
           {expanded && (
-            <div className="mt-5 grid gap-5 border-t border-[#38BDF8]/12 pt-5 md:grid-cols-3">
+            <div className="mt-5 grid gap-5 border-t border-[#B8CDE0]/14 pt-5 md:grid-cols-3">
               <div>
-                <h3 className="font-mono-tech text-[11px] tracking-[0.18em] text-[#38BDF8] uppercase">
+                <h3 className="font-mono-tech text-[11px] tracking-[0.18em] text-[#8FAECA] uppercase">
                   {dict.experience.responsibilities}
                 </h3>
-                <ul className="mt-2.5 space-y-2 text-sm text-[#94A3B8]">
+                <ul className="mt-2.5 space-y-2 text-sm text-[#96A8BC]">
                   {responsibilities.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <span
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#3B82F6]"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#35577D]"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -180,14 +180,14 @@ function ExperienceCardItem({
               </div>
 
               <div>
-                <h3 className="font-mono-tech text-[11px] tracking-[0.18em] text-[#38BDF8] uppercase">
+                <h3 className="font-mono-tech text-[11px] tracking-[0.18em] text-[#8FAECA] uppercase">
                   {dict.experience.contributions}
                 </h3>
-                <ul className="mt-2.5 space-y-2 text-sm text-[#94A3B8]">
+                <ul className="mt-2.5 space-y-2 text-sm text-[#96A8BC]">
                   {contributions.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <span
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#38BDF8]"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8FAECA]"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -197,14 +197,14 @@ function ExperienceCardItem({
               </div>
 
               <div>
-                <h3 className="font-mono-tech text-[11px] tracking-[0.18em] text-[#38BDF8] uppercase">
+                <h3 className="font-mono-tech text-[11px] tracking-[0.18em] text-[#8FAECA] uppercase">
                   {dict.experience.achievements}
                 </h3>
-                <ul className="mt-2.5 space-y-2 text-sm text-[#94A3B8]">
+                <ul className="mt-2.5 space-y-2 text-sm text-[#96A8BC]">
                   {achievements.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <span
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#94A3B8]"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#96A8BC]"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -216,11 +216,11 @@ function ExperienceCardItem({
           )}
 
           {entry.images.length > 0 && (
-            <div className="mt-5 grid gap-4 border-t border-[#38BDF8]/14 pt-5 sm:grid-cols-2">
+            <div className="mt-5 grid gap-4 border-t border-[#B8CDE0]/14 pt-5 sm:grid-cols-2">
               {entry.images.map((img) => (
                 <div
                   key={img.src}
-                  className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#38BDF8]/18 bg-[#090D16]"
+                  className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#B8CDE0]/18 bg-[#141E30]"
                 >
                   <Image
                     src={withBasePath(img.src)}
@@ -261,8 +261,8 @@ export function ExperienceTimeline({ locale, dict }: ExperienceTimelineProps) {
 
         {hasPlaceholders && (
           <Reveal delay={0.05} className="mt-8">
-            <div className="glass-panel flex items-start gap-3 rounded-2xl px-5 py-4 text-xs leading-relaxed text-[#94A3B8]">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" aria-hidden="true" />
+            <div className="glass-panel flex items-start gap-3 rounded-2xl px-5 py-4 text-xs leading-relaxed text-[#96A8BC]">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#8FAECA]" aria-hidden="true" />
               <p>{dict.experience.placeholderNotice}</p>
             </div>
           </Reveal>
@@ -271,7 +271,7 @@ export function ExperienceTimeline({ locale, dict }: ExperienceTimelineProps) {
         <div className="relative mt-12 pl-8 sm:pl-12">
           <div
             aria-hidden="true"
-            className="absolute top-3 bottom-3 left-3 w-px bg-gradient-to-b from-[#3B82F6]/80 via-[#38BDF8]/35 to-transparent sm:left-4"
+            className="absolute top-3 bottom-3 left-3 w-px bg-gradient-to-b from-[#35577D] via-[#8FAECA]/35 to-transparent sm:left-4"
           />
           <ol className="space-y-6">
             {experiences.slice(0, 2).map((entry, idx) => (
@@ -288,12 +288,12 @@ export function ExperienceTimeline({ locale, dict }: ExperienceTimelineProps) {
       </ShowcaseSection>
 
       {/* Section 2: HIPMI (Business Ideation & Leadership) — Sticky 3D Card on LEFT */}
-      <div className="mt-16 border-t border-[#38BDF8]/14 pt-14">
+      <div className="mt-16 border-t border-[#B8CDE0]/14 pt-14">
         <ShowcaseSection sectionId="experience-hipmi" side="left" locale={locale}>
           <div className="relative pl-8 sm:pl-12">
             <div
               aria-hidden="true"
-              className="absolute top-3 bottom-3 left-3 w-px bg-gradient-to-b from-[#38BDF8]/70 via-[#3B82F6]/30 to-transparent sm:left-4"
+              className="absolute top-3 bottom-3 left-3 w-px bg-gradient-to-b from-[#8FAECA]/50 via-[#35577D]/40 to-transparent sm:left-4"
             />
             <ol className="space-y-6">
               {experiences.slice(2, 4).map((entry, idx) => (
@@ -311,12 +311,12 @@ export function ExperienceTimeline({ locale, dict }: ExperienceTimelineProps) {
       </div>
 
       {/* Section 3: HIMAMIRA (Campus Organizational Leadership) — Sticky 3D Card on RIGHT */}
-      <div className="mt-16 border-t border-[#38BDF8]/14 pt-14">
+      <div className="mt-16 border-t border-[#B8CDE0]/14 pt-14">
         <ShowcaseSection sectionId="experience-himamira" side="right" locale={locale}>
           <div className="relative pl-8 sm:pl-12">
             <div
               aria-hidden="true"
-              className="absolute top-3 bottom-3 left-3 w-px bg-gradient-to-b from-[#3B82F6]/80 via-[#38BDF8]/35 to-transparent sm:left-4"
+              className="absolute top-3 bottom-3 left-3 w-px bg-gradient-to-b from-[#35577D] via-[#8FAECA]/35 to-transparent sm:left-4"
             />
             <ol className="space-y-6">
               {experiences.slice(4).map((entry, idx) => (

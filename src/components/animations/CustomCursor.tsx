@@ -135,8 +135,8 @@ export function CustomCursor() {
         style={{ opacity: 0, willChange: "transform, opacity" }}
         className={
           isLight
-            ? "fixed top-0 left-0 h-7 w-7 rounded-full border border-[#2563EB]/75 bg-[#3B82F6]/12 transition-opacity duration-150"
-            : "fixed top-0 left-0 h-7 w-7 rounded-full border border-[#38BDF8]/65 bg-[#38BDF8]/8 transition-opacity duration-150"
+            ? "fixed top-0 left-0 h-7 w-7 rounded-full border border-[#35577D]/65 bg-[#35577D]/8 transition-opacity duration-150"
+            : "fixed top-0 left-0 h-7 w-7 rounded-full border border-[#B8CDE0]/55 bg-[#35577D]/14 transition-opacity duration-150"
         }
       />
       <div
@@ -144,8 +144,8 @@ export function CustomCursor() {
         style={{ opacity: 0, willChange: "transform, opacity" }}
         className={
           isLight
-            ? "fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#2563EB]"
-            : "fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#93C5FD]"
+            ? "fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#141E30]"
+            : "fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#DCE6F2]"
         }
       />
     </div>

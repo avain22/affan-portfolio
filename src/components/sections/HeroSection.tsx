@@ -54,16 +54,15 @@ export function HeroSection({ locale, dict }: HeroSectionProps) {
             {...fadeProps(0.04)}
             className="flex flex-wrap items-center gap-3"
           >
-            <span className="font-mono-tech text-xs font-medium tracking-[0.22em] text-[#38BDF8] uppercase">
+            <span className="font-mono-tech text-xs font-medium tracking-[0.22em] text-[#8FAECA] uppercase">
               {profile.displayName} {"//"} {pickLocale(profile.tagline, locale)}
             </span>
           </motion.div>
 
           <motion.div {...fadeProps(0.1)} className="mt-5">
-            <span className="font-mono-tech inline-flex items-center gap-2.5 rounded-full border border-[#3B82F6]/35 bg-[#101727]/94 px-4 py-1.5 text-[11px] tracking-[0.12em] text-[#F3F6FC]">
+            <span className="font-mono-tech inline-flex items-center gap-2.5 rounded-full border border-[#B8CDE0]/24 bg-[#18253A]/94 px-4 py-1.5 text-[11px] tracking-[0.12em] text-[#EDF2F7]">
               <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#3B82F6] opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#3B82F6]" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#8FAECA]" />
               </span>
               <span>{pickLocale(profile.availability.label, locale)}</span>
             </span>
@@ -71,21 +70,21 @@ export function HeroSection({ locale, dict }: HeroSectionProps) {
 
           <motion.h1
             {...fadeProps(0.16)}
-            className="font-display mt-7 text-4xl leading-[1.06] font-bold tracking-tight text-[#F3F6FC] sm:text-5xl md:text-6xl lg:text-[3.85rem]"
+            className="font-display mt-7 text-4xl leading-[1.06] font-bold tracking-tight text-[#EDF2F7] sm:text-5xl md:text-6xl lg:text-[3.85rem]"
           >
             {dict.hero.headline}
           </motion.h1>
 
           <motion.p
             {...fadeProps(0.22)}
-            className="font-mono-tech mt-5 text-xs tracking-[0.14em] text-[#38BDF8] uppercase sm:text-sm"
+            className="font-mono-tech mt-5 text-xs tracking-[0.14em] text-[#8FAECA] uppercase sm:text-sm"
           >
             {dict.hero.subheadline}
           </motion.p>
 
           <motion.p
             {...fadeProps(0.28)}
-            className="mt-5 max-w-xl text-base leading-relaxed text-[#94A3B8] sm:text-lg"
+            className="mt-5 max-w-xl text-base leading-relaxed text-[#96A8BC] sm:text-lg"
           >
             {dict.hero.description}
           </motion.p>
@@ -113,17 +112,17 @@ export function HeroSection({ locale, dict }: HeroSectionProps) {
                 href={profile.githubUrl!}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/24 bg-[#101727]/80 px-4 py-2 text-[#94A3B8] transition-colors hover:border-[#3B82F6] hover:text-[#F3F6FC]"
+                className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#B8CDE0]/22 bg-[#18253A]/85 px-4 py-2 text-[#96A8BC] transition-colors hover:border-[#8FAECA] hover:text-[#EDF2F7]"
               >
-                <GithubIcon className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+                <GithubIcon className="h-3.5 w-3.5 text-[#8FAECA]" aria-hidden="true" />
                 <span>GitHub</span>
               </a>
             ) : (
               <Link
                 href={`/${locale}/contact`}
-                className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/24 bg-[#101727]/80 px-4 py-2 text-[#94A3B8] transition-colors hover:border-[#3B82F6] hover:text-[#F3F6FC]"
+                className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#B8CDE0]/22 bg-[#18253A]/85 px-4 py-2 text-[#96A8BC] transition-colors hover:border-[#8FAECA] hover:text-[#EDF2F7]"
               >
-                <GithubIcon className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+                <GithubIcon className="h-3.5 w-3.5 text-[#8FAECA]" aria-hidden="true" />
                 <span>GitHub</span>
               </Link>
             )}
@@ -133,26 +132,26 @@ export function HeroSection({ locale, dict }: HeroSectionProps) {
                 href={profile.linkedinUrl!}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/24 bg-[#101727]/80 px-4 py-2 text-[#94A3B8] transition-colors hover:border-[#3B82F6] hover:text-[#F3F6FC]"
+                className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#B8CDE0]/22 bg-[#18253A]/85 px-4 py-2 text-[#96A8BC] transition-colors hover:border-[#8FAECA] hover:text-[#EDF2F7]"
               >
-                <LinkedinIcon className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+                <LinkedinIcon className="h-3.5 w-3.5 text-[#8FAECA]" aria-hidden="true" />
                 <span>LinkedIn</span>
               </a>
             ) : (
               <Link
                 href={`/${locale}/contact`}
-                className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/24 bg-[#101727]/80 px-4 py-2 text-[#94A3B8] transition-colors hover:border-[#3B82F6] hover:text-[#F3F6FC]"
+                className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#B8CDE0]/22 bg-[#18253A]/85 px-4 py-2 text-[#96A8BC] transition-colors hover:border-[#8FAECA] hover:text-[#EDF2F7]"
               >
-                <LinkedinIcon className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
+                <LinkedinIcon className="h-3.5 w-3.5 text-[#8FAECA]" aria-hidden="true" />
                 <span>LinkedIn</span>
               </Link>
             )}
 
             <a
               href="#overview"
-              className="font-mono-tech ml-2 inline-flex items-center gap-2 text-[11px] tracking-[0.16em] text-[#94A3B8] uppercase transition-colors hover:text-[#93C5FD]"
+              className="font-mono-tech ml-2 inline-flex items-center gap-2 text-[11px] tracking-[0.16em] text-[#96A8BC] uppercase transition-colors hover:text-[#B8CDE0]"
             >
-              <ArrowDown className="h-3.5 w-3.5 text-[#3B82F6]" aria-hidden="true" />
+              <ArrowDown className="h-3.5 w-3.5 text-[#8FAECA]" aria-hidden="true" />
               <span>{dict.hero.scrollIndicator}</span>
             </a>
           </motion.div>
@@ -170,9 +169,9 @@ export function HeroSection({ locale, dict }: HeroSectionProps) {
           {techRibbonItems.map((item) => (
             <span
               key={item}
-              className="font-mono-tech inline-flex items-center gap-2 text-xs font-medium tracking-[0.16em] text-[#F3F6FC]/90 uppercase"
+              className="font-mono-tech inline-flex items-center gap-2 text-xs font-medium tracking-[0.16em] text-[#EDF2F7]/90 uppercase"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#8FAECA]" aria-hidden="true" />
               <span>{item}</span>
             </span>
           ))}

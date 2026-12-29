@@ -43,7 +43,7 @@ export default async function ContactPage({
 
         <Suspense
           fallback={
-            <div className="mt-14 h-96 animate-pulse rounded-3xl border border-[#38BDF8]/16 bg-[#0F1624]" />
+            <div className="mt-14 h-96 animate-pulse rounded-3xl border border-[#B8CDE0]/16 bg-[#182438]" />
           }
         >
           <ContactForm locale={locale} dict={dict} />

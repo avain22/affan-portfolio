@@ -4,9 +4,8 @@ import { useEffect, useRef } from "react";
 import { useThemeMode } from "@/lib/theme";
 
 /**
- * Minimalist Studio Spotlight + Subtle Grain backdrop supporting Dark & Light modes.
- * Visuals are 100% identical to the dynamic scroll spotlight, but implemented using
- * two pre-painted radial orb layers moved purely via GPU `translate3d` (0 full-screen repaints).
+ * Navy Mirage (#141E30 <-> #35577D) matte studio backdrop supporting Dark & Light modes.
+ * Zero neon glow — uses subtle desaturated steel-navy tonal depth moved purely via GPU translate3d.
  */
 export function StaticScrollBackdrop() {
   const theme = useThemeMode();
@@ -36,7 +35,6 @@ export function StaticScrollBackdrop() {
       rafId = 0;
       const p = reduced ? 0 : Math.min(1, Math.max(0, window.scrollY / maxScroll));
 
-      // Exact same trajectory as original spotX/spotY & secondaryX/secondaryY, using GPU translate3d
       const dx1 = -Math.sin(p * Math.PI * 1.5) * 44;
       const dy1 = p * 48;
       const dx2 = Math.cos(p * Math.PI) * 32 - 32;
@@ -80,11 +78,11 @@ export function StaticScrollBackdrop() {
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
       style={{
         background: isLight
-          ? "linear-gradient(180deg, #F4F7FC 0%, #EEF4FD 50%, #F6F9FE 100%)"
-          : "linear-gradient(180deg, #090D16 0%, #0B1120 50%, #080C14 100%)",
+          ? "linear-gradient(180deg, #F2F5F8 0%, #EBF0F6 50%, #F4F7FA 100%)"
+          : "linear-gradient(160deg, #141E30 0%, #18253A 48%, #111A2B 100%)",
       }}
     >
-      {/* Pre-painted Primary Blue Spotlight Orb (moves via GPU translate3d only) */}
+      {/* Subtle Matte Steel-Navy (#35577D) Tonal Gradient Layer 1 */}
       <div
         ref={orb1Ref}
         style={{
@@ -95,12 +93,12 @@ export function StaticScrollBackdrop() {
           height: "108vh",
           willChange: "transform",
           background: isLight
-            ? "radial-gradient(50% 50% at 50% 50%, rgba(37, 99, 235, 0.22) 0%, rgba(56, 189, 248, 0.12) 48%, rgba(244, 247, 252, 0) 74%)"
-            : "radial-gradient(50% 50% at 50% 50%, rgba(59, 130, 246, 0.16) 0%, rgba(56, 189, 248, 0.05) 48%, rgba(9, 13, 22, 0) 74%)",
+            ? "radial-gradient(50% 50% at 50% 50%, rgba(53, 87, 125, 0.14) 0%, rgba(53, 87, 125, 0.05) 48%, rgba(242, 245, 248, 0) 74%)"
+            : "radial-gradient(50% 50% at 50% 50%, rgba(53, 87, 125, 0.42) 0%, rgba(53, 87, 125, 0.16) 46%, rgba(20, 30, 48, 0) 74%)",
         }}
       />
 
-      {/* Pre-painted Secondary Cyan Spotlight Orb (moves via GPU translate3d only) */}
+      {/* Subtle Matte Navy Mirage Tonal Layer 2 */}
       <div
         ref={orb2Ref}
         style={{
@@ -111,8 +109,8 @@ export function StaticScrollBackdrop() {
           height: "88vh",
           willChange: "transform",
           background: isLight
-            ? "radial-gradient(50% 50% at 50% 50%, rgba(59, 130, 246, 0.16) 0%, rgba(56, 189, 248, 0.08) 48%, rgba(244, 247, 252, 0) 72%)"
-            : "radial-gradient(50% 50% at 50% 50%, rgba(56, 189, 248, 0.09) 0%, rgba(9, 13, 22, 0) 70%)",
+            ? "radial-gradient(50% 50% at 50% 50%, rgba(20, 30, 48, 0.08) 0%, rgba(53, 87, 125, 0.03) 48%, rgba(242, 245, 248, 0) 72%)"
+            : "radial-gradient(50% 50% at 50% 50%, rgba(53, 87, 125, 0.28) 0%, rgba(20, 30, 48, 0) 70%)",
         }}
       />
 

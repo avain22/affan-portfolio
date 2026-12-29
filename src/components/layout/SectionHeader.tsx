@@ -22,15 +22,15 @@ export function SectionHeader({
         className,
       )}
     >
-      <p className="font-mono-tech inline-flex items-center gap-2 text-xs font-medium tracking-[0.22em] text-[#38BDF8] uppercase">
-        <span className="h-px w-6 bg-[#3B82F6]" aria-hidden="true" />
+      <p className="font-mono-tech inline-flex items-center gap-2 text-xs font-medium tracking-[0.22em] text-[#8FAECA] uppercase">
+        <span className="h-px w-6 bg-[#35577D]" aria-hidden="true" />
         <span>{eyebrow}</span>
       </p>
-      <h1 className="font-display mt-4 text-3xl font-bold tracking-tight text-[#F3F6FC] sm:text-4xl lg:text-5xl">
+      <h1 className="font-display mt-4 text-3xl font-bold tracking-tight text-[#EDF2F7] sm:text-4xl lg:text-5xl">
         {title}
       </h1>
       {subtitle && (
-        <p className="mt-4 text-base leading-relaxed text-[#94A3B8] sm:text-lg">
+        <p className="mt-4 text-base leading-relaxed text-[#96A8BC] sm:text-lg">
           {subtitle}
         </p>
       )}
