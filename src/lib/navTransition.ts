@@ -21,7 +21,6 @@ export interface NavMergePulsePayload {
 export const NAV_DOCK_EVENT = "affan-nav-dock";
 export const NAV_MERGE_PULSE_EVENT = "affan-nav-merge-pulse";
 export const MOBILE_CARD_VISIBILITY_EVENT = "affan-mobile-card-visibility";
-export const DESKTOP_CARD_VISIBILITY_EVENT = "affan-desktop-card-visibility";
 
 export function dispatchNavDock(payload: NavDockPayload): void {
   if (typeof window === "undefined") return;
@@ -39,15 +38,6 @@ export function dispatchMobileCardVisibility(hidden: boolean): void {
   if (typeof window === "undefined") return;
   window.dispatchEvent(
     new CustomEvent<{ hidden: boolean }>(MOBILE_CARD_VISIBILITY_EVENT, {
-      detail: { hidden },
-    }),
-  );
-}
-
-export function dispatchDesktopCardVisibility(hidden: boolean): void {
-  if (typeof window === "undefined") return;
-  window.dispatchEvent(
-    new CustomEvent<{ hidden: boolean }>(DESKTOP_CARD_VISIBILITY_EVENT, {
       detail: { hidden },
     }),
   );
