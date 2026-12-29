@@ -1,5 +1,6 @@
 "use client";
 
+import type { RefObject } from "react";
 import Image from "next/image";
 import { profile } from "@/content/profile";
 import type { DynamicCardFace } from "@/content/cardDeck";
@@ -7,7 +8,9 @@ import { withBasePath } from "@/lib/utils";
 
 interface CardFaceVisualProps {
   face: DynamicCardFace;
-  showCrest?: boolean;
+  showCrest: boolean;
+  hovered: boolean;
+  glareRef: RefObject<HTMLDivElement | null>;
   isBackFace?: boolean;
 }
 
@@ -259,12 +262,14 @@ function renderVariantBody(face: DynamicCardFace) {
 
 export function CardFaceVisual({
   face,
-  showCrest = false,
+  showCrest,
+  hovered,
+  glareRef,
   isBackFace = false,
 }: CardFaceVisualProps) {
   const faceTransform = isBackFace
-    ? "rotateY(180deg) translateZ(1px)"
-    : "translateZ(1px)";
+    ? "rotateY(180deg) translateZ(2px)"
+    : "translateZ(2px)";
 
   if (showCrest) {
     return (
@@ -293,7 +298,15 @@ export function CardFaceVisual({
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[10px] border-2 border-[#38BDF8]/80 opacity-0 transition-opacity duration-200 group-hover/card:opacity-100"
+          style={{ opacity: hovered ? 1 : 0 }}
+          className="pointer-events-none absolute inset-0 rounded-[10px] border-2 border-[#38BDF8]/80 transition-opacity duration-200"
+        />
+
+        <div
+          ref={glareRef}
+          aria-hidden="true"
+          style={{ opacity: 0, transition: "opacity 240ms ease" }}
+          className="pointer-events-none absolute inset-0 z-20"
         />
 
         <p className="signature-muted font-mono-tech relative z-10 text-[10px] font-semibold tracking-[0.18em] uppercase">
@@ -347,10 +360,19 @@ export function CardFaceVisual({
         </span>
       </div>
 
-      {/* Pure-CSS hover cyan rim */}
+      {/* Opacity-only pre-painted hover border glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-[10px] border-2 border-[#38BDF8]/80 opacity-0 transition-opacity duration-200 group-hover/card:opacity-100"
+        style={{ opacity: hovered ? 1 : 0 }}
+        className="pointer-events-none absolute inset-0 rounded-[10px] border-2 border-[#38BDF8]/80 transition-opacity duration-200"
+      />
+
+      {/* Dynamic cursor-tracking specular prismatic glare */}
+      <div
+        ref={glareRef}
+        aria-hidden="true"
+        style={{ opacity: 0, transition: "opacity 240ms ease" }}
+        className="pointer-events-none absolute inset-0 z-20"
       />
 
       {/* Top accent bar + step badge */}
