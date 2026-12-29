@@ -1,120 +1,152 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { useThemeMode } from "@/lib/theme";
 
+/**
+ * Identical visual custom cursor (precision dot + trailing spring ring),
+ * implemented via direct-DOM GPU `translate3d` + `opacity` (zero Framer Motion springs,
+ * zero `borderColor` repaints, and auto-stopping rAF at rest).
+ */
 export function CustomCursor() {
-  const prefersReducedMotion = useReducedMotion();
   const theme = useThemeMode();
   const isLight = theme === "light";
   const [enabled, setEnabled] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const [interactive, setInteractive] = useState(false);
 
-  const mouseX = useMotionValue(-100);
-  const mouseY = useMotionValue(-100);
-
-  const ringX = useSpring(mouseX, { stiffness: 320, damping: 28, mass: 0.45 });
-  const ringY = useSpring(mouseY, { stiffness: 320, damping: 28, mass: 0.45 });
+  const ringRef = useRef<HTMLDivElement>(null);
+  const dotRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (prefersReducedMotion || typeof window === "undefined") {
-      return;
-    }
+    if (typeof window === "undefined") return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
-    const pointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const updateEnabled = () => setEnabled(pointerQuery.matches);
-    updateEnabled();
+    const sync = () => setEnabled(!reduced.matches && finePointer.matches);
+    sync();
 
-    pointerQuery.addEventListener("change", updateEnabled);
-    return () => pointerQuery.removeEventListener("change", updateEnabled);
-  }, [prefersReducedMotion]);
+    reduced.addEventListener("change", sync);
+    finePointer.addEventListener("change", sync);
+    return () => {
+      reduced.removeEventListener("change", sync);
+      finePointer.removeEventListener("change", sync);
+    };
+  }, []);
 
   useEffect(() => {
     if (!enabled) return;
 
-    const handleMove = (event: MouseEvent) => {
-      mouseX.set(event.clientX);
-      mouseY.set(event.clientY);
-      setVisible(true);
+    let targetX = -100;
+    let targetY = -100;
+    let ringX = -100;
+    let ringY = -100;
+    let visible = false;
+    let interactive = false;
+    let lastTarget: EventTarget | null = null;
+    let rafId = 0;
 
-      const target = event.target as HTMLElement | null;
-      const isInteractiveTarget = Boolean(
-        target?.closest(
-          'a, button, input, textarea, select, [role="button"], [data-cursor="interactive"]',
-        ),
-      );
-      setInteractive(isInteractiveTarget);
+    const applyVisualState = () => {
+      const ring = ringRef.current;
+      const dot = dotRef.current;
+      if (ring) {
+        const scale = interactive ? 1.55 : 1;
+        ring.style.opacity = visible ? (interactive ? "0.92" : "0.62") : "0";
+        ring.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0px) translate(-50%, -50%) scale(${scale})`;
+      }
+      if (dot) {
+        const scale = interactive ? 0.5 : 1;
+        dot.style.opacity = visible ? "0.95" : "0";
+        dot.style.transform = `translate3d(${targetX.toFixed(1)}px, ${targetY.toFixed(1)}px, 0px) translate(-50%, -50%) scale(${scale})`;
+      }
     };
 
-    const handleLeave = () => setVisible(false);
-    const handleEnter = () => setVisible(true);
+    const tick = () => {
+      rafId = 0;
+      ringX += (targetX - ringX) * 0.24;
+      ringY += (targetY - ringY) * 0.24;
+      applyVisualState();
+
+      if (Math.abs(targetX - ringX) > 0.25 || Math.abs(targetY - ringY) > 0.25) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        ringX = targetX;
+        ringY = targetY;
+        applyVisualState();
+      }
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
+    };
+
+    const handleMove = (event: MouseEvent) => {
+      targetX = event.clientX;
+      targetY = event.clientY;
+      if (!visible) {
+        visible = true;
+        ringX = targetX;
+        ringY = targetY;
+      }
+
+      if (event.target !== lastTarget) {
+        lastTarget = event.target;
+        const el = event.target as HTMLElement | null;
+        interactive = Boolean(
+          el?.closest(
+            'a, button, input, textarea, select, [role="button"], [data-cursor="interactive"]',
+          ),
+        );
+      }
+
+      schedule();
+    };
+
+    const handleLeave = () => {
+      visible = false;
+      lastTarget = null;
+      applyVisualState();
+    };
+
+    const handleEnter = () => {
+      visible = true;
+      applyVisualState();
+    };
 
     window.addEventListener("mousemove", handleMove, { passive: true });
     document.addEventListener("mouseleave", handleLeave);
     document.addEventListener("mouseenter", handleEnter);
 
     return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("mousemove", handleMove);
       document.removeEventListener("mouseleave", handleLeave);
       document.removeEventListener("mouseenter", handleEnter);
     };
-  }, [enabled, mouseX, mouseY]);
+  }, [enabled]);
 
-  if (!enabled || prefersReducedMotion) {
-    return null;
-  }
+  if (!enabled) return null;
 
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-50 hidden lg:block"
     >
-      {/* Pure GPU scale ring (zero layout width/height reflows on hover!) */}
-      <motion.div
+      <div
+        ref={ringRef}
+        style={{ opacity: 0, willChange: "transform, opacity" }}
         className={
           isLight
-            ? "fixed top-0 left-0 h-7 w-7 rounded-full border border-[#2563EB]/70 bg-[#3B82F6]/12"
-            : "fixed top-0 left-0 h-7 w-7 rounded-full border border-[#3B82F6]/55 bg-[#38BDF8]/8"
+            ? "fixed top-0 left-0 h-7 w-7 rounded-full border border-[#2563EB]/75 bg-[#3B82F6]/12 transition-opacity duration-150"
+            : "fixed top-0 left-0 h-7 w-7 rounded-full border border-[#38BDF8]/65 bg-[#38BDF8]/8 transition-opacity duration-150"
         }
-        style={{
-          x: ringX,
-          y: ringY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-        animate={{
-          scale: interactive ? 1.55 : 1,
-          opacity: visible ? (interactive ? 0.92 : 0.62) : 0,
-          borderColor: interactive
-            ? isLight
-              ? "rgba(37, 99, 235, 0.92)"
-              : "rgba(56, 189, 248, 0.85)"
-            : isLight
-              ? "rgba(37, 99, 235, 0.65)"
-              : "rgba(59, 130, 246, 0.5)",
-        }}
-        transition={{ duration: 0.16, ease: "easeOut" }}
       />
-      {/* Precision blue-cyan core dot */}
-      <motion.div
+      <div
+        ref={dotRef}
+        style={{ opacity: 0, willChange: "transform, opacity" }}
         className={
           isLight
             ? "fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#2563EB]"
             : "fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#93C5FD]"
         }
-        style={{
-          x: mouseX,
-          y: mouseY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-        animate={{
-          opacity: visible ? 0.95 : 0,
-          scale: interactive ? 0.5 : 1,
-        }}
-        transition={{ duration: 0.15 }}
       />
     </div>
   );

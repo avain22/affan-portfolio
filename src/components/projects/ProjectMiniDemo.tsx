@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 interface ProjectMiniDemoProps {
@@ -8,7 +11,8 @@ interface ProjectMiniDemoProps {
 
 /**
  * Lightweight, 100% pure-CSS GPU animated mini-demos tailored for each project.
- * Zero React intervals, zero WebGL overhead, and respects `prefers-reduced-motion`.
+ * Automatically pauses off-screen instances invisibly via `data-demo-inview`
+ * while keeping every visible mini-demo 100% live and paint-isolated.
  */
 export function ProjectMiniDemo({
   slug,
@@ -16,11 +20,32 @@ export function ProjectMiniDemo({
   className,
 }: ProjectMiniDemoProps) {
   const isHero = size === "hero";
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        el.dataset.demoInview = entry.isIntersecting ? "true" : "false";
+      },
+      { rootMargin: "80px 0px 80px 0px" },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div
+      ref={wrapRef}
       data-project-demo="true"
+      data-demo-inview="true"
       aria-hidden="true"
+      style={{ contain: "layout paint style" }}
       className={cn(
         "relative h-full w-full overflow-hidden bg-[#080D18] select-none",
         className,

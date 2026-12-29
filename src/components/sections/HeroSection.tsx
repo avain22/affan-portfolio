@@ -60,7 +60,7 @@ export function HeroSection({ locale, dict }: HeroSectionProps) {
           </motion.div>
 
           <motion.div {...fadeProps(0.1)} className="mt-5">
-            <span className="font-mono-tech inline-flex items-center gap-2.5 rounded-full border border-[#3B82F6]/35 bg-[#101727]/85 px-4 py-1.5 text-[11px] tracking-[0.12em] text-[#F3F6FC] backdrop-blur-md">
+            <span className="font-mono-tech inline-flex items-center gap-2.5 rounded-full border border-[#3B82F6]/35 bg-[#101727]/94 px-4 py-1.5 text-[11px] tracking-[0.12em] text-[#F3F6FC]">
               <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#3B82F6] opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[#3B82F6]" />

@@ -25,6 +25,7 @@ function renderVariantBody(face: DynamicCardFace) {
               alt={`${profile.fullName} portrait`}
               fill
               priority
+              decoding="async"
               sizes="300px"
               className="scale-[1.12] object-cover object-[50%_44%]"
             />
@@ -305,8 +306,8 @@ export function CardFaceVisual({
         <div
           ref={glareRef}
           aria-hidden="true"
-          style={{ opacity: 0, transition: "opacity 240ms ease" }}
-          className="pointer-events-none absolute inset-0 z-20"
+          style={{ opacity: 0 }}
+          className="desktop-card-glare z-20"
         />
 
         <p className="signature-muted font-mono-tech relative z-10 text-[10px] font-semibold tracking-[0.18em] uppercase">
@@ -367,12 +368,12 @@ export function CardFaceVisual({
         className="pointer-events-none absolute inset-0 rounded-[10px] border-2 border-[#38BDF8]/80 transition-opacity duration-200"
       />
 
-      {/* Dynamic cursor-tracking specular prismatic glare */}
+      {/* Dynamic cursor-tracking specular prismatic glare (GPU translate3d, 0 repaints) */}
       <div
         ref={glareRef}
         aria-hidden="true"
-        style={{ opacity: 0, transition: "opacity 240ms ease" }}
-        className="pointer-events-none absolute inset-0 z-20"
+        style={{ opacity: 0 }}
+        className="desktop-card-glare z-20"
       />
 
       {/* Top accent bar + step badge */}

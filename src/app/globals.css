@@ -152,10 +152,12 @@ html[data-theme="light"] .accent-ribbon {
   border-bottom-color: rgba(37, 99, 235, 0.16);
 }
 
-/* Subtle studio film grain overlay (pure SVG data URI, zero GPU blur cost) */
+/* Subtle studio film grain overlay promoted to a single cached GPU layer */
 .studio-grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   opacity: 0.032;
+  transform: translateZ(0);
+  contain: strict;
 }
 
 html[data-theme="light"] .studio-grain {
@@ -415,6 +417,39 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb {
   background: #3b82f6;
 }
 
+/* Pre-painted GPU-only hover glare (identical look to radial cursor glare, 0 repaints) */
+.desktop-card-glare {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(125, 211, 252, 0.28) 26%,
+    rgba(196, 181, 253, 0.16) 46%,
+    rgba(9, 13, 22, 0) 70%
+  );
+  will-change: transform, opacity;
+  transition: opacity 240ms ease;
+}
+
+/* Pure-CSS compositor scroll reveal (identical 20px / 520ms curve, 0 Framer Motion JS loops) */
+.reveal-box {
+  opacity: 0;
+  transform: translate3d(0px, 20px, 0px);
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-box[data-shown="true"] {
+  opacity: 1;
+  transform: translate3d(0px, 0px, 0px);
+}
+
 @keyframes holo-foil-drift {
   0%,
   100% {
@@ -526,9 +561,23 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb {
   will-change: transform, opacity;
 }
 
-/* Pause GPU animations automatically when a mobile 3D card is off-screen (0% idle GPU/CPU) */
+/* Pause GPU animations automatically when a mobile 3D card is off-screen or dragging (0% idle GPU/CPU) */
 [data-inview="false"] .animate-mobile-float-3d,
-[data-inview="false"] .mobile-holo-glare {
+[data-inview="false"] .mobile-holo-glare,
+[data-dragging="true"] .animate-mobile-float-3d {
+  animation-play-state: paused !important;
+}
+
+/* Pause off-screen project mini-demos invisibly (on-screen demos always run 100% live!) */
+[data-demo-inview="false"] .demo-scan-line,
+[data-demo-inview="false"] .demo-packet-flow,
+[data-demo-inview="false"] .demo-radar-ring,
+[data-demo-inview="false"] .demo-bar-wave,
+[data-demo-inview="false"] .demo-algo-swap-a,
+[data-demo-inview="false"] .demo-algo-swap-b,
+[data-demo-inview="false"] .demo-cursor-blink,
+[data-demo-inview="false"] .demo-scan-sweep-x,
+[data-demo-inview="false"] .animate-subtle-float {
   animation-play-state: paused !important;
 }
 
@@ -734,6 +783,11 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .reveal-box {
+    opacity: 1;
+    transform: none;
   }
 
   .animate-subtle-float,
