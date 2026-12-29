@@ -152,14 +152,38 @@ html[data-theme="light"] .accent-ribbon {
   border-bottom-color: rgba(37, 99, 235, 0.16);
 }
 
-/* Subtle studio film grain overlay (pure SVG data URI, zero GPU blur cost) */
-.studio-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  opacity: 0.032;
+/* Pure static Studio Spotlight backdrop (0% JS, 0 scroll repaints, supports Dark & Light modes) */
+.studio-backdrop {
+  background:
+    radial-gradient(
+      62% 52% at 76% 18%,
+      rgba(59, 130, 246, 0.15) 0%,
+      rgba(56, 189, 248, 0.05) 38%,
+      rgba(9, 13, 22, 0) 74%
+    ),
+    radial-gradient(
+      48% 44% at 20% 78%,
+      rgba(56, 189, 248, 0.08) 0%,
+      rgba(9, 13, 22, 0) 68%
+    ),
+    linear-gradient(180deg, #090d16 0%, #0b1120 50%, #080c14 100%);
 }
 
-html[data-theme="light"] .studio-grain {
-  opacity: 0.018;
+html[data-theme="light"] .studio-backdrop {
+  background:
+    radial-gradient(
+      64% 54% at 76% 18%,
+      rgba(37, 99, 235, 0.18) 0%,
+      rgba(56, 189, 248, 0.1) 38%,
+      rgba(244, 247, 252, 0) 74%
+    ),
+    radial-gradient(
+      50% 46% at 20% 78%,
+      rgba(59, 130, 246, 0.13) 0%,
+      rgba(56, 189, 248, 0.06) 38%,
+      rgba(244, 247, 252, 0) 70%
+    ),
+    linear-gradient(180deg, #f4f7fc 0%, #eef4fd 50%, #f6f9fe 100%);
 }
 
 /* ============================================================================
@@ -167,29 +191,36 @@ html[data-theme="light"] .studio-grain {
    ============================================================================ */
 .signature-card-surface {
   background:
-    radial-gradient(circle at 16% 12%, rgba(56, 189, 248, 0.24) 0%, transparent 45%),
-    radial-gradient(circle at 90% 22%, rgba(167, 139, 250, 0.2) 0%, transparent 42%),
-    radial-gradient(circle at 82% 88%, rgba(59, 130, 246, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 16% 12%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 86% 86%, rgba(59, 130, 246, 0.2) 0%, transparent 48%),
     linear-gradient(150deg, #ffffff 0%, #f4f8ff 48%, #e8f0fe 100%);
   border: 1.5px solid rgba(255, 255, 255, 0.96);
   color: #0b1221;
-  box-shadow:
-    0 26px 56px -22px rgba(2, 6, 18, 0.92),
-    0 0 32px -12px rgba(147, 197, 253, 0.34);
+  box-shadow: 0 18px 34px -16px rgba(2, 6, 18, 0.82);
 }
 
 html[data-theme="light"] .signature-card-surface {
   background:
-    radial-gradient(circle at 16% 14%, rgba(59, 130, 246, 0.28) 0%, transparent 46%),
-    radial-gradient(circle at 90% 24%, rgba(56, 189, 248, 0.22) 0%, transparent 44%),
-    radial-gradient(circle at 84% 88%, rgba(99, 102, 241, 0.2) 0%, transparent 46%),
+    radial-gradient(circle at 16% 14%, rgba(59, 130, 246, 0.26) 0%, transparent 46%),
+    radial-gradient(circle at 86% 86%, rgba(56, 189, 248, 0.2) 0%, transparent 46%),
     linear-gradient(150deg, #0d1629 0%, #09101f 52%, #071326 100%);
   border: 1.5px solid rgba(56, 189, 248, 0.55);
   color: #f3f6fc;
   box-shadow:
-    0 24px 52px -18px rgba(15, 23, 42, 0.42),
-    0 0 46px -6px rgba(37, 99, 235, 0.45),
-    0 0 22px -4px rgba(56, 189, 248, 0.36);
+    0 16px 32px -14px rgba(15, 23, 42, 0.36),
+    0 0 24px -8px rgba(37, 99, 235, 0.38);
+}
+
+@media (max-width: 1023px) {
+  .signature-card-surface {
+    box-shadow: 0 12px 24px -12px rgba(2, 6, 18, 0.72);
+  }
+
+  html[data-theme="light"] .signature-card-surface {
+    box-shadow:
+      0 12px 24px -12px rgba(15, 23, 42, 0.3),
+      0 0 18px -6px rgba(37, 99, 235, 0.34);
+  }
 }
 
 /* Trailing blue-cyan studio light halo that physically moves WITH the 3D card (zero filter:blur cost!) */
@@ -415,27 +446,32 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb {
   background: #3b82f6;
 }
 
-@keyframes holo-foil-drift {
-  0%,
-  100% {
-    background-position:
-      0% 0%,
-      0 0;
-  }
-  50% {
-    background-position:
-      100% 100%,
-      0 0;
-  }
+/* Pre-painted GPU-only hover glare (moves via translate3d, zero radial-gradient repaints) */
+.desktop-card-glare {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(125, 211, 252, 0.24) 22%,
+    rgba(196, 181, 253, 0.12) 40%,
+    rgba(9, 13, 22, 0) 62%
+  );
+  will-change: transform, opacity;
+  transition: opacity 220ms ease;
 }
 
 @keyframes subtle-float {
   0%,
   100% {
-    transform: translateY(0px);
+    transform: translate3d(0px, 0px, 0px);
   }
   50% {
-    transform: translateY(-7px);
+    transform: translate3d(0px, -6px, 0px);
   }
 }
 
@@ -443,16 +479,10 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb {
 @keyframes card-sway-3d {
   0%,
   100% {
-    transform: translate3d(0px, -7px, 0px) rotateY(-7.5deg) rotateX(3.2deg) rotateZ(-1.6deg);
-  }
-  25% {
-    transform: translate3d(3px, 2px, 0px) rotateY(5.5deg) rotateX(-2.4deg) rotateZ(1.1deg);
+    transform: translate3d(0px, -6px, 0px) rotateY(-6deg) rotateX(2.4deg) rotateZ(-1.1deg);
   }
   50% {
-    transform: translate3d(0px, 8px, 0px) rotateY(7.5deg) rotateX(-3.2deg) rotateZ(1.6deg);
-  }
-  75% {
-    transform: translate3d(-3px, -2px, 0px) rotateY(-5.5deg) rotateX(2.4deg) rotateZ(-1.1deg);
+    transform: translate3d(0px, 6px, 0px) rotateY(6deg) rotateX(-2.4deg) rotateZ(1.1deg);
   }
 }
 
@@ -461,35 +491,34 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb {
 }
 
 .animate-card-sway {
-  animation: card-sway-3d 6.2s ease-in-out infinite;
+  animation: card-sway-3d 6.6s ease-in-out infinite;
 }
 
-/* Mobile Holographic 3D Collector Card (Option 1 — pure GPU compositor) */
+/* Mobile Holographic 3D Collector Card (Ultra-light pure GPU compositor) */
 @keyframes mobile-float-3d {
   0%,
   100% {
-    transform: translate3d(0px, 0px, 0px) rotateY(-7deg) rotateX(3.5deg) rotateZ(-1.1deg);
+    transform: translate3d(0px, 0px, 0px) rotateY(-5.5deg) rotateX(2.5deg);
   }
   50% {
-    transform: translate3d(0px, -8px, 10px) rotateY(8deg) rotateX(-3.2deg) rotateZ(1.1deg);
+    transform: translate3d(0px, -6px, 0px) rotateY(5.5deg) rotateX(-2.5deg);
   }
 }
 
 @keyframes mobile-glare-idle {
   0%,
   100% {
-    transform: translate3d(-45%, 0px, 0px);
-    opacity: 0.42;
+    transform: translate3d(-42%, 0px, 0px);
+    opacity: 0.36;
   }
   50% {
-    transform: translate3d(45%, 0px, 0px);
-    opacity: 0.72;
+    transform: translate3d(42%, 0px, 0px);
+    opacity: 0.64;
   }
 }
 
 .animate-mobile-float-3d {
-  animation: mobile-float-3d 5.4s ease-in-out infinite;
-  will-change: transform;
+  animation: mobile-float-3d 5.6s ease-in-out infinite;
 }
 
 .mobile-3d-edge {
@@ -497,17 +526,9 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb {
   inset: 2px;
   border-radius: 10px;
   background: linear-gradient(180deg, #38bdf8, #2563eb 55%, #1e40af);
-  transform: translateZ(-6px);
-  opacity: 0.76;
+  transform: translateZ(-4px);
+  opacity: 0.72;
   pointer-events: none;
-}
-
-.mobile-3d-z1 {
-  transform: translateZ(14px);
-}
-
-.mobile-3d-z2 {
-  transform: translateZ(24px);
 }
 
 .mobile-holo-glare {
@@ -518,32 +539,33 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb {
     115deg,
     transparent 26%,
     rgba(56, 189, 248, 0.14) 44%,
-    rgba(255, 255, 255, 0.32) 50%,
+    rgba(255, 255, 255, 0.3) 50%,
     rgba(99, 102, 241, 0.14) 56%,
     transparent 74%
   );
-  animation: mobile-glare-idle 5.4s ease-in-out infinite;
-  will-change: transform, opacity;
+  animation: mobile-glare-idle 5.6s ease-in-out infinite;
 }
 
-/* Pause GPU animations automatically when a mobile 3D card is off-screen (0% idle GPU/CPU) */
+/* Pause GPU animations automatically when off-screen, dragging, OR while actively scrolling (0% scroll contention!) */
 [data-inview="false"] .animate-mobile-float-3d,
-[data-inview="false"] .mobile-holo-glare {
+[data-inview="false"] .mobile-holo-glare,
+[data-scrolling="true"] .animate-mobile-float-3d,
+[data-scrolling="true"] .mobile-holo-glare,
+[data-dragging="true"] .animate-mobile-float-3d {
   animation-play-state: paused !important;
 }
 
 .mobile-card-reveal {
   opacity: 0;
-  transform: perspective(1100px) translate3d(0px, 24px, -36px) rotateY(-58deg) rotateX(9deg) scale(0.92);
+  transform: translate3d(0px, 16px, 0px) scale3d(0.96, 0.96, 1);
   transition:
-    transform 760ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 540ms ease-out;
-  will-change: transform, opacity;
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 360ms ease-out;
 }
 
 .mobile-card-reveal[data-revealed="true"] {
   opacity: 1;
-  transform: perspective(1100px) translate3d(0px, 0px, 0px) rotateY(0deg) rotateX(0deg) scale(1);
+  transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1);
 }
 
 /* Tactile hover motion: zoom-out dip -> spring zoom-in -> subtle breathing pulse */

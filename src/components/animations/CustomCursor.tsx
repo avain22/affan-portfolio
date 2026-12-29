@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { useThemeMode } from "@/lib/theme";
 
@@ -11,6 +11,10 @@ export function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
   const [interactive, setInteractive] = useState(false);
+
+  const visibleRef = useRef(false);
+  const interactiveRef = useRef(false);
+  const lastTargetRef = useRef<EventTarget | null>(null);
 
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
@@ -37,19 +41,36 @@ export function CustomCursor() {
     const handleMove = (event: MouseEvent) => {
       mouseX.set(event.clientX);
       mouseY.set(event.clientY);
-      setVisible(true);
 
-      const target = event.target as HTMLElement | null;
-      const isInteractiveTarget = Boolean(
-        target?.closest(
-          'a, button, input, textarea, select, [role="button"], [data-cursor="interactive"]',
-        ),
-      );
-      setInteractive(isInteractiveTarget);
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setVisible(true);
+      }
+
+      if (event.target !== lastTargetRef.current) {
+        lastTargetRef.current = event.target;
+        const target = event.target as HTMLElement | null;
+        const isInteractiveTarget = Boolean(
+          target?.closest(
+            'a, button, input, textarea, select, [role="button"], [data-cursor="interactive"]',
+          ),
+        );
+        if (interactiveRef.current !== isInteractiveTarget) {
+          interactiveRef.current = isInteractiveTarget;
+          setInteractive(isInteractiveTarget);
+        }
+      }
     };
 
-    const handleLeave = () => setVisible(false);
-    const handleEnter = () => setVisible(true);
+    const handleLeave = () => {
+      visibleRef.current = false;
+      lastTargetRef.current = null;
+      setVisible(false);
+    };
+    const handleEnter = () => {
+      visibleRef.current = true;
+      setVisible(true);
+    };
 
     window.addEventListener("mousemove", handleMove, { passive: true });
     document.addEventListener("mouseleave", handleLeave);

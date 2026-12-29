@@ -21,6 +21,7 @@ export function ProjectMiniDemo({
     <div
       data-project-demo="true"
       aria-hidden="true"
+      style={{ contain: "layout paint style" }}
       className={cn(
         "relative h-full w-full overflow-hidden bg-[#080D18] select-none",
         className,

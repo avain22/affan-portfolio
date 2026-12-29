@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { profile } from "@/content/profile";
@@ -20,15 +20,83 @@ interface MobileCardSurfaceProps {
   face: DynamicCardFace;
   featured?: boolean;
   locale?: Locale;
-  glareX?: number | null;
+  glareRef?: RefObject<HTMLDivElement | null>;
   interactive?: boolean;
+}
+
+// Single shared passive scroll detector for all mobile 3D cards (0% scroll contention)
+const mobileScrollListeners = new Set<(scrolling: boolean) => void>();
+let mobileScrollActive = false;
+let mobileScrollIdleTimer: number | null = null;
+let mobileScrollAttached = false;
+
+function handleSharedMobileScroll() {
+  if (!mobileScrollActive) {
+    mobileScrollActive = true;
+    mobileScrollListeners.forEach((cb) => cb(true));
+  }
+  if (mobileScrollIdleTimer !== null) {
+    window.clearTimeout(mobileScrollIdleTimer);
+  }
+  mobileScrollIdleTimer = window.setTimeout(() => {
+    mobileScrollIdleTimer = null;
+    mobileScrollActive = false;
+    mobileScrollListeners.forEach((cb) => cb(false));
+  }, 180);
+}
+
+function subscribeMobileScroll(cb: (scrolling: boolean) => void): () => void {
+  mobileScrollListeners.add(cb);
+  if (!mobileScrollAttached && typeof window !== "undefined") {
+    mobileScrollAttached = true;
+    window.addEventListener("scroll", handleSharedMobileScroll, { passive: true });
+  }
+  return () => {
+    mobileScrollListeners.delete(cb);
+    if (mobileScrollListeners.size === 0 && mobileScrollAttached && typeof window !== "undefined") {
+      mobileScrollAttached = false;
+      window.removeEventListener("scroll", handleSharedMobileScroll);
+      if (mobileScrollIdleTimer !== null) {
+        window.clearTimeout(mobileScrollIdleTimer);
+        mobileScrollIdleTimer = null;
+      }
+      mobileScrollActive = false;
+    }
+  };
+}
+
+function applyTiltDOM(
+  el: HTMLDivElement | null,
+  rx: number,
+  ry: number,
+  scale: number,
+  immediate: boolean,
+) {
+  if (!el) return;
+  el.style.transition = immediate
+    ? "transform 75ms ease-out"
+    : "transform 380ms cubic-bezier(0.22, 1, 0.36, 1)";
+  el.style.transform = `rotateY(${ry.toFixed(1)}deg) rotateX(${rx.toFixed(1)}deg) scale3d(${scale.toFixed(3)}, ${scale.toFixed(3)}, 1)`;
+}
+
+function applyGlareDOM(glare: HTMLDivElement | null, shiftPct: number | null) {
+  if (!glare) return;
+  if (shiftPct === null) {
+    glare.style.animation = "";
+    glare.style.transform = "";
+    glare.style.opacity = "";
+  } else {
+    glare.style.animation = "none";
+    glare.style.transform = `translate3d(${shiftPct.toFixed(1)}%, 0px, 0px)`;
+    glare.style.opacity = "0.72";
+  }
 }
 
 export function MobileCompactCardSurface({
   face,
   featured = false,
   locale = "en",
-  glareX = null,
+  glareRef,
   interactive = false,
 }: MobileCardSurfaceProps) {
   const isPortraitTall = featured && face.variant === "portrait";
@@ -38,8 +106,8 @@ export function MobileCompactCardSurface({
       case "portrait":
         if (isPortraitTall) {
           return (
-            <div className="mobile-3d-z2 my-2 flex flex-1 flex-col justify-between">
-              <div className="relative h-[182px] w-full overflow-hidden rounded-[8px] border border-[#0F172A]/25 bg-[#090D16] shadow-[0_14px_26px_rgba(2,6,23,0.38)]">
+            <div className="my-2 flex flex-1 flex-col justify-between">
+              <div className="relative h-[182px] w-full overflow-hidden rounded-[8px] border border-[#0F172A]/25 bg-[#090D16] shadow-[0_10px_20px_rgba(2,6,23,0.32)]">
                 <Image
                   src={withBasePath(profile.profileImage)}
                   alt={`${profile.fullName} portrait`}
@@ -50,7 +118,7 @@ export function MobileCompactCardSurface({
                 />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#090D16]/85 to-transparent" />
                 {face.statusBadge && (
-                  <span className="font-mono-tech absolute bottom-2 left-2 inline-flex items-center gap-1.5 rounded-[4px] border border-[#38BDF8]/55 bg-[#090D16]/85 px-2 py-0.5 text-[8.5px] font-bold tracking-[0.12em] text-[#E0F2FE] backdrop-blur-xs">
+                  <span className="font-mono-tech absolute bottom-2 left-2 inline-flex items-center gap-1.5 rounded-[4px] border border-[#38BDF8]/55 bg-[#090D16]/94 px-2 py-0.5 text-[8.5px] font-bold tracking-[0.12em] text-[#E0F2FE]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
                     {face.statusBadge}
                   </span>
@@ -70,8 +138,8 @@ export function MobileCompactCardSurface({
         }
 
         return (
-          <div className="mobile-3d-z2 my-2.5 grid grid-cols-[92px_minmax(0,1fr)] items-center gap-3">
-            <div className="relative h-[112px] w-[92px] overflow-hidden rounded-[7px] border border-[#0F172A]/22 bg-[#090D16] shadow-[0_10px_20px_rgba(2,6,23,0.3)]">
+          <div className="my-2.5 grid grid-cols-[92px_minmax(0,1fr)] items-center gap-3">
+            <div className="relative h-[112px] w-[92px] overflow-hidden rounded-[7px] border border-[#0F172A]/22 bg-[#090D16] shadow-[0_8px_16px_rgba(2,6,23,0.28)]">
               <Image
                 src={withBasePath(profile.profileImage)}
                 alt={`${profile.fullName} portrait`}
@@ -102,7 +170,7 @@ export function MobileCompactCardSurface({
 
       case "bento":
         return (
-          <div className="mobile-3d-z2 my-2.5 space-y-2">
+          <div className="my-2.5 space-y-2">
             <div>
               <p className="signature-ink font-display text-lg leading-tight font-bold">
                 {face.headline}
@@ -138,8 +206,8 @@ export function MobileCompactCardSurface({
 
       case "terminal":
         return (
-          <div className="mobile-3d-z2 my-2.5 space-y-2">
-            <div className="overflow-hidden rounded-[7px] border border-[#38BDF8]/30 bg-[#080F1E] px-2.5 py-2 font-mono-tech text-[9.5px] leading-relaxed text-[#E2E8F0] shadow-[0_8px_18px_rgba(2,6,23,0.35)]">
+          <div className="my-2.5 space-y-2">
+            <div className="overflow-hidden rounded-[7px] border border-[#38BDF8]/30 bg-[#080F1E] px-2.5 py-2 font-mono-tech text-[9.5px] leading-relaxed text-[#E2E8F0]">
               <p className="mb-1 truncate text-[8.5px] font-bold text-[#38BDF8]">
                 {face.terminalTitle ?? "code.alg"}
               </p>
@@ -179,7 +247,7 @@ export function MobileCompactCardSurface({
 
       case "matrix":
         return (
-          <div className="mobile-3d-z2 my-2.5 space-y-2">
+          <div className="my-2.5 space-y-2">
             <div className="flex items-baseline justify-between gap-2">
               <p className="signature-ink font-display text-lg leading-tight font-bold">
                 {face.headline}
@@ -227,7 +295,7 @@ export function MobileCompactCardSurface({
 
       case "timeline":
         return (
-          <div className="mobile-3d-z2 my-2 space-y-2">
+          <div className="my-2 space-y-2">
             <p className="signature-ink font-display text-lg leading-tight font-bold">
               {face.headline}
             </p>
@@ -252,8 +320,8 @@ export function MobileCompactCardSurface({
 
       case "pass":
         return (
-          <div className="mobile-3d-z2 my-2.5 grid grid-cols-[56px_minmax(0,1fr)] items-center gap-2.5">
-            <div className="flex h-14 w-14 items-center justify-center rounded-[7px] border border-[#2563EB] bg-[#09101E] shadow-[0_8px_18px_rgba(37,99,235,0.3)]">
+          <div className="my-2.5 grid grid-cols-[56px_minmax(0,1fr)] items-center gap-2.5">
+            <div className="flex h-14 w-14 items-center justify-center rounded-[7px] border border-[#2563EB] bg-[#09101E]">
               <span className="font-display text-2xl font-bold text-white">
                 A<span className="text-[#38BDF8]">.</span>
               </span>
@@ -279,40 +347,28 @@ export function MobileCompactCardSurface({
   return (
     <div
       data-signature-card="true"
-      style={{ transformStyle: "preserve-3d" }}
-      className={`signature-card-surface relative flex w-full flex-col justify-between rounded-[10px] py-3.5 pr-4 pl-8 ${
+      className={`signature-card-surface relative flex w-full flex-col justify-between overflow-hidden rounded-[10px] py-3.5 pr-4 pl-8 ${
         isPortraitTall ? "h-[364px] sm:h-[388px]" : ""
       }`}
     >
-      {/* Clipped background effects layer so inner content keeps true preserve-3d Z-depth */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden rounded-[10px]"
+        className="signature-card-foil pointer-events-none absolute inset-0"
+      />
+
+      {/* Dynamic holographic specular sheen (direct DOM ref transform, zero React re-renders) */}
+      <div ref={glareRef} aria-hidden="true" className="mobile-holo-glare z-20" />
+
+      <div
+        aria-hidden="true"
+        className="signature-card-spine absolute top-0 bottom-0 left-0 z-10 flex w-5 items-center justify-center"
       >
-        <div className="signature-card-foil absolute inset-0" />
-
-        {/* Dynamic holographic specular sheen reacting to touch / gyroscope tilt */}
-        <div
-          style={
-            glareX !== null
-              ? {
-                  animation: "none",
-                  transform: `translate3d(${glareX.toFixed(1)}%, 0px, 0px)`,
-                  opacity: 0.78,
-                }
-              : undefined
-          }
-          className="mobile-holo-glare z-20"
-        />
-
-        <div className="signature-card-spine absolute top-0 bottom-0 left-0 z-10 flex w-5 items-center justify-center">
-          <span className="font-mono-tech rotate-180 whitespace-nowrap text-[7px] font-bold tracking-[0.22em] uppercase [writing-mode:vertical-rl]">
-            AFFAN // TEL-U &apos;25
-          </span>
-        </div>
+        <span className="font-mono-tech rotate-180 whitespace-nowrap text-[7px] font-bold tracking-[0.22em] uppercase [writing-mode:vertical-rl]">
+          AFFAN // TEL-U &apos;25
+        </span>
       </div>
 
-      <div className="mobile-3d-z1 relative z-10 flex items-center justify-between gap-2">
+      <div className="relative z-10 flex items-center justify-between gap-2">
         <p className="signature-accent font-mono-tech truncate text-[9px] font-bold tracking-[0.14em] uppercase">
           {face.eyebrow}
         </p>
@@ -321,14 +377,11 @@ export function MobileCompactCardSurface({
         </span>
       </div>
 
-      <div
-        style={{ transformStyle: "preserve-3d" }}
-        className="relative z-10 flex flex-1 flex-col justify-center"
-      >
+      <div className="relative z-10 flex flex-1 flex-col justify-center">
         {renderBody()}
       </div>
 
-      <div className="mobile-3d-z1 signature-divider relative z-10 flex items-center justify-between border-t pt-2 font-mono-tech text-[8.5px] font-bold tracking-[0.12em] uppercase">
+      <div className="signature-divider relative z-10 flex items-center justify-between border-t pt-2 font-mono-tech text-[8.5px] font-bold tracking-[0.12em] uppercase">
         <span className="signature-accent truncate">{face.footerLeft}</span>
         <div className="flex shrink-0 items-center gap-2">
           <span
@@ -358,11 +411,11 @@ function MobileCardBackSurface({
   return (
     <div
       style={{
-        transform: "rotateY(180deg)",
+        transform: "rotateY(180deg) translateZ(2px)",
         backfaceVisibility: "hidden",
         WebkitBackfaceVisibility: "hidden",
       }}
-      className={`absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[10px] border border-[#38BDF8]/55 bg-gradient-to-br from-[#0B1221] via-[#101E3B] to-[#172D5E] py-4 pr-4 pl-8 text-[#F4F7FC] shadow-[0_24px_46px_rgba(2,6,23,0.62)] ${
+      className={`absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[10px] border border-[#38BDF8]/55 bg-gradient-to-br from-[#0B1221] via-[#101E3B] to-[#172D5E] py-4 pr-4 pl-8 text-[#F4F7FC] shadow-[0_14px_28px_rgba(2,6,23,0.5)] ${
         isPortraitTall ? "h-[364px] sm:h-[388px]" : ""
       }`}
     >
@@ -383,7 +436,7 @@ function MobileCardBackSurface({
       </div>
 
       <div className="relative z-10 my-auto flex flex-col items-center text-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#38BDF8]/55 bg-[#38BDF8]/12 shadow-[0_0_26px_rgba(56,189,248,0.38)]">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#38BDF8]/55 bg-[#38BDF8]/12">
           <span className="font-display text-3xl font-black text-white">
             A<span className="text-[#38BDF8]">.</span>
           </span>
@@ -419,11 +472,10 @@ function MobileCardBackSurface({
 }
 
 /**
- * Option 1 — Holographic 3D Floating Collector Card on Mobile (`< 1024px`).
- * - Pure GPU `perspective` + `preserve-3d` + `translateZ` depth layers
- * - Alive 3D idle float sway + passive gyroscope tilt + real-time touch drag tilt
- * - Tap to Flip 180° (reveals Obsidian-Cobalt A. collector back face)
- * - Scroll-triggered 3D Flip-In on secondary sections (never blocks vertical thumb scroll)
+ * Ultra-light Option 1 — Holographic 3D Floating Collector Card on Mobile (`< 1024px`).
+ * - Zero React re-renders during scroll, gyroscope tilt, or touch drag (direct DOM ref transforms)
+ * - Auto-pauses GPU animations when off-screen OR while actively scrolling (buttery 60–120fps scroll)
+ * - Flattened 3-layer `preserve-3d` stack (Front + Cobalt Edge + 180° Collector Back)
  */
 export function MobilePageCard({
   sectionId,
@@ -436,18 +488,18 @@ export function MobilePageCard({
   const isPortraitTall = featured && face.variant === "portrait";
 
   const rootRef = useRef<HTMLDivElement>(null);
+  const tiltLayerRef = useRef<HTMLDivElement>(null);
+  const glareLayerRef = useRef<HTMLDivElement>(null);
   const pointerStartRef = useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  const dragRectRef = useRef<DOMRect | null>(null);
   const inViewRef = useRef(featured);
+  const revealedRef = useRef(featured);
   const draggingRef = useRef(false);
   const flippedRef = useRef(false);
 
   const [hiddenDuringTransit, setHiddenDuringTransit] = useState(false);
   const [revealed, setRevealed] = useState(featured);
-  const [inView, setInView] = useState(featured);
   const [flipped, setFlipped] = useState(false);
-  const [isDragging, setIsDragging] = useState(false);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, scale: 1 });
-  const [glareX, setGlareX] = useState<number | null>(null);
 
   // Sync visibility during Bottom Dock page transitions
   useEffect(() => {
@@ -461,7 +513,21 @@ export function MobilePageCard({
       window.removeEventListener(MOBILE_CARD_VISIBILITY_EVENT, handleVisibility);
   }, []);
 
-  // Scroll-triggered 3D Flip-In + track visibility for passive gyroscope
+  // Pause 3D idle animations during active vertical scroll (direct DOM attribute, 0 React re-renders)
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    el.dataset.inview = featured ? "true" : "false";
+    el.dataset.scrolling = "false";
+
+    return subscribeMobileScroll((scrolling) => {
+      if (rootRef.current) {
+        rootRef.current.dataset.scrolling = scrolling ? "true" : "false";
+      }
+    });
+  }, [featured]);
+
+  // Track visibility (direct DOM attribute) + single one-time reveal
   useEffect(() => {
     const el = rootRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
@@ -471,41 +537,61 @@ export function MobilePageCard({
         const entry = entries[0];
         if (!entry) return;
         inViewRef.current = entry.isIntersecting;
-        setInView(entry.isIntersecting);
-        if (entry.isIntersecting) {
+        el.dataset.inview = entry.isIntersecting ? "true" : "false";
+
+        if (entry.isIntersecting && !revealedRef.current) {
+          revealedRef.current = true;
           setRevealed(true);
         }
       },
-      { threshold: 0.22, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.16, rootMargin: "0px 0px -24px 0px" },
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  // Passive Gyroscope 3D tilt (zero permission nag — works automatically on supported phones)
+  // Passive Gyroscope 3D tilt (zero React state updates, deadzone-filtered, auto-paused on scroll)
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!("DeviceOrientationEvent" in window)) return;
 
     let rafId = 0;
+    let lastRx = 0;
+    let lastRy = 0;
+    let pendingGamma = 0;
+    let pendingBeta = 0;
+
     const handleOrientation = (event: DeviceOrientationEvent) => {
-      if (!inViewRef.current || draggingRef.current || flippedRef.current) return;
+      if (
+        !inViewRef.current ||
+        draggingRef.current ||
+        flippedRef.current ||
+        mobileScrollActive
+      ) {
+        return;
+      }
       if (event.gamma === null || event.beta === null) return;
 
-      const gamma = Math.max(-28, Math.min(28, event.gamma));
-      const beta = Math.max(-24, Math.min(24, event.beta - 42));
+      pendingGamma = Math.max(-24, Math.min(24, event.gamma));
+      pendingBeta = Math.max(-20, Math.min(20, event.beta - 42));
 
       if (rafId) return;
       rafId = window.requestAnimationFrame(() => {
         rafId = 0;
-        setTilt({
-          ry: Number((gamma * 0.42).toFixed(1)),
-          rx: Number((-beta * 0.34).toFixed(1)),
-          scale: 1,
-        });
-        setGlareX(Number((gamma * 1.4).toFixed(1)));
+        if (!inViewRef.current || draggingRef.current || flippedRef.current || mobileScrollActive) {
+          return;
+        }
+        const nextRy = pendingGamma * 0.36;
+        const nextRx = -pendingBeta * 0.28;
+        if (Math.abs(nextRy - lastRy) < 0.45 && Math.abs(nextRx - lastRx) < 0.45) {
+          return;
+        }
+        lastRy = nextRy;
+        lastRx = nextRx;
+        applyTiltDOM(tiltLayerRef.current, nextRx, nextRy, 1, false);
+        applyGlareDOM(glareLayerRef.current, pendingGamma * 1.25);
       });
     };
 
@@ -520,9 +606,10 @@ export function MobilePageCard({
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     pointerStartRef.current = { x: e.clientX, y: e.clientY, moved: false };
+    dragRectRef.current = rootRef.current?.getBoundingClientRect() ?? null;
     draggingRef.current = true;
-    setIsDragging(true);
-    setTilt((prev) => ({ ...prev, scale: 0.965 }));
+    if (rootRef.current) rootRef.current.dataset.dragging = "true";
+    applyTiltDOM(tiltLayerRef.current, 0, 0, 0.97, true);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -536,29 +623,25 @@ export function MobilePageCard({
     }
 
     if (!draggingRef.current && e.pointerType === "touch") return;
-    const el = rootRef.current;
-    if (!el) return;
+    const r = dragRectRef.current ?? rootRef.current?.getBoundingClientRect();
+    if (!r || r.width <= 0 || r.height <= 0) return;
 
-    const r = el.getBoundingClientRect();
     const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
     const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
 
     draggingRef.current = true;
-    setIsDragging(true);
-    setTilt({
-      ry: Number((nx * 18).toFixed(1)),
-      rx: Number((-ny * 14).toFixed(1)),
-      scale: 1.035,
-    });
-    setGlareX(Number((nx * 46).toFixed(1)));
+    if (rootRef.current) rootRef.current.dataset.dragging = "true";
+    applyTiltDOM(tiltLayerRef.current, -ny * 12, nx * 16, 1.025, true);
+    applyGlareDOM(glareLayerRef.current, nx * 44);
   };
 
   const resetPointer = () => {
     draggingRef.current = false;
     pointerStartRef.current = null;
-    setIsDragging(false);
-    setTilt({ rx: 0, ry: 0, scale: 1 });
-    setGlareX(null);
+    dragRectRef.current = null;
+    if (rootRef.current) rootRef.current.dataset.dragging = "false";
+    applyTiltDOM(tiltLayerRef.current, 0, 0, 1, false);
+    applyGlareDOM(glareLayerRef.current, null);
   };
 
   const handlePointerUp = () => {
@@ -585,7 +668,6 @@ export function MobilePageCard({
       ref={rootRef}
       data-mobile-card-slot={sectionId}
       data-revealed={revealed ? "true" : "false"}
-      data-inview={inView ? "true" : "false"}
       role="button"
       tabIndex={0}
       aria-pressed={flipped}
@@ -602,8 +684,8 @@ export function MobilePageCard({
       onKeyDown={handleKeyDown}
       style={{
         opacity: hiddenDuringTransit ? 0 : undefined,
-        perspective: "1100px",
         touchAction: "pan-y",
+        contain: "layout style",
       }}
       className={`mobile-card-reveal relative mx-auto cursor-pointer select-none focus:outline-none lg:hidden ${
         isPortraitTall
@@ -614,66 +696,60 @@ export function MobilePageCard({
       {/* Vivid trailing blue-cyan ambient halo in BOTH Dark & Light modes */}
       <div
         aria-hidden="true"
-        className="signature-card-halo pointer-events-none absolute -inset-7 rounded-full opacity-95"
+        className="signature-card-halo pointer-events-none absolute -inset-6 rounded-full opacity-90"
       />
 
-      {/* Layer 1: Pure GPU 3D idle floating sway (pauses cleanly while touching/tilting) */}
-      <div
-        style={{
-          transformStyle: "preserve-3d",
-          animationPlayState: isDragging ? "paused" : "running",
-        }}
-        className="animate-mobile-float-3d relative w-full"
-      >
-        {/* Layer 2: Real-time touch / gyroscope 3D tilt */}
+      {/* Single clean 3D perspective stage */}
+      <div style={{ perspective: "1050px" }} className="relative w-full">
+        {/* Layer 1: Pure GPU 3D idle floating sway */}
         <div
-          style={{
-            transformStyle: "preserve-3d",
-            transform: `rotateY(${tilt.ry}deg) rotateX(${tilt.rx}deg) scale3d(${tilt.scale}, ${tilt.scale}, 1)`,
-            transition: isDragging
-              ? "transform 90ms ease-out"
-              : "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
-            willChange: "transform",
-          }}
-          className="relative w-full"
+          style={{ transformStyle: "preserve-3d" }}
+          className="animate-mobile-float-3d relative w-full"
         >
-          {/* Layer 3: Tap-to-Flip 180° two-sided collector card */}
+          {/* Layer 2: Direct-DOM touch / gyroscope 3D tilt (zero React state re-renders) */}
           <div
-            style={{
-              transformStyle: "preserve-3d",
-              transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
-              transition: "transform 780ms cubic-bezier(0.22, 1, 0.36, 1)",
-              willChange: "transform",
-            }}
+            ref={tiltLayerRef}
+            style={{ transformStyle: "preserve-3d" }}
             className="relative w-full"
           >
-            {/* Physical 3D cobalt-cyan edge thickness */}
-            <div aria-hidden="true" className="mobile-3d-edge" />
-
-            {/* Front Face */}
+            {/* Layer 3: Tap-to-Flip 180° two-sided collector card */}
             <div
               style={{
-                backfaceVisibility: "hidden",
-                WebkitBackfaceVisibility: "hidden",
                 transformStyle: "preserve-3d",
+                transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
+                transition: "transform 680ms cubic-bezier(0.22, 1, 0.36, 1)",
+                willChange: "transform",
               }}
               className="relative w-full"
             >
-              <MobileCompactCardSurface
+              {/* Physical 3D cobalt-cyan edge thickness */}
+              <div aria-hidden="true" className="mobile-3d-edge" />
+
+              {/* Front Face */}
+              <div
+                style={{
+                  transform: "translateZ(2px)",
+                  backfaceVisibility: "hidden",
+                  WebkitBackfaceVisibility: "hidden",
+                }}
+                className="relative w-full"
+              >
+                <MobileCompactCardSurface
+                  face={face}
+                  featured={featured}
+                  locale={locale}
+                  glareRef={glareLayerRef}
+                  interactive
+                />
+              </div>
+
+              {/* Back Face (180° Collector Emblem) */}
+              <MobileCardBackSurface
                 face={face}
-                featured={featured}
                 locale={locale}
-                glareX={glareX}
-                interactive
+                featured={featured}
               />
             </div>
-
-            {/* Back Face (180° Collector Emblem) */}
-            <MobileCardBackSurface
-              face={face}
-              locale={locale}
-              featured={featured}
-            />
           </div>
         </div>
       </div>
